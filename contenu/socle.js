@@ -1441,3 +1441,18 @@ FULL_LESSONS.push(
   {t:"vf",k:"dates",q:"Ulysse met dix ans à rentrer chez lui, après une guerre de Troie qui a elle-même duré dix ans.",a:true,e:"Vrai, selon les récits homériques."}
  ]}
 );
+
+/* =====================================================================
+   SEMAINES : 6 leçons par semaine, les mêmes pour tout le monde.
+   L'ordre des leçons à l'intérieur d'une semaine s'adapte au profil.
+   Nouveau lot : ajouter les leçons (FULL_LESSONS.push(...)), puis
+   semaine(6,["id1","id2",…]). Pour compléter une semaine existante :
+   semaine(5,["id4","id5","id6"]) ajoute ces leçons à la semaine 5.
+   ===================================================================== */
+const SEMAINES=[];
+function semaine(n,ids){let w=SEMAINES.find(x=>x.n===n);if(!w){w={n,lecons:[]};SEMAINES.push(w);SEMAINES.sort((a,b)=>a.n-b.n)}ids.forEach(id=>{if(!w.lecons.includes(id))w.lecons.push(id)})}
+semaine(1,["pyramides","gutenberg","internet","sommeil","effet-serre","ia-generative"]);
+semaine(2,["eratosthene","mythologie","revolution-francaise","inflation","biais-cognitifs","artemis"]);
+semaine(3,["socrate","impressionnisme","union-europeenne","desinformation","fusion","mars"]);
+semaine(4,["victor-hugo","mur-berlin","biodiversite","justice","voiture-electrique","vieillissement"]);
+semaine(5,["cinema","jeux-video","rap"]); /* Culture pop : 3 leçons à ajouter avec le lot de janvier */
