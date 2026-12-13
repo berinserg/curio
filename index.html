@@ -855,6 +855,23 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .about.v2 .abt{display:flex;align-items:center;gap:12px}
 .abn{display:flex!important;align-items:center;justify-content:space-between;width:100%;margin:12px 0 0!important;padding:13px 0 0!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--tx)!important;font-size:15px;font-weight:500;text-align:left;min-height:0}
 .abn svg{color:var(--mut)}
+/* Mon savoir : progression et grands tests (1.4.0) */
+.pgh,.pgl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pgh b{font-size:17px}
+.pgc .bar{margin:8px 0 2px}
+.pgk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgk b{display:block;font-size:20px;font-weight:700}
+.pgk small{display:block;font-size:12px;color:var(--mut);line-height:1.3;margin-top:2px}
+.pgr{margin-top:12px}
+.pgr .pgl{font-size:14px}
+.pgr .bar i{background:linear-gradient(90deg,var(--d2),var(--d1))}
+.tch{display:flex;align-items:flex-end;gap:8px;height:120px}
+.tch>div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:12px;color:var(--mut);min-width:0}
+.tch i{display:block;width:100%;max-width:34px;border-radius:8px 8px 3px 3px;background:#c3c6ef;margin:3px 0 4px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tch i:not(.hl){background:#45486f}}
+:root[data-theme="dark"] .tch i:not(.hl){background:#45486f}
+.tch i.hl{background:linear-gradient(180deg,var(--bar1),var(--bar2))}
+.tch .tv{font-size:11px;font-weight:600;color:var(--tx)}
 </style>
 </head>
 <body>
@@ -1330,6 +1347,11 @@ function syncPath(){try{if(!S.path.length||!(S.profile.dirs||[]).length)return;c
  let ch=S.pv!==2;if(np.join()!==S.path.join()){safeCopy(S.pv===2?"nouveau-contenu":"semaines");S.path=np;S.pos=done.length;ch=true}
  S.pv=2;if(ch)save()}catch(e){}}
 syncPath();
+/* Historique des jours d'apprentissage (pour la série et son record) : reconstitué une fois, puis tenu à jour */
+function logDay(){S.hist=S.hist||[];const t=today();if(!S.hist.includes(t)){S.hist.push(t);S.hist.sort()}}
+if(!Array.isArray(S.hist)){S.hist=[...new Set([...Object.values(S.results||{}).map(r=>r&&r.date),...(S.week.days||[]).map(d=>d.date),...(S.bilans||[]).map(b=>b.date)].filter(x=>/^\d{4}-\d\d-\d\d$/.test(x||"")))].sort();if(RAW0)save()}
+function streaks(){const h=S.hist||[];let best=0,run=0,prev="";h.forEach(d=>{run=prev&&addD(prev,1)===d?run+1:1;best=Math.max(best,run);prev=d});
+ const last=h[h.length-1],cur=last&&(last===today()||last===yest())?run:0;return {cur,best}}
 /* Semaine de révision : quand toutes les leçons disponibles sont faites, chaque séance reprend
    une leçon déjà faite, en commençant par les moins bien réussies. La série et le grand test continuent. */
 const inRevision=()=>S.path.length>0&&S.pos>=S.path.length;
@@ -1654,7 +1676,7 @@ function openLesson(l,mode){
   if(k==="lang")h=langView(LG);
   if(k==="res"){
    if(!resDone){const before=rarityOf(l.id);const sc=results.filter(Boolean).length,tot=results.length,need=mode==="review"?tot:Math.ceil(tot*.6),ok=sc>=need;let msg="";
-    if(mode==="daily"){if(ok){const rv=S.path[S.pos]!==l.id,pr=S.results[l.id];S.results[l.id]=rv&&pr?Object.assign({},pr,{date:today(),score:Math.max(pr.score,sc),total:tot,ok:true}):{date:today(),score:sc,total:tot,ok:true};S.week.days.push(rv?{id:l.id,date:today(),rev:true}:{id:l.id,date:today()});if(!rv)S.pos++;save();
+    if(mode==="daily"){if(ok){const rv=S.path[S.pos]!==l.id,pr=S.results[l.id];S.results[l.id]=rv&&pr?Object.assign({},pr,{date:today(),score:Math.max(pr.score,sc),total:tot,ok:true}):{date:today(),score:sc,total:tot,ok:true};S.week.days.push(rv?{id:l.id,date:today(),rev:true}:{id:l.id,date:today()});logDay();if(!rv)S.pos++;save();
       msg=days().length>=6?"6 séances d'affilée ! Ton grand test et ton bilan t'attendent "+(S.settings.demo?"maintenant.":"demain, "+dayLong(addD(today(),1))+"."):"Séance "+days().length+" sur 6 validée. À demain pour la suite."}
      else msg="Il faut au moins "+need+" bonnes réponses sur "+tot+" pour valider la journée. Revois l'essentiel et réessaie : ta série n'est pas perdue."}
     else if(mode==="review"){if(ok){S.review=S.review.filter(i=>i!==l.id);if(S.results[l.id])S.results[l.id].perfect=true;save();msg="Leçon consolidée : elle sort de ta liste « À revoir »."}else msg="Presque ! Il faut un sans-faute pour valider une révision."}
@@ -1834,7 +1856,7 @@ function openBilan(){COMBO=0;
     '<button class="pbtn" id="fin">Passer à la semaine '+(S.week.n+1)+'</button>';
    el.innerHTML='<div class="lw"><div class="enter">'+h+'</div></div>';el.scrollTop=0;
    const wxp=el.querySelector("#wxp");if(wxp)wxp.onclick=()=>openExpert(shuffle(ids.flatMap(id=>L[id].expert||[])).slice(0,5),"Défi expert de la semaine");
-   el.querySelector("#fin").onclick=()=>{S.bilans.push({week:S.week.n,date:today(),score:sc,total:xs.length});S.review=[...new Set([...S.review,...weak])];
+   el.querySelector("#fin").onclick=()=>{S.bilans.push({week:S.week.n,date:today(),score:sc,total:xs.length});logDay();S.review=[...new Set([...S.review,...weak])];
     S.boost={};weakK.forEach(k=>S.boost[k]=1.5);S.week={n:S.week.n+1,days:[]};addXP(30+sc*2);save();close();snd("done");confetti();toast("Semaine "+S.week.n+" : c'est parti !")};
    return}
   el.innerHTML='<div class="lw"><div class="enter">'+h+'</div></div>';
@@ -2139,7 +2161,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.3.6";
+const CURIO_V="1.4.0";
 const NEWS=[
   {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
@@ -2187,6 +2209,7 @@ function vProgress(){
  let h='<div class="card dbh"><div class="dbh-a">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'</div><div class="dbh-t"><div class="mut">Ton niveau</div><div class="dbh-n">'+esc(rk.name)+'</div><div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut sm">'+(S.xp||0)+' pts'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div>';
  h+='<div class="kt4">'+[["book",done,"sujet"+(done>1?"s":"")+" compris","#7b6cf6"],["abc",wk.length,"mot"+(wk.length>1?"s":"")+" appris","#ff8fbf"],["check",q[1]?rate+" %":"–","de bonnes réponses","#1fb5a3"],["trophy",S.bilans.length,"bilan"+(S.bilans.length>1?"s":"")+" passé"+(S.bilans.length>1?"s":""),"#f5b73b"]].map(k=>'<div class="kt" style="--c:'+k[3]+'"><span class="kti">'+ic(k[0],16)+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join("")+'</div>';
  if(!done)h+='<div class="card dbe"><b>Ton tableau se remplit à chaque séance</b><p class="mut">Sujets compris, mots appris, cartes à collectionner : fais ta première séance pour démarrer.</p><button class="pbtn" data-go="today">'+ic("play",16)+'Aller à ma séance</button></div>';
+ h+=progressCards();
  if(S.review.length)h+='<div class="sect">À revoir</div><div class="card" style="padding:4px 16px">'+S.review.map(id=>'<button class="lrow" data-act="review" data-id="'+id+'"><span class="nb">'+ic("redo",14)+'</span><span class="rn"><b>'+esc(L[id].title)+'</b><span class="mut">Relire et refaire sans faute</span></span>'+ic("right",16)+'</button>').join("")+'</div>';
  h+=collectionHTML().replace(/class="rgh"/g,'class="sect"');
  const lv=Object.entries(S.dxp||{}).sort((a,b)=>b[1]-a[1]).map(([t,x])=>[DOMAINS[t]||t,lvOf(x)]).concat(Object.keys(LANGCAT).filter(c=>(S.lxp||{})[c]).map(c=>["Le mot juste · "+LANGCAT[c][0],lvOf(S.lxp[c])]));
@@ -2201,6 +2224,19 @@ function vProgress(){
  return h}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-go]");if(b)go(b.dataset.go)});
 
+
+/* Mon savoir : « Ma progression » et « Mes grands tests » */
+function progressCards(){const okIds=LESSONS.filter(l=>S.results[l.id]&&S.results[l.id].ok).map(l=>l.id),ms=okIds.filter(id=>(S.mastered||{})[id]).length,st=streaks();
+ let h='<div class="sect">Ma progression</div><div class="card pgc"><div class="pgh"><b>Semaine '+(S.week.n||1)+'</b><span class="mut">'+okIds.length+' / '+LESSONS.length+' leçons</span></div><div class="bar"><i style="width:'+Math.round(okIds.length/Math.max(1,LESSONS.length)*100)+'%"></i></div>';
+ h+='<div class="pgk"><div><b>'+okIds.length+'</b><small>terminée'+(okIds.length>1?"s":"")+'</small></div><div><b>'+ms+'</b><small>maîtrisée'+(ms>1?"s":"")+' au grand test</small></div><div><b>'+st.cur+' j</b><small>de série · record '+st.best+' j</small></div></div>';
+ ["passe","present","futur"].forEach(d=>{const all=LESSONS.filter(l=>l.dir===d),dn=all.filter(l=>okIds.includes(l.id)).length;
+  h+='<div class="pgr" style="'+dirStyle(d)+'"><div class="pgl"><span>'+DIRS[d].t+'</span><span class="mut">'+dn+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(dn/Math.max(1,all.length)*100)+'%"></i></div></div>'});
+ h+='</div><div class="sect">Mes grands tests</div><div class="card pgc">';
+ const B=(S.bilans||[]).filter(b=>b.total>0);
+ if(!B.length)h+='<p class="mut" style="margin:0;font-size:14.5px">Ton premier grand test arrive le 7e jour de ta semaine. Tes résultats s\'afficheront ici, semaine après semaine.</p>';
+ else{const pc=b=>Math.round(b.score/b.total*100),sh=B.slice(-8),best=B.reduce((a,b)=>pc(b)>pc(a)?b:a,B[0]),avg=Math.round(B.reduce((a,b)=>a+pc(b),0)/B.length);
+  h+='<div class="tch">'+sh.map(b=>'<div><span class="tv">'+pc(b)+'</span><i class="'+(b===best?"hl":"")+'" style="height:'+Math.max(6,Math.round(pc(b)*.8))+'px"></i><span>S'+b.week+'</span></div>').join("")+'</div><div class="pgl" style="margin-top:8px"><span class="mut">Meilleur : semaine '+best.week+' · '+best.score+' / '+best.total+'</span><span class="mut">Moyenne '+avg+' %</span></div>'}
+ return h+'</div>'}
 /* Collection : tes cartes d'abord, les emplacements vides repliés */
 function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.filter((l,i)=>ts[i]>=0),cnt=[0,1,2,3].map(t=>ts.filter(x=>x===t).length);
  const lo=LANG.filter(it=>lRar(it.id)>=0);
