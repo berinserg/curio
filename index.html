@@ -807,6 +807,30 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 
 /* ===== 1.2 : langage commun Berinserg ===== */
 .bkd{font-size:13px;margin-top:2px}
+
+/* ===== 1.3 : idées reprises de MonBudget ===== */
+.stc{padding:14px 16px 10px}
+.stch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.stch .mut{font-size:13px}
+.stcn{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--fill)}
+.stcr{display:flex;align-items:center;gap:12px;width:100%;padding:11px 0;border:0;background:none;color:var(--tx);text-align:left;border-top:1px solid var(--line,rgba(0,0,0,.06))}
+.stcr .stct{flex:1;display:flex;flex-direction:column}
+.stcr .stct b{font-size:15px;font-weight:600}
+.stcr .stct .mut{font-size:12.5px}
+.stcc{width:24px;height:24px;flex:0 0 24px;border-radius:50%;border:1.8px solid var(--mut);display:flex;align-items:center;justify-content:center;opacity:.8}
+.stcr.ok .stcc{background:linear-gradient(135deg,var(--bar1),var(--bar2));border-color:transparent;color:#fff;opacity:1}
+.stcr.ok .stct b{text-decoration:line-through;opacity:.5}
+.stch2{display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:var(--mut);font-size:13px}
+.hs{margin:10px 0 0;padding-left:20px;line-height:1.6;font-size:15px}
+.rvw{padding:8px 14px;border-radius:999px;border:1px solid var(--line,rgba(0,0,0,.12));font-weight:600}
+.lex summary{display:flex;align-items:center;justify-content:space-between;list-style:none;cursor:pointer}
+.lex summary::-webkit-details-marker{display:none}
+.lex[open] summary svg{transform:rotate(180deg)}
+.lexr{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line,rgba(0,0,0,.06))}
+.lexr:first-of-type{margin-top:8px}
+.lexr .mut{font-size:14px;line-height:1.45}
+.xpt .row{font-size:14px}
+.xpt .row b{font-weight:600;text-align:right}
 </style>
 </head>
 <body>
@@ -2618,7 +2642,7 @@ function introBind(){const c=$("#car");if(!c)return;
  let tm=0;c.addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const i=Math.round(c.scrollLeft/c.clientWidth);if(i===ob.slide)return;ob.slide=i;
   c.querySelectorAll(".sl").forEach((x,j)=>x.classList.toggle("vis",j===i));document.querySelectorAll(".cdots i").forEach((x,j)=>x.classList.toggle("on",j===i));
   const b=$("#obx");if(b)b.textContent=i<2?"Suivant":"Commencer";snd("tap")},90)},{passive:true});
- const sk=$("#obskip");if(sk)sk.onclick=()=>{ob.slide=0;ob.i++;renderOb()}}
+ const sk=$("#obskip");if(sk)sk.onclick=()=>{if(ob.replay){ob=null;shell();return}ob.slide=0;ob.i++;renderOb()}}
 function introNext(){const c=$("#car"),i=(ob.slide||0)+1;if(c)c.scrollTo({left:i*c.clientWidth,behavior:"smooth"})}
 
 
@@ -2726,7 +2750,7 @@ function ask(title,text,ok,danger){return new Promise(res=>{const m=document.cre
    ===================================================================== */
 let ob=null;
 function obStart(edit){const p=JSON.parse(JSON.stringify(S.profile));ob={edit:!!edit,i:0,p,start:"today"};renderOb()}
-function obSteps(){const p=ob.p;return(ob.edit?[]:["intro","name"]).concat(["why","dirs","domains"],p.dirs.includes("passe")?["epochs"]:[],["improve","langue","level","style","duree","deep"],ob.edit?[]:["start"],["ready"])}
+function obSteps(){if(ob&&ob.replay)return["intro"];const p=ob.p;return(ob.edit?[]:["intro","name"]).concat(["why","dirs","domains"],p.dirs.includes("passe")?["epochs"]:[],["improve","langue","level","style","duree","deep"],ob.edit?[]:["start"],["ready"])}
 function optCard(on,attr,title,sub){return '<button class="optc'+(on?" on":"")+'" '+attr+'><div><b>'+esc(title)+'</b>'+(sub?'<span>'+esc(sub)+'</span>':'')+'</div><span class="ck">'+(on?ic("check",14):"")+'</span></button>'}
 function renderOb(){
  applyTheme();
@@ -2757,7 +2781,7 @@ function renderOb(){
  root.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{ob.start=b.dataset.start;renderOb()});
  const grab=()=>{const n1=$("#obn");if(n1)p.name=n1.value.replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());const d=$("#obd");if(d)p.deep=d.value.trim()};
  const bb=$("#obb");if(bb)bb.onclick=()=>{grab();if(ob.i){ob.i--;renderOb()}else{ob=null;shell()}};
- $("#obx").onclick=()=>{grab();if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
+ $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=2){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
   const edit=ob.edit;S.profile=JSON.parse(JSON.stringify(p));
   const done=Object.keys(S.results).filter(id=>S.results[id].ok);
   S.path=[...done,...buildPath(p).filter(id=>!done.includes(id))];S.pos=done.length;
@@ -2871,8 +2895,8 @@ function vSettings(){
  if(rg==="a"){
   return page("Mon app",'<div class="rgh">Vidéos</div><div class="card">'+swr(S.settings.music,"music","Musique des vidéos","Une ambiance musicale douce, créée dans l'app")+'</div>'+
    '<div class="rgh">Sons et rappel</div><div class="card">'+swr(S.settings.sound,"sound","Sons","Petits sons quand tu réponds et quand tu valides une séance")+'</div><div class="rgh">Rappel et nouveautés</div><div class="card">'+swr(S.settings.nfOn!==false,"nfon","Rappel quotidien","La cloche te rappelle ta séance du jour à cette heure")+'<div class="row"><span class="n"><b>Heure du rappel</b></span><input type="time" id="rmd" value="'+esc(S.settings.remind||"19:00")+'" style="width:auto"></div><button class="fromb" data-act="ics">'+ic("cal",16)+'Ajouter aussi à mon Calendrier</button><p class="mut" style="font-size:13px;margin:8px 0 2px;line-height:1.4">Le Calendrier te prévient même quand Curio est fermé.</p><button class="fromb" data-act="news">'+ic("star",16)+'Voir les nouveautés de Curio</button></div>'+'<div class="rgh">Essai</div><div class="card">'+swr(S.settings.demo,"demo","Mode test","Débloque la séance suivante et le bilan sans attendre le lendemain")+'</div>')}
- if(rg==="d")return page("Mes données",'<div class="card"><h2>Sauvegarde de mes données</h2><div class="mut bkd" id="bkd">'+bkLine()+'</div><div class="mut" style="margin:8px 0">Copie ce texte et garde-le dans Notes. Pour restaurer, colle-le ici puis appuie sur Restaurer.</div><textarea id="bk" rows="4" style="font-size:12px">'+esc(JSON.stringify(S))+'</textarea><div class="duo"><button class="fromb" data-act="copy">Copier</button><button class="pbtn" data-act="restore">Restaurer</button></div></div><div class="card"><div class="mut">Ta progression est enregistrée dans ce navigateur. Si tu effaces les données du navigateur, elle disparaît : pense à copier ta sauvegarde.</div><button class="fromb" data-act="reset" style="color:var(--bad)">Tout recommencer</button></div>');
- return '<div class="card" style="padding:6px 18px">'+mrow("p","Mon profil",S.profile.name?"Prénom : "+esc(S.profile.name)+" · préférences · thème":"Prénom, préférences, thème")+mrow("a","Mon app","Vidéos, sons, rappel, mode test")+mrow("d","Mes données","Sauvegarde, tout recommencer")+'</div>'+about();
+ if(rg==="d")return page("Mes données et aide",'<div class="card"><h2>Sauvegarde de mes données</h2><div class="mut bkd" id="bkd">'+bkLine()+'</div><div class="mut" style="margin:8px 0">Copie ce texte et garde-le dans Notes. Pour restaurer, colle-le ici puis appuie sur Restaurer.</div><textarea id="bk" rows="4" style="font-size:12px">'+esc(JSON.stringify(S))+'</textarea><div class="duo"><button class="fromb" data-act="copy">Copier</button><button class="pbtn" data-act="restore">Restaurer</button></div></div><div class="card"><div class="mut">Ta progression est enregistrée dans ce navigateur. Si tu effaces les données du navigateur, elle disparaît : pense à copier ta sauvegarde.</div><button class="fromb" data-act="reset" style="color:var(--bad)">Tout recommencer</button></div><div class="rgh">Aide</div><div class="card"><div class="row"><span class="n"><b>Présentation de Curio</b><br><span class="mut">Revoir les écrans d\'accueil</span></span><button class="x rvw" data-act="replay">Revoir</button></div></div>'+lexH());
+ return '<div class="card" style="padding:6px 18px">'+mrow("p","Mon profil",S.profile.name?"Prénom : "+esc(S.profile.name)+" · préférences · thème":"Prénom, préférences, thème")+mrow("a","Mon app","Vidéos, sons, rappel, mode test")+mrow("d","Mes données et aide","Sauvegarde, présentation, mots de l'app")+'</div>'+about();
 }
 
 /* ---------- Actions ---------- */
@@ -2883,7 +2907,7 @@ function bind(){
  root.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{S.profile.minutes=b.dataset.dur;save();render()});
  root.querySelectorAll("[data-qod]").forEach(b=>b.onclick=()=>{const l=currentLesson(),x=qodEx(l);if(!x)return;const v=x.t==="vf"?b.dataset.qod==="true":+b.dataset.qod,ok=v===x.a;S.qod={date:today(),id:l.id,ans:v,ok};if(ok)addXP(2);snd(ok?"ok":"ko");save();render()});
  root.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>openCard(L[b.dataset.card]));
- const rmd=$("#rmd");if(rmd)rmd.onchange=()=>{if(/^\d\d:\d\d$/.test(rmd.value)){S.settings.remind=rmd.value;save();toast("Heure enregistrée")}};
+ const rmd=$("#rmd");if(rmd)rmd.onchange=()=>{if(/^\d\d:\d\d$/.test(rmd.value)){S.settings.remind=rmd.value;S.settings.remindSet=true;save();toast("Heure enregistrée")}};
  root.querySelectorAll("[data-avs]").forEach(b=>b.onclick=()=>{S.profile.avatar=+b.dataset.avs;save();snd("tap");render()});
  root.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>{S.settings.voiceURI=b.dataset.vc;save();pickVoice();render();sayDemo()});
  root.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();render();sayDemo()});
@@ -2896,6 +2920,9 @@ function bind(){
   if(a==="bilan")openBilan();
   if(a==="words")openWordQuiz();
   if(a==="dismiss"){S.notice="";save();render()}
+  if(a==="ck")ckGo(b.dataset.k);
+  if(a==="nostart"){S.noStart=true;save();render();toast("Liste masquée")}
+  if(a==="replay")replayIntro();
   if(a==="startnow"){S.start=today();save();render();toast("C'est parti !")}
   if(a==="redo")obStart(true);
   if(a==="demo"){S.settings.demo=!S.settings.demo;save();render()}
@@ -2903,6 +2930,7 @@ function bind(){
   if(a==="sound"){S.settings.sound=!S.settings.sound;save();render();snd("ok")}
   if(a==="nfon"){S.settings.nfOn=S.settings.nfOn===false;save();render();bellUpd(true)}
   if(a==="news")newsSheet();
+  if(a==="ics"){S.settings.remindSet=true;save()}
   if(a==="ics")dlSave("rappel-curio.ics",icsText(),"Ouvre le fichier pour l'ajouter à Calendrier");
   if(a==="music"){S.settings.music=!S.settings.music;save();render()}
   if(a==="voice"){S.settings.voice=!S.settings.voice;save();render()}
@@ -3254,7 +3282,7 @@ const WHYI={plaisir:"heart",conversation:"chat",actu:"news",concours:"school",tr
 const DIRI={passe:"hour",present:"eye",futur:"rocket"};
 const DEEPS=["La Révolution française","L'espace","L'intelligence artificielle","La peinture","Le cerveau","L'économie"];
 function obStart(edit){const p=JSON.parse(JSON.stringify(S.profile));if(p.avatar==null)p.avatar=0;if(!p.improve||!p.improve.length)p.improve=IMPROVE.map(x=>x[0]);ob={edit:!!edit,i:0,p,start:"today",slide:0};renderOb()}
-function obSteps(){return(ob.edit?[]:["intro","profil"]).concat(["why","dirs","domains","langue","deep","rythme","ready"])}
+function obSteps(){if(ob&&ob.replay)return["intro"];return(ob.edit?[]:["intro","profil"]).concat(["why","dirs","domains","langue","deep","rythme","ready"])}
 const tile=(on,attr,icon,title,sub,style)=>'<button class="tile'+(on?" on":"")+'" '+attr+(style?' style="'+style+'"':'')+'><span class="ti-i">'+ic(icon,20)+'</span><b>'+esc(title)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'<span class="ti-k">'+ic("check",13)+'</span></button>';
 function renderOb(){
  applyTheme();
@@ -3294,7 +3322,7 @@ function renderOb(){
  const nmI=$("#obn");if(nmI)nmI.oninput=()=>{const t=nmI.value.trim().split(" ")[0];const h1=root.querySelector("h1.c");if(h1)h1.textContent=t?"Salut, "+t.charAt(0).toUpperCase()+t.slice(1)+" !":"Faisons connaissance"};
  function grab(){const n1=$("#obn");if(n1)p.name=n1.value.replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());const d=$("#obd");if(d)p.deep=d.value.trim()}
  const bb=$("#obb");if(bb)bb.onclick=()=>{grab();if(ob.i){ob.i--;renderOb()}else{ob=null;shell()}};
- $("#obx").onclick=()=>{grab();if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
+ $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=2){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
   const edit=ob.edit;if(p.remind)S.settings.remind=p.remind;S.settings.nfOn=p.nfOn!==false;delete p.remind;delete p.nfOn;if(!p.minutes)p.minutes="10";if(!edit)S.seenV=NEWS[0].v;S.profile=JSON.parse(JSON.stringify(p));
   const done=Object.keys(S.results).filter(id=>S.results[id].ok);
   S.path=[...done,...buildPath(p).filter(id=>!done.includes(id))];S.pos=done.length;
@@ -3350,13 +3378,31 @@ function cardBack(cls){return '<div class="hc back '+(cls||"")+'"><div class="hc
 /* ---------- Aujourd'hui : avatar, niveau et série lisibles ---------- */
 function meRow(){const d=days(),rk=rankOf(S.xp||0),h=new Date().getHours(),nm=S.profile.name;
  return '<button class="merow" data-act="levelinfo">'+avatarSVG(myAv(),62,rk.next?rk.prog:1)+'<span class="mer"><b>'+(h>=18||h<4?"Bonsoir":"Bonjour")+(nm?", "+esc(nm):"")+'</b><span class="mel"><span class="lvl">'+esc(rk.name)+'</span>'+(rk.next?(S.xp||0)+' / '+rk.next+' pts':(S.xp||0)+' pts')+'</span><span class="mes'+(d.length?" on":"")+'">'+ic("cal",14)+(d.length?d.length+" jour"+(d.length>1?"s":"")+" d'affilée":"Ta série commence aujourd'hui")+'</span></span>'+ic("right",16)+'</button>'}
+
+/* ===== 1.3 : idées reprises de MonBudget ===== */
+/* C1 : « Pour bien démarrer », la première semaine */
+const standalone=()=>{try{return !!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)}catch(e){return false}};
+function startC(){if(S.noStart)return"";if(!S.since)S.since=today();const a=S.since.split("-"),age=Math.floor((new Date()-new Date(+a[0],+a[1]-1,+a[2]))/864e5);if(age>7)return"";
+ const ST=[[Object.values(S.results).some(r=>r&&r.ok),"Fais ta première séance","Aujourd'hui · Ta séance du jour","seance"],[!!S.settings.remindSet,"Règle l'heure de ton rappel","Réglages · Mon app","rappel"],[standalone(),"Ajoute Curio à ton écran d'accueil","Safari · Partager","ecran"],[!!S.bkAt,"Copie ta sauvegarde","Réglages · Mes données et aide","sauve"]],n=ST.filter(x=>x[0]).length;
+ if(n===ST.length)return"";
+ return '<div class="sect">Pour bien démarrer</div><div class="card stc"><div class="stch"><span class="mut">Quatre gestes pour bien profiter de Curio</span><span class="stcn">'+n+' / '+ST.length+'</span></div>'+ST.map(x=>'<button class="stcr'+(x[0]?" ok":"")+'" data-act="ck" data-k="'+x[3]+'"><span class="stcc">'+(x[0]?ic("check",13):"")+'</span><span class="stct"><b>'+x[1]+'</b><span class="mut">'+x[2]+'</span></span>'+(x[0]?"":ic("right",16))+'</button>').join("")+'<button class="stch2" data-act="nostart">Masquer cette liste</button></div>'}
+function ckGo(k){if(k==="seance"){const h=$(".hero");if(h)h.scrollIntoView({behavior:"smooth",block:"center"});return}
+ if(k==="rappel"){tab="settings";rg="a";render(true);return}
+ if(k==="sauve"){tab="settings";rg="d";render(true);return}
+ if(k==="ecran"){const m=document.createElement("div");m.className="sheet";m.innerHTML='<div class="card" style="text-align:left"><h2>Curio sur ton écran d\'accueil</h2><ol class="hs"><li>Ouvre Curio dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche).</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li></ol><p class="mut" style="font-size:14px;margin:8px 0 0">Curio s\'ouvrira alors en plein écran, comme une vraie app.</p><button class="pbtn" data-r="0">J\'ai compris</button></div>';m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}}
+/* C2 : revoir la présentation et les mots de l'app */
+function replayIntro(){ob={edit:false,i:0,p:JSON.parse(JSON.stringify(S.profile)),start:"today",replay:true,slide:0};renderOb()}
+function lexH(){const W=[["Points","Tu en gagnes à chaque séance, exercice, mot appris, résumé et bilan. Ils font monter ton niveau."],["Niveaux",RANKS.map(r=>r[0]+(r[1]?" ("+r[1]+" pts)":"")).join(" → ")+"."],["Série","Le nombre de jours d'affilée avec une séance."],["Joker","Un par semaine : il protège un jour manqué pour que ta série continue."],["Bilan du 7e jour","Après 6 séances, un grand test de 15 exercices, puis ce que tu maîtrises et ce qui est à revoir."],["Cartes des leçons",RSTEPS.map(r=>r[0]+" : "+r[1].charAt(0).toLowerCase()+r[1].slice(1)).join(". ")+"."],["Le mot juste","Le bloc langue en fin de séance : orthographe, vocabulaire, expressions. Ses cartes montent de rareté à 2, 3 puis 5 réussites sans faute."],["Défi expert","3 questions pointues en bonus, pour rendre une carte Épique."]];
+ return '<details class="card lex"><summary><b>Les mots de l\'app</b>'+ic("down",16)+'</summary>'+W.map(w=>'<div class="lexr"><b>'+esc(w[0])+'</b><span class="mut">'+esc(w[1])+'</span></div>').join("")+'</details>'}
+/* C3 : comment sont calculés tes points */
+const XPT=[["Séance du jour réussie","10 pts + 2 par bonne réponse"],["Grand test du 7e jour","30 pts + 2 par bonne réponse"],["Défi expert","5 pts par bonne réponse"],["Explique-le avec tes mots","10 pts"],["Nouveau mot appris","5 pts"],["Point de langue réussi","3 pts"],["3, 5 ou 8 bonnes réponses d'affilée","3 pts"],["Question du jour","2 pts"],["Séance de révision","1 pt par bonne réponse"]];
 function levelSheet(){const rk=rankOf(S.xp||0),d=days(),m=document.createElement("div");m.className="sheet";
  m.innerHTML='<div class="card" style="text-align:left"><div style="display:flex;gap:14px;align-items:center">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'<div><div class="mut">Ton niveau</div><div class="big" style="font-size:24px;margin:0">'+esc(rk.name)+'</div><div class="mut">'+(S.xp||0)+' points'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div>'+
   '<h2 style="margin-top:18px">L\'anneau autour de ton avatar</h2><p class="mut" style="font-size:14.5px;line-height:1.5;margin:6px 0 0">Il se remplit avec tes points de savoir : séances, exercices, défis experts, résumés. Plein, tu passes au niveau suivant : '+RANKS.map(r=>r[0]).join(" → ")+'.</p>'+
-  '<h2 style="margin-top:16px">Ta série</h2><p class="mut" style="font-size:14.5px;line-height:1.5;margin:6px 0 0">'+(d.length?"Tu en es à "+d.length+" jour"+(d.length>1?"s":"")+" d'affilée. ":"")+'Une séance par jour, 6 jours de suite, puis ton bilan le 7e jour. Un joker par semaine protège un jour manqué.</p><button class="pbtn" data-r="0">J\'ai compris</button></div>';
+  '<h2 style="margin-top:16px">Ta série</h2><p class="mut" style="font-size:14.5px;line-height:1.5;margin:6px 0 0">'+(d.length?"Tu en es à "+d.length+" jour"+(d.length>1?"s":"")+" d'affilée. ":"")+'Une séance par jour, 6 jours de suite, puis ton bilan le 7e jour. Un joker par semaine protège un jour manqué.</p>'+(rk.next?'<div class="bar" style="margin-top:12px"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut" style="font-size:13px;margin-top:6px">'+(S.xp||0)+' / '+rk.next+' pts · encore '+(rk.next-(S.xp||0))+' pour « '+esc(rk.nextName)+' »</div>':'')+'<h2 style="margin-top:16px">Comment tu gagnes des points</h2><div class="xpt">'+XPT.map(x=>'<div class="row"><span class="n">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div><button class="pbtn" data-r="0">J\'ai compris</button></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}
 function vToday(){
- const d=days();let h=meRow();
+ const d=days();let h=meRow()+startC();
  if(S.notice==="joker")h+='<div class="card note"><h2>Ton joker a protégé ta série</h2><p class="mut" style="font-size:15px;margin-top:6px">Tu as manqué hier, mais ta semaine continue. Un joker par semaine : le prochain revient avec ta nouvelle semaine.</p><button class="fromb" data-act="dismiss">Merci !</button></div>';
  else if(S.notice)h+='<div class="card note"><h2>Série interrompue</h2><p class="mut" style="font-size:15px;margin-top:6px">'+esc(S.notice)+'</p><button class="fromb" data-act="dismiss">J\'ai compris</button></div>';
  if(!started())return h+'<div class="card"><h2>Ton parcours commence '+esc(dayLong(S.start))+'</h2><p class="mut" style="font-size:15px;margin-top:6px">Tu as choisi de démarrer lundi, pour que ton bilan tombe chaque dimanche.</p><button class="pbtn" data-act="startnow">Commencer dès aujourd\'hui</button></div>'+weekCard();
@@ -3465,8 +3511,9 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.2.0";
+const CURIO_V="1.3.0";
 const NEWS=[
+  {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
  {v:"1.1.0",d:"2026-12-13",t:"Nouvel en-tête",items:["L'en-tête est plus épuré : le nom Curio seul, avec la lumière lavande de ton icône. La signature Berinserg reste en bas des Réglages."]},
  {v:"1.0.2",d:"2026-12-13",t:"Nouvelle icône",items:["Curio a une nouvelle icône aux couleurs de Berinserg, assortie à celle de MonBudget. Pour la voir sur ton écran d'accueil, supprime l'ancienne icône puis rajoute Curio depuis Safari (Partager, puis « Sur l'écran d'accueil »)."]},
