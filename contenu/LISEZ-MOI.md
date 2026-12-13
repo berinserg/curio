@@ -1,0 +1,34 @@
+# Curio · Ajouter des leçons
+
+## Où est quoi
+- `contenu/socle.js` : les 27 premières leçons et les semaines 1 à 5. On n'y touche plus.
+- `contenu/lot-AAAA-MM.js` : les leçons d'un mois (ex. `lot-2027-01.js`), avec leurs semaines.
+- `contenu/lots.js` : la liste des mois actifs, dans l'ordre : `const LOTS=["2027-01"];`
+- `outils/verifier.js` : le vérificateur, lancé avant chaque publication.
+
+## La semaine type
+| Jour | Quoi |
+|---|---|
+| Mardi | Nouvelle conversation Claude, skill « curio-lecons » : leçons 1 et 2 |
+| Jeudi | Nouvelle conversation : leçons 3 et 4 |
+| Samedi | Nouvelle conversation : leçons 5 et 6, relecture, ligne `semaine(n,[…])` |
+| Dimanche | Publication : ajout au fichier du mois, vérificateur, mise en ligne |
+
+## Format d'un lot
+```js
+/* Lot de janvier 2027 */
+FULL_LESSONS.push(
+/* Sources : … */
+{id:"bande-dessinee", dir:"passe", …},
+{id:"photographie", dir:"passe", …}
+);
+semaine(5,["bande-dessinee","photographie","series-tv"]); // complète la semaine 5
+semaine(6,["…","…","…","…","…","…"]);
+```
+
+## Règles d'or
+1. Un id de leçon publié ne change jamais et n'est jamais réutilisé.
+2. On ajoute, on ne retire pas : ni leçon publiée, ni mois de `lots.js`.
+3. Une semaine = 6 leçons, avec du passé, du présent et du futur.
+4. Le vérificateur doit afficher « 0 erreur(s) » avant de publier.
+5. Une leçon peut être corrigée (faute, fait) en gardant son id : la progression est conservée.

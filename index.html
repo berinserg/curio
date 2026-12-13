@@ -861,7 +861,8 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 <div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
 <div id="root"></div>
 <div class="toast" id="ts"></div>
-<script src="contenu/socle.js?v=1.3.5"></script>
+<script src="contenu/socle.js?v=1.3.6"></script>
+<script src="contenu/lots.js?v=1.3.6"></script>
 <script>
 /* =====================================================================
    CURIO v0.2 · A BERINSERG PRODUCT
@@ -2138,7 +2139,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.3.5";
+const CURIO_V="1.3.6";
 const NEWS=[
   {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
