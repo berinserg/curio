@@ -2853,7 +2853,7 @@ function vProgress(){
    ===================================================================== */
 const mrow=(k,t,d)=>'<button class="mrow" data-rg="'+k+'"><span><b>'+t+'</b><br><span class="mut">'+d+'</span></span>'+ic("right",16)+'</button>';
 const swr=(on,act,t,d)=>'<div class="row"><span class="n"><b>'+t+'</b><br><span class="mut">'+d+'</span></span><button class="sw'+(on?" on":"")+'" data-act="'+act+'" role="switch" aria-checked="'+on+'"></button></div>';
-const about=()=>'<div class="card about"><span style="color:var(--tx)">'+mono(44)+'</span><div><b>Curio</b><div class="mut" style="letter-spacing:.14em;font-weight:600;font-size:10px;margin-top:2px">A BERINSERG PRODUCT</div><div class="mut" style="margin-top:2px">Version 0.11</div></div></div>';
+const about=()=>'<div class="card about"><span style="color:var(--tx)">'+mono(44)+'</span><div><b>Curio</b><div class="mut" style="letter-spacing:.14em;font-weight:600;font-size:10px;margin-top:2px">A BERINSERG PRODUCT</div><div class="mut" style="margin-top:2px">Version '+CURIO_V+'</div></div></div>';
 function page(t,b){return '<button class="back" data-rg="">'+ic("left",16)+'<span>Réglages</span></button><h2 class="rgt">'+t+'</h2>'+b}
 function vSettings(){
  const th=S.settings.theme;
@@ -3453,10 +3453,10 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
 /* =====================================================================
    v0.11 : cloche (rappel quotidien + nouveautés), Mon savoir en tableau de bord
    ===================================================================== */
-const CURIO_V="0.11";
+const CURIO_V="1.0.0";
 const NEWS=[
- {v:"0.11",d:"2026-12-13",t:"La cloche arrive",items:["Une cloche en haut à droite : ton rappel quotidien à l'heure de ton choix, et les nouveautés de chaque mise à jour.","« Mon savoir » devient un tableau de bord : niveau, chiffres clés, collection, puis le reste.","Le premier écran montre les séances de 5, 10 ou 15 minutes.","Cartes « Le mot juste » mieux cadrées, et pages d'accueil sans bande en bas."]},
- {v:"0.10",d:"2026-12-12",t:"Avatars et « Le mot juste »",items:["10 compagnons à choisir, avec ton niveau autour de l'avatar.","« Repère la faute » remplace les dictées.","Des vidéos plus lentes et guidées par ton compagnon.","27 leçons complètes et de nouveaux thèmes."]}
+ {v:"1.0.0",d:"2026-12-13",t:"Curio 1.0 : la cloche arrive",items:["Curio passe en version 1.0.0, numérotée comme sur l'App Store.","Une cloche en haut à droite : ton rappel quotidien à l'heure de ton choix, et les nouveautés de chaque mise à jour.","« Mon savoir » devient un tableau de bord : niveau, chiffres clés, collection, puis le reste.","Le premier écran montre les séances de 5, 10 ou 15 minutes.","Cartes « Le mot juste » mieux cadrées, et pages d'accueil sans bande en bas."]},
+ {v:"0.10.0",d:"2026-12-12",t:"Avatars et « Le mot juste »",items:["10 compagnons à choisir, avec ton niveau autour de l'avatar.","« Repère la faute » remplace les dictées.","Des vidéos plus lentes et guidées par ton compagnon.","27 leçons complètes et de nouveaux thèmes."]}
 ];
 const BELLI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h12l-1.6-2.2v-4a4.4 4.4 0 0 0-8.8 0v4L6 17z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
  BELLF='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h12l-1.6-2.2v-4a4.4 4.4 0 0 0-8.8 0v4L6 17z"/><path d="M10 20a2 2 0 0 0 4 0" fill="none"/></svg>';
