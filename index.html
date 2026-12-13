@@ -832,6 +832,23 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .lexr .mut{font-size:14px;line-height:1.45}
 .xpt .row{font-size:14px}
 .xpt .row b{font-weight:600;text-align:right}
+/* Fiche « Ton niveau » (1.3.2) : en-tête fixe, contenu qui défile sous l'encoche */
+:root{--lav:#5a60b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lav:#b9bdf0}}
+:root[data-theme="dark"]{--lav:#b9bdf0}
+.sheet.lvl{align-items:flex-start;padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.sheet.lvl .card{max-height:100%;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-top:0}
+.lvh{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;margin:0 -18px 14px;padding:16px 18px 12px;background:var(--bg);border-bottom:1px solid var(--line)}
+.lvh b{font-size:17px;font-weight:700}
+.lvh button{width:32px;height:32px;border-radius:50%;border:0;background:var(--fill);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:0}
+.lvl .bar{margin:8px 0 4px}
+.lvl h2{font-size:17px;margin:18px 0 4px}
+.lvl .tp2{font-size:14.5px;line-height:1.5;margin:0;color:var(--mut)}
+.lvl .rk{font-size:13px;color:var(--mut);margin-top:6px}
+.xpt2 .r{padding:10px 0;border-top:1px solid var(--line)}
+.xpt2 .r:first-child{border-top:0}
+.xpt2 .n{display:block;font-size:15px}
+.xpt2 .p{display:block;font-size:14px;font-weight:600;color:var(--lav);margin-top:2px}
 </style>
 </head>
 <body>
@@ -3396,11 +3413,14 @@ function replayIntro(){ob={edit:false,i:0,p:JSON.parse(JSON.stringify(S.profile)
 function lexH(){const W=[["Points","Tu en gagnes à chaque séance, exercice, mot appris, résumé et bilan. Ils font monter ton niveau."],["Niveaux",RANKS.map(r=>r[0]+(r[1]?" ("+r[1]+" pts)":"")).join(" → ")+"."],["Série","Le nombre de jours d'affilée avec une séance."],["Joker","Un par semaine : il protège un jour manqué pour que ta série continue."],["Bilan du 7e jour","Après 6 séances, un grand test de 15 exercices, puis ce que tu maîtrises et ce qui est à revoir."],["Cartes des leçons",RSTEPS.map(r=>r[0]+" : "+r[1].charAt(0).toLowerCase()+r[1].slice(1)).join(". ")+"."],["Le mot juste","Le bloc langue en fin de séance : orthographe, vocabulaire, expressions. Ses cartes montent de rareté à 2, 3 puis 5 réussites sans faute."],["Défi expert","3 questions pointues en bonus, pour rendre une carte Épique."]];
  return '<details class="card lex"><summary><b>Les mots de l\'app</b>'+ic("down",16)+'</summary>'+W.map(w=>'<div class="lexr"><b>'+esc(w[0])+'</b><span class="mut">'+esc(w[1])+'</span></div>').join("")+'</details>'}
 /* C3 : comment sont calculés tes points */
-const XPT=[["Séance du jour réussie","10 pts + 2 par bonne réponse"],["Grand test du 7e jour","30 pts + 2 par bonne réponse"],["Défi expert","5 pts par bonne réponse"],["Explique-le avec tes mots","10 pts"],["Nouveau mot appris","5 pts"],["Point de langue réussi","3 pts"],["3, 5 ou 8 bonnes réponses d'affilée","3 pts"],["Question du jour","2 pts"],["Séance de révision","1 pt par bonne réponse"]];
-function levelSheet(){const rk=rankOf(S.xp||0),d=days(),m=document.createElement("div");m.className="sheet";
- m.innerHTML='<div class="card" style="text-align:left"><div style="display:flex;gap:14px;align-items:center">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'<div><div class="mut">Ton niveau</div><div class="big" style="font-size:24px;margin:0">'+esc(rk.name)+'</div><div class="mut">'+(S.xp||0)+' points'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div>'+
-  '<h2 style="margin-top:18px">L\'anneau autour de ton avatar</h2><p class="mut" style="font-size:14.5px;line-height:1.5;margin:6px 0 0">Il se remplit avec tes points de savoir : séances, exercices, défis experts, résumés. Plein, tu passes au niveau suivant : '+RANKS.map(r=>r[0]).join(" → ")+'.</p>'+
-  '<h2 style="margin-top:16px">Ta série</h2><p class="mut" style="font-size:14.5px;line-height:1.5;margin:6px 0 0">'+(d.length?"Tu en es à "+d.length+" jour"+(d.length>1?"s":"")+" d'affilée. ":"")+'Une séance par jour, 6 jours de suite, puis ton bilan le 7e jour. Un joker par semaine protège un jour manqué.</p>'+(rk.next?'<div class="bar" style="margin-top:12px"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut" style="font-size:13px;margin-top:6px">'+(S.xp||0)+' / '+rk.next+' pts · encore '+(rk.next-(S.xp||0))+' pour « '+esc(rk.nextName)+' »</div>':'')+'<h2 style="margin-top:16px">Comment tu gagnes des points</h2><div class="xpt">'+XPT.map(x=>'<div class="row"><span class="n">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join("")+'</div><button class="pbtn" data-r="0">J\'ai compris</button></div>';
+const XPT=[["Séance du jour réussie","+10 pts · +2 par bonne réponse"],["Grand test du 7e jour","+30 pts · +2 par bonne réponse"],["Défi expert","+5 pts par bonne réponse"],["Explique-le avec tes mots","+10 pts"],["Nouveau mot appris","+5 pts"],["Point de langue réussi","+3 pts"],["3, 5 ou 8 bonnes réponses d'affilée","+3 pts"],["Question du jour","+2 pts"],["Séance de révision","+1 pt par bonne réponse"]];
+function levelSheet(){const rk=rankOf(S.xp||0),d=days(),xp=S.xp||0,m=document.createElement("div");m.className="sheet lvl";
+ m.innerHTML='<div class="card" style="text-align:left"><div class="lvh"><b>Ton niveau</b><button data-r="0" aria-label="Fermer">'+ic("x",16)+'</button></div>'+
+  '<div style="display:flex;gap:14px;align-items:center">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'<div style="flex:1;min-width:0"><div class="big" style="font-size:24px;margin:0">'+esc(rk.name)+'</div>'+
+  (rk.next?'<div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut" style="font-size:13px">'+xp+' pts · encore '+(rk.next-xp)+' pour « '+esc(rk.nextName)+' »</div>':'<div class="mut" style="font-size:13px">'+xp+' pts · niveau le plus haut atteint</div>')+'</div></div>'+
+  '<h2>L\'anneau</h2><p class="tp2">Tes points le remplissent. Plein, tu montes d\'un niveau.</p><div class="rk">'+RANKS.map(r=>esc(r[0])).join(" → ")+'</div>'+
+  '<h2>Ta série</h2><p class="tp2">'+(d.length?"Tu en es à "+d.length+" jour"+(d.length>1?"s":"")+" d'affilée. ":"")+'6 séances d\'affilée, bilan le 7e jour. 1 joker par semaine.</p>'+
+  '<h2>Comment tu gagnes des points</h2><div class="xpt2">'+XPT.map(x=>'<div class="r"><span class="n">'+esc(x[0])+'</span><span class="p">'+esc(x[1])+'</span></div>').join("")+'</div><button class="pbtn" data-r="0">J\'ai compris</button></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}
 function vToday(){
  const d=days();let h=meRow()+startC();
@@ -3512,7 +3532,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.3.1";
+const CURIO_V="1.3.2";
 const NEWS=[
   {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
