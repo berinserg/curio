@@ -879,14 +879,26 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .prfi{display:block;width:auto;max-width:100%;max-height:58vh;aspect-ratio:9/16;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
 .prf .pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .prfh{font-size:13px;text-align:center;margin:10px 4px 0}
+/* Dossiers thématiques et badges */
+.dcv{border-radius:24px;padding:18px;margin:18px 0 4px;color:#fff;background:radial-gradient(120% 80% at 90% 0%,#7f77dd 0%,transparent 62%),linear-gradient(160deg,#3c3489,#1a1640);box-shadow:var(--gsh)}
+.dtg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 10px}
+.dtt{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:12px;line-height:1.15}
+.dss{font-size:14.5px;line-height:1.45;margin-top:6px;color:rgba(255,255,255,.85)}
+.dcv .bar{background:rgba(255,255,255,.2);margin:14px 0 4px}.dcv .bar i{background:#cecbf6}
+.dmt{font-size:13px;color:rgba(255,255,255,.8)}
+.dbd{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13.5px;color:rgba(255,255,255,.9)}
+.bdgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.bdi{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bdi b{font-size:13px;line-height:1.25}.bdi small{font-size:12px;color:var(--mut)}
+.bdi.off b{color:var(--mut)}
 </style>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
 <div id="root"></div>
 <div class="toast" id="ts"></div>
-<script src="contenu/socle.js?v=1.3.6"></script>
-<script src="contenu/lots.js?v=1.3.6"></script>
+<script src="contenu/socle.js?v=1.6.0"></script>
+<script src="contenu/lots.js?v=1.6.0"></script>
 <script>
 /* =====================================================================
    CURIO v0.2 · A BERINSERG PRODUCT
@@ -1496,9 +1508,10 @@ function vPath(){
  const dn=Object.values(S.results).filter(r=>r.ok).length;
  h+='<div class="card chap"><div class="mut">Chapitre 1</div><div class="big" style="font-size:22px">Les bases</div><div class="mut" style="font-size:14px">Les grands repères à connaître pour suivre une conversation.</div><div class="bar"><i style="width:'+Math.round(dn/S.path.length*100)+'%"></i></div><div class="mut">'+dn+' / '+S.path.length+' leçons</div></div>';
  const known=S.path.filter(id=>L[id]),grp=[];
- if(typeof SEMAINES!=="undefined"&&SEMAINES.length){const seen=new Set();SEMAINES.forEach(w=>{const ids=known.filter(id=>w.lecons.includes(id));ids.forEach(id=>seen.add(id));if(ids.length)grp.push(["Semaine "+w.n,ids,Math.max(0,6-w.lecons.length)])});const rest=known.filter(id=>!seen.has(id));if(rest.length)grp.push(["Autres leçons",rest,0])}
+ if(typeof SEMAINES!=="undefined"&&SEMAINES.length){const seen=new Set();SEMAINES.forEach(w=>{const ids=known.filter(id=>w.lecons.includes(id)),ds=dossierOf(w.n);ids.forEach(id=>seen.add(id));if(ds&&ds.semaines[0]===w.n)grp.push(["__dossier",ds,0]);if(ids.length)grp.push(["Semaine "+w.n+(ds?" · "+ds.titre:""),ids,Math.max(0,6-w.lecons.length)])});
+  DOSS().filter(d=>!SEMAINES.some(w=>d.semaines.includes(w.n))).forEach(d=>grp.push(["__dossier",d,0]));const rest=known.filter(id=>!seen.has(id));if(rest.length)grp.push(["Autres leçons",rest,0])}
  else for(let w=0;w*6<known.length;w++)grp.push(["Semaine "+(w+1),known.slice(w*6,w*6+6),0]);
- grp.forEach(([tt,ids,soon])=>{h+='<div class="rgh">'+tt+'</div><div class="card" style="padding:4px 16px">';
+ grp.forEach(([tt,ids,soon])=>{if(tt==="__dossier"){h+=dossierCover(ids);return}h+='<div class="rgh">'+tt+'</div><div class="card" style="padding:4px 16px">';
   ids.forEach(id=>{const i=S.path.indexOf(id),l=L[id],r=S.results[id],ok=r&&r.ok,can=ok||S.settings.demo;
    h+='<button class="lrow'+(ok?" done":"")+'"'+(can?' data-act="open" data-id="'+id+'"':'')+' style="'+dirStyle(l.dir)+'"><span class="nb">'+(ok?ic("check",14):i+1)+'</span><span class="rn"><b>'+esc(l.title)+'</b><span class="mut">'+esc(meta(l))+(l.full?"":" · format court")+(ok?" · "+r.score+"/"+r.total:"")+'</span></span>'+(i===S.pos?'<span class="tag">Prochaine</span>':can?ic("right",16):"")+'</button>'});
   if(soon)h+='<div class="row"><span class="n mut">'+soon+' leçon'+(soon>1?'s arrivent':' arrive')+' bientôt pour compléter cette semaine</span></div>';
@@ -1683,7 +1696,7 @@ function openLesson(l,mode){
   if(k==="lang")h=langView(LG);
   if(k==="res"){
    if(!resDone){const before=rarityOf(l.id);const sc=results.filter(Boolean).length,tot=results.length,need=mode==="review"?tot:Math.ceil(tot*.6),ok=sc>=need;let msg="";
-    if(mode==="daily"){if(ok){const rv=S.path[S.pos]!==l.id,pr=S.results[l.id];S.results[l.id]=rv&&pr?Object.assign({},pr,{date:today(),score:Math.max(pr.score,sc),total:tot,ok:true}):{date:today(),score:sc,total:tot,ok:true};S.week.days.push(rv?{id:l.id,date:today(),rev:true}:{id:l.id,date:today()});logDay();if(!rv)S.pos++;save();
+    if(mode==="daily"){if(ok){const rv=S.path[S.pos]!==l.id,pr=S.results[l.id];S.results[l.id]=rv&&pr?Object.assign({},pr,{date:today(),score:Math.max(pr.score,sc),total:tot,ok:true}):{date:today(),score:sc,total:tot,ok:true};S.week.days.push(rv?{id:l.id,date:today(),rev:true}:{id:l.id,date:today()});logDay();if(!rv)S.pos++;save();checkBadges(true);
       msg=days().length>=6?"6 séances d'affilée ! Ton grand test et ton bilan t'attendent "+(S.settings.demo?"maintenant.":"demain, "+dayLong(addD(today(),1))+"."):"Séance "+days().length+" sur 6 validée. À demain pour la suite."}
      else msg="Il faut au moins "+need+" bonnes réponses sur "+tot+" pour valider la journée. Revois l'essentiel et réessaie : ta série n'est pas perdue."}
     else if(mode==="review"){if(ok){S.review=S.review.filter(i=>i!==l.id);if(S.results[l.id])S.results[l.id].perfect=true;save();msg="Leçon consolidée : elle sort de ta liste « À revoir »."}else msg="Presque ! Il faut un sans-faute pour valider une révision."}
@@ -2168,7 +2181,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.5.0";
+const CURIO_V="1.6.0";
 const NEWS=[
   {v:"1.5.0",d:"2026-12-13",t:"Ta carte de profil",items:["Dans Mon savoir, « Partager mon profil » crée ta carte Curio : tes points, ton titre, tes 6 compétences sur 100, ton record et ton meilleur grand test.","Enregistre-la dans Photos ou envoie-la à tes amis : et eux, ils en sont où ?"]},
   {v:"1.4.0",d:"2026-12-13",t:"Mon savoir s'enrichit",items:["Ma progression : ta semaine, tes leçons sur le passé, le présent et le futur, et celles que tu as maîtrisées au grand test.","Ta série de jours d'apprentissage, avec ton record.","Mes grands tests : tes résultats semaine après semaine, ton meilleur score et ta moyenne."]},
@@ -2218,7 +2231,7 @@ function vProgress(){
  let h='<div class="card dbh"><div class="dbh-a">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'</div><div class="dbh-t"><div class="mut">Ton niveau</div><div class="dbh-n">'+esc(rk.name)+'</div><div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut sm">'+(S.xp||0)+' pts'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div><button class="fromb shp" data-act="shareprof">'+ic("share",17)+'Partager mon profil</button>';
  h+='<div class="kt4">'+[["book",done,"sujet"+(done>1?"s":"")+" compris","#7b6cf6"],["abc",wk.length,"mot"+(wk.length>1?"s":"")+" appris","#ff8fbf"],["check",q[1]?rate+" %":"–","de bonnes réponses","#1fb5a3"],["trophy",S.bilans.length,"bilan"+(S.bilans.length>1?"s":"")+" passé"+(S.bilans.length>1?"s":""),"#f5b73b"]].map(k=>'<div class="kt" style="--c:'+k[3]+'"><span class="kti">'+ic(k[0],16)+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join("")+'</div>';
  if(!done)h+='<div class="card dbe"><b>Ton tableau se remplit à chaque séance</b><p class="mut">Sujets compris, mots appris, cartes à collectionner : fais ta première séance pour démarrer.</p><button class="pbtn" data-go="today">'+ic("play",16)+'Aller à ma séance</button></div>';
- h+=progressCards();
+ h+=progressCards()+badgesHTML();
  if(S.review.length)h+='<div class="sect">À revoir</div><div class="card" style="padding:4px 16px">'+S.review.map(id=>'<button class="lrow" data-act="review" data-id="'+id+'"><span class="nb">'+ic("redo",14)+'</span><span class="rn"><b>'+esc(L[id].title)+'</b><span class="mut">Relire et refaire sans faute</span></span>'+ic("right",16)+'</button>').join("")+'</div>';
  h+=collectionHTML().replace(/class="rgh"/g,'class="sect"');
  const lv=Object.entries(S.dxp||{}).sort((a,b)=>b[1]-a[1]).map(([t,x])=>[DOMAINS[t]||t,lvOf(x)]).concat(Object.keys(LANGCAT).filter(c=>(S.lxp||{})[c]).map(c=>["Le mot juste · "+LANGCAT[c][0],lvOf(S.lxp[c])]));
@@ -2258,7 +2271,7 @@ function profileData(){const rk=rankOf(S.xp||0),ok=LESSONS.filter(l=>S.results[l
  const sk=SKL.map(([k,n])=>{const v=(S.skills||{})[k];return [n,v&&v[1]>=6?Math.round(v[0]/v[1]*100):null]});
  const B=(S.bilans||[]).filter(b=>b.total>0),best=B.length?Math.max(...B.map(b=>Math.round(b.score/b.total*100))):null;
  const rar=LESSONS.map(l=>rarityOf(l.id)),cards=rar.filter(t=>t>=0).length,rares=rar.filter(t=>t>=1).length;
- return {name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sk,done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
+ return {badges:Object.keys(S.badges||{}).length,name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sk,done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
 function drawProfileCard(){return new Promise(res=>{
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark(),P=profileData(),M=96;
  const T=D?{tx:"#ffffff",ac:"#cecbf6",mu:"rgba(255,255,255,.64)",ln:"rgba(255,255,255,.14)",box:"rgba(255,255,255,.08)",track:"rgba(255,255,255,.12)",dir:["#afa9ec","#5dcaa5","#85b7eb"],pill:"rgba(175,169,236,.24)",pillT:"#eeedfe"}
@@ -2296,7 +2309,7 @@ function drawProfileCard(){return new Promise(res=>{
  /* Passé / présent / futur */
  const by=1450,bw=W-2*M;rr(M,by,bw,22,11);c.fillStyle=T.track;c.fill();c.save();rr(M,by,bw,22,11);c.clip();let bx=M;
  [P.dn.passe,P.dn.present,P.dn.futur].forEach((n,i)=>{const w=bw*n/Math.max(1,P.total);c.fillStyle=T.dir[i];c.fillRect(bx,by,w,22);bx+=w});c.restore();
- txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" dont "+P.rares+" rare"+(P.rares>1?"s":""):""),M,1522,F(500,28),T.mu);
+ txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" dont "+P.rares+" rare"+(P.rares>1?"s":""):"")+(P.badges?"  ·  "+P.badges+" badge"+(P.badges>1?"s":""):""),M,1522,F(500,28),T.mu);
  /* Défi */
  rr(M,1590,W-2*M,190,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
  txt("Et toi, tu en es où ?",W/2,1700,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1746,F(500,26),T.mu,"center");
@@ -2311,6 +2324,23 @@ function shareProfile(){const m=document.createElement("div");m.className="sheet
   m.querySelector("[data-sh]").onclick=()=>{if(can)navigator.share({files:[f],title:"Mon profil Curio"}).catch(()=>{});else{const a=document.createElement("a");a.href=u;a.download="curio-profil.png";document.body.appendChild(a);a.click();a.remove()}}},"image/png"))}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="shareprof"]');if(b)shareProfile()});
 
+
+/* =====================================================================
+   Dossiers thématiques et badges
+   ===================================================================== */
+const DOSS=()=>typeof DOSSIERS!=="undefined"?DOSSIERS:[];
+const dossierOf=n=>DOSS().find(d=>d.semaines.includes(n));
+function dossierIds(d){const W=typeof SEMAINES!=="undefined"?SEMAINES:[];return W.filter(w=>d.semaines.includes(w.n)).flatMap(w=>w.lecons).filter(id=>L[id])}
+function dossierState(d){const ids=dossierIds(d),dn=ids.filter(id=>S.results[id]&&S.results[id].ok).length;return {ids,dn,total:ids.length,done:ids.length>0&&dn===ids.length,badge:(S.badges||{})[d.id]}}
+function checkBadges(show){let n=0;S.badges=S.badges||{};DOSS().forEach(d=>{const st=dossierState(d);if(st.done&&!S.badges[d.id]){S.badges[d.id]=today();n++;if(show)setTimeout(()=>{confetti();toast("Badge gagné : "+d.titre)},900)}});if(n)save();return n}
+const badgeSVG=(s,on)=>'<svg width="'+s+'" height="'+s+'" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="bdg'+(on?1:0)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(on?"#9aa0e6":"#c9c9cf")+'"/><stop offset="1" stop-color="'+(on?"#3c3489":"#8e8e96")+'"/></linearGradient></defs><circle cx="24" cy="24" r="22" fill="url(#bdg'+(on?1:0)+')"/><circle cx="24" cy="24" r="17.5" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1.2"/><g transform="translate(10.5 9.5) scale(.27)" fill="#fff"><path d="M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z" opacity=".65"/><path d="M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z" opacity=".85"/><path d="M42 80A8 8 0 0 1 58 80Z"/></g></svg>';
+function dossierCover(d){const st=dossierState(d),pc=st.total?Math.round(st.dn/st.total*100):0;
+ return '<div class="dcv"><span class="dtg">DOSSIER'+(d.date?' · '+esc(d.date).toUpperCase():'')+'</span><div class="dtt">'+esc(d.titre)+'</div>'+(d.sous?'<div class="dss">'+esc(d.sous)+'</div>':'')+
+ (st.total?'<div class="bar"><i style="width:'+pc+'%"></i></div><div class="dmt">'+st.dn+' / '+st.total+' leçons · semaine'+(d.semaines.length>1?'s ':' ')+d.semaines.join(" et ")+'</div>':'<div class="dmt" style="margin-top:10px">Bientôt dans ton parcours</div>')+
+ '<div class="dbd">'+badgeSVG(26,!!st.badge)+'<span>'+(st.badge?'Badge gagné le '+esc(dayLong(st.badge)):'Termine le dossier pour gagner son badge')+'</span></div></div>'}
+function badgesHTML(){const D=DOSS();if(!D.length)return"";const got=D.filter(d=>(S.badges||{})[d.id]).length;
+ return '<div class="sect">Mes badges · '+got+' / '+D.length+'</div><div class="card bdgs">'+D.map(d=>{const st=dossierState(d);return '<div class="bdi'+(st.badge?'':' off')+'">'+badgeSVG(56,!!st.badge)+'<b>'+esc(d.titre)+'</b><small>'+(st.badge?'Gagné':st.total?st.dn+' / '+st.total:'Bientôt')+'</small></div>'}).join("")+'</div>'}
+
 /* Collection : tes cartes d'abord, les emplacements vides repliés */
 function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.filter((l,i)=>ts[i]>=0),cnt=[0,1,2,3].map(t=>ts.filter(x=>x===t).length);
  const lo=LANG.filter(it=>lRar(it.id)>=0);
@@ -2321,6 +2351,7 @@ function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.fi
  h+='<div class="sect">Cartes Le mot juste · '+lo.length+' / '+LANG.length+'</div>'+(lo.length?'<div class="cards">'+lo.map(it=>'<button class="cslot" data-lcard="'+it.id+'">'+langCard(it,lRar(it.id),"sm")+'</button>').join("")+'</div>':'<div class="card colh"><p class="mut" style="margin:0">Chaque point du « Mot juste » réussi sans faute te donne sa carte. Elle monte de rareté à 2, 3 puis 5 réussites.</p></div>');
  return h}
 
+try{checkBadges(false)}catch(e){}
 shell();
 /* Socle Berinserg : fond figé sous les feuilles + centre de notifications façon iPhone (glisser à gauche pour effacer) */
 (function(){

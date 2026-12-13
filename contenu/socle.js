@@ -1456,3 +1456,13 @@ semaine(2,["eratosthene","mythologie","revolution-francaise","inflation","biais-
 semaine(3,["socrate","impressionnisme","union-europeenne","desinformation","fusion","mars"]);
 semaine(4,["victor-hugo","mur-berlin","biodiversite","justice","voiture-electrique","vieillissement"]);
 semaine(5,["cinema","jeux-video","rap"]); /* Culture pop : 3 leçons à ajouter avec le lot de janvier */
+
+/* =====================================================================
+   DOSSIERS THÉMATIQUES : 1 ou 2 semaines du parcours réunies autour d'un thème.
+   À ajouter dans le lot du mois, après les semaines concernées :
+   dossier({id:"espace",titre:"L'aventure spatiale",sous:"De Spoutnik à Mars, en 2 semaines.",
+            date:"Mars 2027",semaines:[9,10]});
+   L'id d'un dossier publié ne change jamais (le badge de chacun y est lié).
+   ===================================================================== */
+const DOSSIERS=[];
+function dossier(o){if(!o||!o.id||DOSSIERS.some(d=>d.id===o.id))return;DOSSIERS.push(Object.assign({sous:"",date:"",semaines:[]},o))}

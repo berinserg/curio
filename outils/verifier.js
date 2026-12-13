@@ -25,6 +25,7 @@ let lots=[];try{const L=fs.readFileSync(path.join(ROOT,"contenu/lots.js"),"utf8"
 lots.forEach(n=>{const f=path.join(ROOT,"contenu","lot-"+n+".js");if(!fs.existsSync(f)){console.log("ERREUR  lots.js annonce lot-"+n+".js, mais ce fichier n'existe pas");process.exitCode=1}else run(f,"lot-"+n+".js")});
 const extra=process.argv[2];if(extra)run(path.resolve(extra),path.basename(extra));
 const F=vm.runInContext("FULL_LESSONS",ctx),O=vm.runInContext("OLD_LESSONS",ctx),W=vm.runInContext("SEMAINES",ctx);
+const DS=vm.runInContext("typeof DOSSIERS==='undefined'?[]:DOSSIERS",ctx);
 
 let E=0,A=0;const err=(id,m)=>{E++;console.log("ERREUR  ["+id+"] "+m)},warn=(id,m)=>{A++;console.log("À RELIRE ["+id+"] "+m)};
 const isStr=v=>typeof v==="string"&&v.trim().length>0,arr=(v,n)=>Array.isArray(v)&&(n===undefined||v.length>=n);
@@ -96,6 +97,8 @@ const inW=new Map();W.forEach(w=>{if(w.lecons.length>6)err("semaine "+w.n,w.leco
  const d=w.lecons.map(id=>(F.find(l=>l.id===id)||{}).dir).filter(Boolean);if(w.lecons.length===6&&new Set(d).size<3)warn("semaine "+w.n,"ne mélange pas passé, présent et futur");
  if(w.lecons.length<6)warn("semaine "+w.n,"incomplète : "+w.lecons.length+" leçon(s) sur 6")});
 F.forEach(l=>{if(!inW.has(l.id))warn(l.id,"n'est dans aucune semaine : ajoute-la avec semaine(n,[…])")});
+const inD=new Map();DS.forEach(d=>{const id="dossier "+d.id;if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id))err(id,"id invalide");if(!d.titre)err(id,"titre manquant");if(d.titre&&d.titre.length>32)warn(id,"titre long ("+d.titre.length+" caractères, idéal ≤ 28)");
+ if(!Array.isArray(d.semaines)||!d.semaines.length)err(id,"semaines : liste des numéros de semaine, ex. [9,10]");else d.semaines.forEach(n=>{if(inD.has(n))err(id,"la semaine "+n+" est déjà dans le dossier « "+inD.get(n)+" »");inD.set(n,d.id);if(!W.some(w=>w.n===n))warn(id,"la semaine "+n+" n'existe pas encore : le dossier s'affichera « Bientôt »")})});
 const ns=W.map(w=>w.n);ns.forEach((n,i)=>{if(i&&n!==ns[i-1]+1)err("semaines","il manque la semaine "+(ns[i-1]+1))});
 console.log("\n"+F.length+" leçons complètes · "+W.length+" semaines · "+E+" erreur(s) · "+A+" point(s) à relire");
 console.log(E?"À CORRIGER avant de publier.":"OK : le contenu peut être publié.");

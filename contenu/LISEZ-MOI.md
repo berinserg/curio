@@ -26,8 +26,15 @@ semaine(5,["bande-dessinee","photographie","series-tv"]); // complète la semain
 semaine(6,["…","…","…","…","…","…"]);
 ```
 
+## Dossier thématique (tous les 2 à 3 mois)
+Dans le lot du mois, après les semaines concernées :
+```js
+dossier({id:"espace", titre:"L'aventure spatiale", sous:"De Spoutnik à Mars, en 2 semaines.", date:"Mars 2027", semaines:[9,10]});
+```
+Le dossier apparaît dans Parcours avec sa couverture, et son badge se gagne en terminant toutes ses leçons.
+
 ## Règles d'or
-1. Un id de leçon publié ne change jamais et n'est jamais réutilisé.
+1. Un id de leçon ou de dossier publié ne change jamais et n'est jamais réutilisé.
 2. On ajoute, on ne retire pas : ni leçon publiée, ni mois de `lots.js`.
 3. Une semaine = 6 leçons, avec du passé, du présent et du futur.
 4. Le vérificateur doit afficher « 0 erreur(s) » avant de publier.
