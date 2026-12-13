@@ -890,6 +890,10 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .bdi{display:flex;flex-direction:column;align-items:center;gap:4px}
 .bdi b{font-size:13px;line-height:1.25}.bdi small{font-size:12px;color:var(--mut)}
 .bdi.off b{color:var(--mut)}
+.ia4{width:290px;padding:16px;border-radius:24px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 14px 34px rgba(0,0,0,.08);text-align:left}
+.ia4b{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:var(--fill);font-size:13px;color:var(--mut);margin-bottom:12px}.ia4b i{width:8px;height:8px;border-radius:50%;background:#1fb5a3;flex:none}
+.ia4r{display:flex;align-items:center;gap:12px;padding:9px 4px;font-size:15px;font-weight:600}.ia4r i{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-style:normal;font-size:12px;font-weight:800}.ia4ok{width:56px;height:56px;border-radius:50%;background:#1fb5a3;margin:4px auto 0}
+.ia4p{margin-top:10px;display:inline-block;padding:7px 12px;border-radius:99px;background:rgba(123,108,246,.12);color:var(--lavh);font-size:12.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -1462,7 +1466,7 @@ function renderOb(){
  const st=obSteps(),k=st[ob.i],p=ob.p,n=st.filter(x=>x!=="intro").length,idx=st.slice(0,ob.i+1).filter(x=>x!=="intro").length;
  let h="",can=true,next="Continuer";
  const tg=(arr,v)=>arr.includes(v);
- if(k==="intro"){h=introHTML();next=(ob.slide||0)<2?"Suivant":"Commencer"}
+ if(k==="intro"){h=introHTML();next=(ob.slide||0)<3?"Suivant":"Commencer"}
  else if(k==="name"){h='<h1>Comment t\'appelles-tu ?</h1><p class="tp">Curio te dira bonjour par ton prénom. Il reste sur ton téléphone.</p><input id="obn" enterkeyhint="next" maxlength="24" placeholder="Ton prénom" autocomplete="given-name" autocapitalize="words" value="'+esc(p.name)+'" style="text-align:center;font-size:20px;padding:14px">'}
  else if(k==="why"){h='<h1>Pourquoi veux-tu te cultiver ?</h1><p class="tp">Choisis tout ce qui te correspond. Ça oriente le ton et les exemples.</p><div class="chips">'+WHY.map(w=>'<button class="qc'+(tg(p.why,w[0])?" on":"")+'" data-a="why" data-v="'+w[0]+'">'+esc(w[1])+'</button>').join("")+'</div>';can=p.why.length>0}
  else if(k==="dirs"){h='<h1>Où veux-tu voyager ?</h1><p class="tp">Une, deux ou les trois directions. Ton parcours alternera entre elles.</p><div class="opts">'+Object.entries(DIRS).map(([kk,d])=>optCard(tg(p.dirs,kk),'data-a="dirs" data-v="'+kk+'"',d.l,d.s)).join("")+'</div>';can=p.dirs.length>0}
@@ -1486,7 +1490,7 @@ function renderOb(){
  root.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>{ob.start=b.dataset.start;renderOb()});
  const grab=()=>{const n1=$("#obn");if(n1)p.name=n1.value.replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());const d=$("#obd");if(d)p.deep=d.value.trim()};
  const bb=$("#obb");if(bb)bb.onclick=()=>{grab();if(ob.i){ob.i--;renderOb()}else{ob=null;shell()}};
- $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=2){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
+ $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=3){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<3){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
   const edit=ob.edit;S.profile=JSON.parse(JSON.stringify(p));
   const done=Object.keys(S.results).filter(id=>S.results[id].ok);
   S.path=[...done,...buildPath(p).filter(id=>!done.includes(id))];S.pos=done.length;
@@ -1998,7 +2002,7 @@ function renderOb(){
  applyTheme();
  const st=obSteps(),k=st[ob.i],p=ob.p,steps=st.filter(x=>x!=="intro"),n=steps.length,idx=steps.indexOf(k)+1;
  let h="",can=true,next="Continuer";const tg=(a,v)=>a.includes(v);
- if(k==="intro"){h=introHTML();next=(ob.slide||0)<2?"Suivant":"Commencer"}
+ if(k==="intro"){h=introHTML();next=(ob.slide||0)<3?"Suivant":"Commencer"}
  else if(k==="profil"){h='<div class="obhero">'+avatarSVG(p.avatar,104)+'</div><h1 class="c">'+(p.name?"Salut, "+esc(p.name)+" !":"Faisons connaissance")+'</h1><p class="tp c">Ton prénom, ton compagnon de route et ta couleur.</p><input id="obn" enterkeyhint="done" maxlength="24" placeholder="Ton prénom" autocomplete="given-name" autocapitalize="words" value="'+esc(p.name)+'" class="obin"><div class="grp">Ton compagnon</div><div class="avg">'+AVATARS.map((a,i)=>'<button class="avb'+(p.avatar===i?" on":"")+'" data-av="'+i+'" aria-label="'+a.n+'">'+avatarSVG(i,52)+'<small>'+a.n+'</small></button>').join("")+'</div><div class="grp">Ta couleur</div><div class="accr">'+Object.entries(ACC).map(([kk,a])=>'<button class="accb'+(S.settings.accent===kk?" on":"")+'" data-acc2="'+kk+'" aria-label="'+a.n+'" style="--c:'+a.c+'"><i></i></button>').join("")+'</div>'}
  else if(k==="why"){h='<h1>Qu\'est-ce qui te motive ?</h1><p class="tp">Choisis tout ce qui te parle. Ça oriente le ton et les exemples.</p><div class="tiles">'+WHY.map(w=>tile(tg(p.why,w[0]),'data-a="why" data-v="'+w[0]+'"',WHYI[w[0]]||"star",w[1])).join("")+'</div>';can=p.why.length>0}
  else if(k==="dirs"){h='<h1>Où veux-tu voyager ?</h1><p class="tp">Une, deux ou les trois. Ton parcours alternera entre elles.</p><div class="dirs">'+Object.entries(DIRS).map(([kk,d])=>'<button class="dirc'+(tg(p.dirs,kk)?" on":"")+'" data-a="dirs" data-v="'+kk+'" style="'+dirStyle(kk)+'"><span class="di">'+ic(DIRI[kk],24)+'</span><span class="dt"><b>'+esc(d.l)+'</b><small>'+esc(d.s)+'</small></span><span class="ti-k">'+ic("check",14)+'</span></button>').join("")+'</div>'+
@@ -2032,7 +2036,7 @@ function renderOb(){
  const nmI=$("#obn");if(nmI)nmI.oninput=()=>{const t=nmI.value.trim().split(" ")[0];const h1=root.querySelector("h1.c");if(h1)h1.textContent=t?"Salut, "+t.charAt(0).toUpperCase()+t.slice(1)+" !":"Faisons connaissance"};
  function grab(){const n1=$("#obn");if(n1)p.name=n1.value.replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());const d=$("#obd");if(d)p.deep=d.value.trim()}
  const bb=$("#obb");if(bb)bb.onclick=()=>{grab();if(ob.i){ob.i--;renderOb()}else{ob=null;shell()}};
- $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=2){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
+ $("#obx").onclick=()=>{grab();if(ob.replay&&k==="intro"&&(ob.slide||0)>=3){ob=null;shell();return}if(k==="intro"&&(ob.slide||0)<3){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
   const edit=ob.edit;if(p.remind)S.settings.remind=p.remind;S.settings.nfOn=p.nfOn!==false;delete p.remind;delete p.nfOn;if(!p.minutes)p.minutes="10";if(!edit)S.seenV=NEWS[0].v;S.profile=JSON.parse(JSON.stringify(p));
   const done=Object.keys(S.results).filter(id=>S.results[id].ok);
   S.path=[...done,...buildPath(p).filter(id=>!done.includes(id))];S.pos=done.length;
@@ -2045,11 +2049,13 @@ const TEMPS={"5":["2 min","option","2 min","1 min"],"10":["3 min","2 min","3 min
 function introArt2(){const m=(ob&&ob.p&&ob.p.minutes)||"10",t=TEMPS[m];return '<div class="seg2" role="tablist">'+["5","10","15"].map(x=>'<button class="'+(x===m?"on":"")+'" data-imin="'+x+'">'+x+' min</button>').join("")+'</div><div class="ia2">'+[["book","Lire","L'essentiel, clair et sans jargon","#7b6cf6"],["play","Regarder","Une vidéo animée en musique","#1fb5a3"],["pen","S'entraîner","Des exercices variés","#3d86ff"],["abc","Le mot juste","Orthographe, vocabulaire, expressions","#ff8fbf"]].map((r,i)=>'<div class="ia2r" style="--c:'+r[3]+';animation-delay:'+(.08+i*.12)+'s"><span class="ia2i">'+ic(r[0],20)+'</span><span class="ia2t"><b>'+r[1]+'</b><small>'+r[2]+'</small></span><span class="ia2n">'+t[i]+'</span></div>').join("")+'</div>'}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-imin]");if(!b||!ob)return;ob.p.minutes=b.dataset.imin;const t=TEMPS[ob.p.minutes];document.querySelectorAll("[data-imin]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".ia2n").forEach((n,i)=>{n.textContent=t[i];n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")});snd("tap")});
 function introArt3(){const ex=[["pyramides",0],["sommeil",2],["artemis",3]].filter(x=>L[x[0]]);return '<div class="ia3">'+ex.map((x,i)=>holoCard(L[x[0]],x[1],"f"+i)).join("")+'</div><div class="ia3w">'+[1,2,3,4,5,6].map(i=>'<i>'+i+'</i>').join("")+'<i class="tr">'+ic("trophy",13)+'</i></div>'}
+function introArt4(){const st=(window.navigator.standalone===true)||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);if(st)return '<div class="ia4" style="text-align:center"><div class="ia4ok"></div><div style="font-weight:700;font-size:16px;margin-top:12px">Curio est sur ton écran d’accueil</div><div class="ia4p">Bientôt : sauvegarde en ligne</div></div>';return '<div class="ia4"><div class="ia4b"><i></i>Safari · berinserg.github.io/curio</div>'+[["1","Ouvre Curio dans Safari","#7b6cf6"],["2","Touche Partager <svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-2px\"><path d=\"M12 3v12M8 7l4-4 4 4\"/><path d=\"M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/></svg>","#1fb5a3"],["3","« Sur l’écran d’accueil »","#3d86ff"]].map(x=>'<div class="ia4r"><i style="background:'+x[2]+'">'+x[0]+'</i>'+x[1]+'</div>').join("")+'<div class="ia4p">Bientôt : sauvegarde en ligne</div></div>'}
 function introHTML(){const s=ob.slide||0;
  const sl=[[introArt1(),"Un peu de culture générale, chaque jour","Curio t'apprend un sujet par jour, du passé, du présent ou du futur, pour comprendre le monde et être à l'aise en conversation."],
   [introArt2(),"4 temps, à ton rythme","5, 10 ou 15 minutes par jour : tu lis, tu regardes, tu t'entraînes, puis tu travailles le mot juste. Tu pourras changer quand tu veux."],
-  [introArt3(),"6 jours, puis ton bilan","Le 7e jour, un grand test montre ce que tu maîtrises. Chaque leçon réussie te donne une carte à collectionner et à faire briller."]];
- return '<div class="car" id="car">'+sl.map((x,i)=>'<section class="sl'+(i===s?" vis":"")+'"><div class="sl-art">'+x[0]+'</div><h1>'+x[1]+'</h1><p class="tp">'+x[2]+'</p></section>').join("")+'</div><div class="cdots">'+[0,1,2].map(i=>'<i class="'+(i===s?"on":"")+'"></i>').join("")+'</div>'}
+  [introArt3(),"6 jours, puis ton bilan","Le 7e jour, un grand test montre ce que tu maîtrises. Chaque leçon réussie te donne une carte à collectionner et à faire briller."],
+  [introArt4(),(window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))?"C'est bien installé":"Mets Curio sur ton écran d'accueil",(window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches))?"Ta progression est enregistrée sur ce téléphone : ouvre toujours Curio depuis cette icône et ne la supprime pas. Une sauvegarde en ligne arrive dans les prochaines semaines.":"Avant de commencer, installe Curio comme une vraie app : c'est là que ta progression sera enregistrée. Évite la navigation privée et n'efface pas ton historique. Sur Android : menu ⋮, puis « Ajouter à l'écran d'accueil ». Une sauvegarde en ligne arrive bientôt."]];
+ return '<div class="car" id="car">'+sl.map((x,i)=>'<section class="sl'+(i===s?" vis":"")+'"><div class="sl-art">'+x[0]+'</div><h1>'+x[1]+'</h1><p class="tp">'+x[2]+'</p></section>').join("")+'</div><div class="cdots">'+[0,1,2,3].map(i=>'<i class="'+(i===s?"on":"")+'"></i>').join("")+'</div>'}
 
 /* ---------- Langue : 25 % de chaque séance, « Repère la faute » ---------- */
 function langView(LG){const it=LG.it,tot=LG.items.length;
@@ -2226,7 +2232,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.6.4";
+const CURIO_V="1.6.5";
 const NEWS=[
   {v:"1.5.0",d:"2026-12-13",t:"Ta carte de profil",items:["Dans Mon savoir, « Partager mon profil » crée ta carte Curio : tes points, ton titre, tes 6 compétences sur 100, ton record et ton meilleur grand test.","Enregistre-la dans Photos ou envoie-la à tes amis : et eux, ils en sont où ?"]},
   {v:"1.4.0",d:"2026-12-13",t:"Mon savoir s'enrichit",items:["Ma progression : ta semaine, tes leçons sur le passé, le présent et le futur, et celles que tu as maîtrisées au grand test.","Ta série de jours d'apprentissage, avec ton record.","Mes grands tests : tes résultats semaine après semaine, ton meilleur score et ta moyenne."]},
