@@ -2254,8 +2254,8 @@ const SKL=[["dates","DATES"],["ordre","CHRONOLOGIE"],["personnages","PERSONNAGES
 function profileData(){const rk=rankOf(S.xp||0),ok=LESSONS.filter(l=>S.results[l.id]&&S.results[l.id].ok),st=streaks();
  const dirN=d=>ok.filter(l=>l.dir===d).length,dn={passe:dirN("passe"),present:dirN("present"),futur:dirN("futur")};
  const tops=Object.entries(dn).sort((a,b)=>b[1]-a[1]),mx=tops[0][1],mn=tops[2][1];
- const title=!ok.length?"Nouveau curieux":ok.length>=6&&mx-mn<=1?"Esprit encyclopédique":{passe:"Spécialiste du passé",present:"Expert du présent",futur:"Explorateur du futur"}[tops[0][0]];
- const sk=SKL.map(([k,n])=>{const v=(S.skills||{})[k];return [n,v&&v[1]>0?Math.round(v[0]/v[1]*100):null]});
+ const title=ok.length<3?"Nouveau curieux":ok.length>=6&&mx-mn<=1?"Esprit encyclopédique":{passe:"Spécialiste du passé",present:"Expert du présent",futur:"Explorateur du futur"}[tops[0][0]];
+ const sk=SKL.map(([k,n])=>{const v=(S.skills||{})[k];return [n,v&&v[1]>=6?Math.round(v[0]/v[1]*100):null]});
  const B=(S.bilans||[]).filter(b=>b.total>0),best=B.length?Math.max(...B.map(b=>Math.round(b.score/b.total*100))):null;
  const rar=LESSONS.map(l=>rarityOf(l.id)),cards=rar.filter(t=>t>=0).length,rares=rar.filter(t=>t>=1).length;
  return {name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sk,done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
@@ -2284,7 +2284,10 @@ function drawProfileCard(){return new Promise(res=>{
  const ax=W-M-150,ay=470;c.beginPath();c.arc(ax,ay,170,0,Math.PI*2);c.fillStyle=D?"rgba(255,255,255,.06)":"rgba(255,255,255,.7)";c.fill();
  /* Stats de compétences */
  line(810);
- P.sk.forEach(([n,v],i)=>{const col=i%2,row=Math.floor(i/2),x=M+col*((W-2*M)/2),y=930+row*128;
+ if(P.done<3){rr(M,880,W-2*M,300,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
+  txt("Mes 6 compétences",W/2,1000,F(800,50),T.tx,"center",-1);txt("se débloquent après 3 leçons",W/2,1056,F(500,32),T.mu,"center");
+  txt(P.done+" / 3",W/2,1118,F(700,30),T.ac,"center",2)}
+ else P.sk.forEach(([n,v],i)=>{const col=i%2,row=Math.floor(i/2),x=M+col*((W-2*M)/2),y=930+row*128;
   txt(v==null?"–":String(v),x,y,F(800,86),T.tx,"left",-2);c.font=F(800,86);const w=Math.max(c.measureText(v==null?"–":String(v)).width,96);txt(n,x+w+22,y-12,F(700,26),T.mu,"left",3)});
  line(1222);
  /* Chiffres clés */
@@ -2293,7 +2296,7 @@ function drawProfileCard(){return new Promise(res=>{
  /* Passé / présent / futur */
  const by=1450,bw=W-2*M;rr(M,by,bw,22,11);c.fillStyle=T.track;c.fill();c.save();rr(M,by,bw,22,11);c.clip();let bx=M;
  [P.dn.passe,P.dn.present,P.dn.futur].forEach((n,i)=>{const w=bw*n/Math.max(1,P.total);c.fillStyle=T.dir[i];c.fillRect(bx,by,w,22);bx+=w});c.restore();
- txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" ("+P.rares+" rare"+(P.rares>1?"s":"")+" ou mieux)":""),M,1522,F(500,28),T.mu);
+ txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" dont "+P.rares+" rare"+(P.rares>1?"s":""):""),M,1522,F(500,28),T.mu);
  /* Défi */
  rr(M,1590,W-2*M,190,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
  txt("Et toi, tu en es où ?",W/2,1700,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1746,F(500,26),T.mu,"center");
