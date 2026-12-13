@@ -761,6 +761,7 @@ body.obm .ob.intro .car{flex:1;min-height:0}
 .nfx{width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--tx);display:grid;place-items:center;padding:0}
 .nfi{display:flex;gap:12px;padding:14px;border-radius:18px;background:var(--soft);margin-bottom:10px}
 .nfi.rd{opacity:.72}
+.nfi{touch-action:pan-y;will-change:transform}
 .nfg{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}
 .nfb{flex:1;min-width:0}.nfb b{display:block;font-size:15.5px;margin-bottom:2px}.nfb .mut{font-size:14px;line-height:1.4}
 .nfa{display:flex;gap:8px;margin-top:10px}
@@ -3511,7 +3512,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.3.0";
+const CURIO_V="1.3.1";
 const NEWS=[
   {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
@@ -3584,6 +3585,27 @@ function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.fi
  return h}
 
 shell();
+/* Socle Berinserg : fond figé sous les feuilles + centre de notifications façon iPhone (glisser à gauche pour effacer) */
+(function(){
+var sx=0,sy=0,lx=0,ly=0,inS=null,sw=null;
+function scr(el,hx,stop){for(;el&&el.nodeType===1&&el!==document.body;el=el.parentElement){var cs=getComputedStyle(el),o=hx?cs.overflowX:cs.overflowY;if((o==="auto"||o==="scroll")&&(hx?el.scrollWidth>el.clientWidth+1:el.scrollHeight>el.clientHeight+1))return el;if(el===stop)break}return null}
+document.addEventListener("touchstart",function(e){if(e.touches.length>1)return;var t=e.touches[0],g=e.target;sx=lx=t.clientX;sy=ly=t.clientY;sw=null;
+ inS=document.querySelector(".sheet")?((g.closest&&g.closest(".sheet"))||"out"):null;
+ var it=inS&&g.closest&&g.closest(".nfi");if(it&&!g.closest("input,select,textarea"))sw={it:it,dx:0,lock:0,t:Date.now()}},{passive:true});
+document.addEventListener("touchmove",function(e){if(!inS||e.touches.length>1)return;var t=e.touches[0],dx=t.clientX-lx,dy=t.clientY-ly,ax=t.clientX-sx,ay=t.clientY-sy;lx=t.clientX;ly=t.clientY;
+ if(sw&&!sw.lock){if(Math.abs(ax)>8&&Math.abs(ax)>Math.abs(ay)*1.2){sw.lock=1;sw.it.style.transition="none"}else if(Math.abs(ay)>8)sw=null}
+ if(sw&&sw.lock){e.preventDefault();sw.dx=ax<0?ax:ax/4;sw.it.style.transform="translateX("+sw.dx+"px)";sw.it.style.opacity=String(Math.max(.3,1+Math.min(0,sw.dx)/280));return}
+ if(inS==="out"){e.preventDefault();return}
+ var g=e.target;if(g.closest&&g.closest("input[type=range]"))return;
+ var hx=Math.abs(ax)>Math.abs(ay),el=scr(g,hx,inS);if(!el){e.preventDefault();return}
+ if(hx?((dx>0&&el.scrollLeft<=0)||(dx<0&&el.scrollLeft+el.clientWidth>=el.scrollWidth-1)):((dy>0&&el.scrollTop<=0)||(dy<0&&el.scrollTop+el.clientHeight>=el.scrollHeight-1)))e.preventDefault()},{passive:false});
+function swEnd(){var s=sw;sw=null;if(!s||!s.lock)return;var it=s.it,fast=s.dx<-40&&Date.now()-s.t<260;it.style.transition="transform .22s cubic-bezier(.2,.8,.2,1),opacity .22s";
+ if(s.dx<-100||fast){it.style.transform="translateX(-115%)";it.style.opacity="0";
+  setTimeout(function(){var h=it.offsetHeight;it.style.overflow="hidden";it.style.height=h+"px";void it.offsetHeight;it.style.transition="height .2s ease,margin .2s ease,padding .2s ease";it.style.height="0";it.style.marginBottom="0";it.style.paddingTop="0";it.style.paddingBottom="0";
+   setTimeout(function(){var b=it.querySelector("[data-nf=del],.nfd");if(b)b.click()},200)},200)}
+ else{it.style.transform="";it.style.opacity=""}}
+document.addEventListener("touchend",swEnd,{passive:true});document.addEventListener("touchcancel",swEnd,{passive:true});
+})();
 </script>
 <script>(function(){var e=document.getElementById("splash");if(!e)return;function r(){if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}try{e.addEventListener("click",r)}catch(x){}setTimeout(r,1050)})();</script>
 </body>
