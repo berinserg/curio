@@ -3292,7 +3292,7 @@ function renderOb(){
  function grab(){const n1=$("#obn");if(n1)p.name=n1.value.replace(/\s+/g," ").trim().slice(0,24).replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());const d=$("#obd");if(d)p.deep=d.value.trim()}
  const bb=$("#obb");if(bb)bb.onclick=()=>{grab();if(ob.i){ob.i--;renderOb()}else{ob=null;shell()}};
  $("#obx").onclick=()=>{grab();if(k==="intro"&&(ob.slide||0)<2){introNext();return}if(k!=="ready"){ob.i++;renderOb();return}
-  const edit=ob.edit;if(p.remind)S.settings.remind=p.remind;S.settings.nfOn=p.nfOn!==false;delete p.remind;delete p.nfOn;if(!p.minutes)p.minutes="10";if(!edit)S.seenV=CURIO_V;S.profile=JSON.parse(JSON.stringify(p));
+  const edit=ob.edit;if(p.remind)S.settings.remind=p.remind;S.settings.nfOn=p.nfOn!==false;delete p.remind;delete p.nfOn;if(!p.minutes)p.minutes="10";if(!edit)S.seenV=NEWS[0].v;S.profile=JSON.parse(JSON.stringify(p));
   const done=Object.keys(S.results).filter(id=>S.results[id].ok);
   S.path=[...done,...buildPath(p).filter(id=>!done.includes(id))];S.pos=done.length;
   if(!edit){S.start=ob.start==="monday"?nextMonday():today();S.settings.music=true}
@@ -3460,9 +3460,10 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
 /* =====================================================================
    v0.11 : cloche (rappel quotidien + nouveautés), Mon savoir en tableau de bord
    ===================================================================== */
+/* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
+function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
 const CURIO_V="1.1.1";
 const NEWS=[
-  {v:"1.1.1",d:"2026-12-13",t:"Nom en grand",items:["Le nom Curio est plus grand en haut de l'écran, à la même taille que dans MonBudget."]},
  {v:"1.1.0",d:"2026-12-13",t:"Nouvel en-tête",items:["L'en-tête est plus épuré : le nom Curio seul, avec la lumière lavande de ton icône. La signature Berinserg reste en bas des Réglages."]},
  {v:"1.0.2",d:"2026-12-13",t:"Nouvelle icône",items:["Curio a une nouvelle icône aux couleurs de Berinserg, assortie à celle de MonBudget. Pour la voir sur ton écran d'accueil, supprime l'ancienne icône puis rajoute Curio depuis Safari (Partager, puis « Sur l'écran d'accueil »)."]},
  {v:"1.0.0",d:"2026-12-13",t:"Curio 1.0 : la cloche arrive",items:["Curio passe en version 1.0.0, numérotée comme sur l'App Store.","Une cloche en haut à droite : ton rappel quotidien à l'heure de ton choix, et les nouveautés de chaque mise à jour.","« Mon savoir » devient un tableau de bord : niveau, chiffres clés, collection, puis le reste.","Le premier écran montre les séances de 5, 10 ou 15 minutes.","Cartes « Le mot juste » mieux cadrées, et pages d'accueil sans bande en bas."]},
@@ -3472,7 +3473,7 @@ const BELLI='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke=
  BELLF='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17h12l-1.6-2.2v-4a4.4 4.4 0 0 0-8.8 0v4L6 17z"/><path d="M10 20a2 2 0 0 0 4 0" fill="none"/></svg>';
 function nfRead(k,v){S.nfRead=S.nfRead||{};S.nfRead[k]=v||1;const ks=Object.keys(S.nfRead);while(ks.length>60)delete S.nfRead[ks.shift()]}
 function nfList(){const L=[],R=S.nfRead||{},n=new Date(),ms=n.getHours()*60+n.getMinutes();
- if(S.seenV!==CURIO_V){const nw=NEWS[0],k="news:"+nw.v;if(R[k]!==2)L.push({k,t:"news",r:R[k]===1,title:"Nouveau dans Curio "+nw.v,text:nw.t+" : "+nw.items.length+" changements."})}
+ if(vlt(S.seenV,NEWS[0].v)){const nw=NEWS[0],k="news:"+nw.v;if(R[k]!==2)L.push({k,t:"news",r:R[k]===1,title:"Nouveau dans Curio "+nw.v,text:nw.t+" : "+nw.items.length+" changements."})}
  if(S.settings.nfOn!==false&&started&&started()&&!(doneToday&&doneToday())){const tm=(S.settings.remind||"19:00").split(":");if(ms>=+tm[0]*60+ +tm[1]){const k="jour:"+today();if(R[k]!==2)L.push({k,t:"jour",r:R[k]===1,title:"C'est l'heure de ta séance",text:(bilanReady&&bilanReady())?"Ton grand test et ton bilan t'attendent.":"Quelques minutes pour apprendre quelque chose de nouveau aujourd'hui."})}}
  return L.sort((a,b)=>(a.r?1:0)-(b.r?1:0))}
 function bellUpd(force){const el=$("#me");if(!el)return;const n=nfList().filter(x=>!x.r).length;if(!force&&el.dataset.n===String(n))return;el.dataset.n=String(n);el.className="bl bell"+(n?" on":"");el.innerHTML=(n?BELLF:BELLI)+(n?'<i class="bd">'+n+'</i>':"");el.setAttribute("aria-label",n?n+" notification"+(n>1?"s":""):"Notifications")}
@@ -3484,8 +3485,8 @@ function nfOpen(){const m=document.createElement("div");m.className="sheet nfsh"
  function L0(){nfList().forEach(x=>{if(!x.r)nfRead(x.k,1)});save()}
  m.onclick=e=>{if(e.target===m){m.remove();bellUpd(true);return}const b=e.target.closest("[data-nf]");if(!b)return;const a=b.dataset.nf,k=b.dataset.k;
   if(a==="close"){m.remove();bellUpd(true)}
-  else if(a==="del"){nfRead(k,2);if(k.startsWith("news:"))S.seenV=CURIO_V;save();draw();bellUpd(true)}
-  else if(a==="news"){nfRead(k,2);S.seenV=CURIO_V;save();m.remove();bellUpd(true);newsSheet()}
+  else if(a==="del"){nfRead(k,2);if(k.startsWith("news:"))S.seenV=NEWS[0].v;save();draw();bellUpd(true)}
+  else if(a==="news"){nfRead(k,2);S.seenV=NEWS[0].v;save();m.remove();bellUpd(true);newsSheet()}
   else if(a==="go"){nfRead(k,2);save();m.remove();bellUpd(true);go("today")}
   else if(a==="set"){m.remove();bellUpd(true);tab="settings";rg="a";render(true)}};
  document.body.appendChild(m)}
