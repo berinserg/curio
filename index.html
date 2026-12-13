@@ -897,7 +897,7 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 <div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
 <div id="root"></div>
 <div class="toast" id="ts"></div>
-<script src="contenu/socle.js?v=1.6.1"></script>
+<script src="contenu/socle.js?v=1.6.2"></script>
 <script src="contenu/lots.js?v=1.6.0"></script>
 <script>
 /* =====================================================================
@@ -2182,7 +2182,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.6.1";
+const CURIO_V="1.6.2";
 const NEWS=[
   {v:"1.5.0",d:"2026-12-13",t:"Ta carte de profil",items:["Dans Mon savoir, « Partager mon profil » crée ta carte Curio : tes points, ton titre, tes 6 compétences sur 100, ton record et ton meilleur grand test.","Enregistre-la dans Photos ou envoie-la à tes amis : et eux, ils en sont où ?"]},
   {v:"1.4.0",d:"2026-12-13",t:"Mon savoir s'enrichit",items:["Ma progression : ta semaine, tes leçons sur le passé, le présent et le futur, et celles que tu as maîtrisées au grand test.","Ta série de jours d'apprentissage, avec ton record.","Mes grands tests : tes résultats semaine après semaine, ton meilleur score et ta moyenne."]},
