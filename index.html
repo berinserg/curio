@@ -872,6 +872,13 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 :root[data-theme="dark"] .tch i:not(.hl){background:#45486f}
 .tch i.hl{background:linear-gradient(180deg,var(--bar1),var(--bar2))}
 .tch .tv{font-size:11px;font-weight:600;color:var(--tx)}
+/* Carte de profil partageable */
+.shp{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 12px}
+.prfw{display:flex;flex-direction:column;align-items:center}
+.prfl{padding:60px 0;color:var(--mut)}
+.prfi{display:block;width:auto;max-width:100%;max-height:58vh;aspect-ratio:9/16;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.prf .pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.prfh{font-size:13px;text-align:center;margin:10px 4px 0}
 </style>
 </head>
 <body>
@@ -2161,8 +2168,9 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.4.0";
+const CURIO_V="1.5.0";
 const NEWS=[
+  {v:"1.5.0",d:"2026-12-13",t:"Ta carte de profil",items:["Dans Mon savoir, « Partager mon profil » crée ta carte Curio : tes points, ton titre, tes 6 compétences sur 100, ton record et ton meilleur grand test.","Enregistre-la dans Photos ou envoie-la à tes amis : et eux, ils en sont où ?"]},
   {v:"1.4.0",d:"2026-12-13",t:"Mon savoir s'enrichit",items:["Ma progression : ta semaine, tes leçons sur le passé, le présent et le futur, et celles que tu as maîtrisées au grand test.","Ta série de jours d'apprentissage, avec ton record.","Mes grands tests : tes résultats semaine après semaine, ton meilleur score et ta moyenne."]},
   {v:"1.3.0",d:"2026-12-13",t:"Mieux comprendre Curio",items:["La première semaine, une liste « Pour bien démarrer » t'accompagne sur l'écran Aujourd'hui.","Touche ton niveau pour voir comment tu gagnes des points et ce qu'il te manque pour le niveau suivant.","Dans Réglages, « Mes données et aide » permet de revoir la présentation et explique les mots de l'app : série, joker, cartes, bilan…"]},
   {v:"1.2.0",d:"2026-12-13",t:"Sauvegarde plus sûre",items:["La cloche te rappelle de copier ta sauvegarde si tu ne l'as pas fait depuis 30 jours. La date de ta dernière copie s'affiche dans Réglages, Mes données."]},
@@ -2207,7 +2215,7 @@ try{setInterval(()=>bellUpd(),30000);document.addEventListener("visibilitychange
 function vProgress(){
  const rs=Object.values(S.results),done=rs.filter(r=>r.ok).length,q=rs.reduce((a,r)=>[a[0]+r.score,a[1]+r.total],[0,0]),rate=q[1]?Math.round(q[0]/q[1]*100):0;
  const okL=Object.keys(S.results).filter(id=>S.results[id].ok&&L[id]),tl=okL.filter(id=>L[id].tell),wk=Object.keys(S.words),sm=Object.keys(S.summaries).filter(id=>L[id]),rk=rankOf(S.xp||0);
- let h='<div class="card dbh"><div class="dbh-a">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'</div><div class="dbh-t"><div class="mut">Ton niveau</div><div class="dbh-n">'+esc(rk.name)+'</div><div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut sm">'+(S.xp||0)+' pts'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div>';
+ let h='<div class="card dbh"><div class="dbh-a">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'</div><div class="dbh-t"><div class="mut">Ton niveau</div><div class="dbh-n">'+esc(rk.name)+'</div><div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut sm">'+(S.xp||0)+' pts'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant « '+esc(rk.nextName)+' »':'')+'</div></div></div><button class="fromb shp" data-act="shareprof">'+ic("share",17)+'Partager mon profil</button>';
  h+='<div class="kt4">'+[["book",done,"sujet"+(done>1?"s":"")+" compris","#7b6cf6"],["abc",wk.length,"mot"+(wk.length>1?"s":"")+" appris","#ff8fbf"],["check",q[1]?rate+" %":"–","de bonnes réponses","#1fb5a3"],["trophy",S.bilans.length,"bilan"+(S.bilans.length>1?"s":"")+" passé"+(S.bilans.length>1?"s":""),"#f5b73b"]].map(k=>'<div class="kt" style="--c:'+k[3]+'"><span class="kti">'+ic(k[0],16)+'</span><b>'+k[1]+'</b><small>'+k[2]+'</small></div>').join("")+'</div>';
  if(!done)h+='<div class="card dbe"><b>Ton tableau se remplit à chaque séance</b><p class="mut">Sujets compris, mots appris, cartes à collectionner : fais ta première séance pour démarrer.</p><button class="pbtn" data-go="today">'+ic("play",16)+'Aller à ma séance</button></div>';
  h+=progressCards();
@@ -2238,6 +2246,68 @@ function progressCards(){const okIds=LESSONS.filter(l=>S.results[l.id]&&S.result
  else{const pc=b=>Math.round(b.score/b.total*100),sh=B.slice(-8),best=B.reduce((a,b)=>pc(b)>pc(a)?b:a,B[0]),avg=Math.round(B.reduce((a,b)=>a+pc(b),0)/B.length);
   h+='<div class="tch">'+sh.map(b=>'<div><span class="tv">'+pc(b)+'</span><i class="'+(b===best?"hl":"")+'" style="height:'+Math.max(6,Math.round(pc(b)*.8))+'px"></i><span>S'+b.week+'</span></div>').join("")+'</div><div class="pgl" style="margin-top:8px;flex-direction:column;align-items:flex-start;gap:2px"><span class="mut">Meilleur : semaine '+best.week+' · '+best.score+' / '+best.total+'</span><span class="mut">Moyenne aux grands tests : '+avg+' %</span></div>'}
  return h+'</div>'}
+/* =====================================================================
+   Carte de profil partageable (9:16, 1080 × 1920) — dessinée dans l'app
+   ===================================================================== */
+IC.share='<path d="M12 3.5v11"/><path d="M8 7.2l4-3.7 4 3.7"/><path d="M8.5 10.5H6.5v9.5h11v-9.5h-2"/>';
+const SKL=[["dates","DATES"],["ordre","CHRONOLOGIE"],["personnages","PERSONNAGES"],["mecanismes","COMPRENDRE"],["vocabulaire","VOCABULAIRE"],["lieux","LIEUX"]];
+function profileData(){const rk=rankOf(S.xp||0),ok=LESSONS.filter(l=>S.results[l.id]&&S.results[l.id].ok),st=streaks();
+ const dirN=d=>ok.filter(l=>l.dir===d).length,dn={passe:dirN("passe"),present:dirN("present"),futur:dirN("futur")};
+ const tops=Object.entries(dn).sort((a,b)=>b[1]-a[1]),mx=tops[0][1],mn=tops[2][1];
+ const title=!ok.length?"Nouveau curieux":ok.length>=6&&mx-mn<=1?"Esprit encyclopédique":{passe:"Spécialiste du passé",present:"Expert du présent",futur:"Explorateur du futur"}[tops[0][0]];
+ const sk=SKL.map(([k,n])=>{const v=(S.skills||{})[k];return [n,v&&v[1]>0?Math.round(v[0]/v[1]*100):null]});
+ const B=(S.bilans||[]).filter(b=>b.total>0),best=B.length?Math.max(...B.map(b=>Math.round(b.score/b.total*100))):null;
+ const rar=LESSONS.map(l=>rarityOf(l.id)),cards=rar.filter(t=>t>=0).length,rares=rar.filter(t=>t>=1).length;
+ return {name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sk,done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
+function drawProfileCard(){return new Promise(res=>{
+ const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark(),P=profileData(),M=96;
+ const T=D?{tx:"#ffffff",ac:"#cecbf6",mu:"rgba(255,255,255,.64)",ln:"rgba(255,255,255,.14)",box:"rgba(255,255,255,.08)",track:"rgba(255,255,255,.12)",dir:["#afa9ec","#5dcaa5","#85b7eb"],pill:"rgba(175,169,236,.24)",pillT:"#eeedfe"}
+            :{tx:"#111114",ac:"#3c3489",mu:"#6b6b72",ln:"rgba(17,17,20,.10)",box:"#ffffff",track:"#e6e3dc",dir:["#7f77dd","#1d9e75","#378add"],pill:"#eeedfe",pillT:"#3c3489"};
+ const F=(w,s)=>w+" "+s+"px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',system-ui,sans-serif";
+ const txt=(t,x,y,font,col,al,ls)=>{c.font=font;c.fillStyle=col;c.textAlign=al||"left";if(ls&&"letterSpacing" in c)c.letterSpacing=ls+"px";c.fillText(t,x,y);if("letterSpacing" in c)c.letterSpacing="0px"};
+ const fit=(t,max,w,s)=>{let z=s;c.font=F(w,z);while(c.measureText(t).width>max&&z>28){z-=2;c.font=F(w,z)}return z};
+ const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ const line=y=>{c.fillStyle=T.ln;c.fillRect(M,y,W-2*M,2)};
+ /* Fond */
+ if(D){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#26215c");g.addColorStop(1,"#0b0b14");c.fillStyle=g}else c.fillStyle="#f5f3ee";c.fillRect(0,0,W,H);
+ const h=c.createRadialGradient(W*.86,0,0,W*.86,0,W*1.05);h.addColorStop(0,D?"rgba(108,99,217,.95)":"rgba(206,203,246,.95)");h.addColorStop(1,D?"rgba(108,99,217,0)":"rgba(206,203,246,0)");c.fillStyle=h;c.fillRect(0,0,W,H);
+ /* En-tête : logo Horizon + date */
+ const lg=(x,y,s)=>{c.save();c.translate(x,y);c.scale(s/100,s/100);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9a9aa3"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#3b3b42"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#0b0b0d"]].forEach(([d,f])=>{c.fillStyle=f;c.fill(new Path2D(d))});c.restore()};
+ lg(M-6,92,64);txt("CURIO",M+70,146,F(700,32),T.ac,"left",6);
+ txt(new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}).toUpperCase().replace(".",""),W-M,146,F(600,28),T.mu,"right",3);
+ /* Héros : score, nom, niveau, titre, avatar */
+ txt(String(P.xp),M-6,430,F(800,fit(String(P.xp),560,800,210)),T.tx,"left",-6);
+ txt("POINTS DE SAVOIR",M,486,F(700,28),T.ac,"left",5);
+ txt(P.name,M,596,F(800,fit(P.name,560,800,76)),T.tx);
+ txt(P.rank,M,656,F(600,42),T.ac);
+ c.font=F(700,30);const pw=c.measureText(P.title).width+56;rr(M,690,pw,62,31);c.fillStyle=T.pill;c.fill();txt(P.title,M+28,732,F(700,30),T.pillT);
+ const ax=W-M-150,ay=470;c.beginPath();c.arc(ax,ay,170,0,Math.PI*2);c.fillStyle=D?"rgba(255,255,255,.06)":"rgba(255,255,255,.7)";c.fill();
+ /* Stats de compétences */
+ line(810);
+ P.sk.forEach(([n,v],i)=>{const col=i%2,row=Math.floor(i/2),x=M+col*((W-2*M)/2),y=930+row*128;
+  txt(v==null?"–":String(v),x,y,F(800,86),T.tx,"left",-2);c.font=F(800,86);const w=Math.max(c.measureText(v==null?"–":String(v)).width,96);txt(n,x+w+22,y-12,F(700,26),T.mu,"left",3)});
+ line(1222);
+ /* Chiffres clés */
+ const K=[[P.done,"LEÇONS"],[P.mastered,"MAÎTRISÉES"],[P.best+" j","RECORD"],[P.test==null?"–":P.test+" %","MEILLEUR TEST"]],cw=(W-2*M)/4;
+ K.forEach(([v,n],i)=>{const x=M+cw*i+cw/2;txt(String(v),x,1340,F(800,66),T.tx,"center",-1);txt(n,x,1390,F(700,22),T.mu,"center",2)});
+ /* Passé / présent / futur */
+ const by=1450,bw=W-2*M;rr(M,by,bw,22,11);c.fillStyle=T.track;c.fill();c.save();rr(M,by,bw,22,11);c.clip();let bx=M;
+ [P.dn.passe,P.dn.present,P.dn.futur].forEach((n,i)=>{const w=bw*n/Math.max(1,P.total);c.fillStyle=T.dir[i];c.fillRect(bx,by,w,22);bx+=w});c.restore();
+ txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" ("+P.rares+" rare"+(P.rares>1?"s":"")+" ou mieux)":""),M,1522,F(500,28),T.mu);
+ /* Défi */
+ rr(M,1590,W-2*M,190,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
+ txt("Et toi, tu en es où ?",W/2,1700,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1746,F(500,26),T.mu,"center");
+ txt("A BERINSERG PRODUCT",W/2,1868,F(600,18),D?"rgba(255,255,255,.38)":"rgba(17,17,20,.34)","center",4);
+ /* Avatar (dessin vectoriel de l'app) */
+ let sv=avatarSVG(myAv(),300,1);if(!/xmlns=/.test(sv))sv=sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+ const im=new Image();im.onload=()=>{c.drawImage(im,ax-150,ay-150,300,300);res(cv)};im.onerror=()=>res(cv);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv)})}
+function shareProfile(){const m=document.createElement("div");m.className="sheet lvl prf";m.innerHTML='<div class="card" style="text-align:left"><div class="lvh"><b>Mon profil Curio</b><button data-r="0" aria-label="Fermer">'+ic("x",16)+'</button></div><div class="prfw"><div class="prfl">Création de ta carte…</div></div></div>';
+ m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m);
+ drawProfileCard().then(cv=>cv.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),f=new File([b],"curio-profil.png",{type:"image/png"}),can=navigator.canShare&&navigator.canShare({files:[f]});
+  m.querySelector(".prfw").innerHTML='<img class="prfi" src="'+u+'" alt="Ma carte de profil Curio"><button class="pbtn" data-sh="1">'+ic("share",18)+(can?'Partager ou enregistrer':'Enregistrer l\'image')+'</button><p class="mut prfh">'+(can?'Choisis « Enregistrer l\'image » pour la garder dans Photos, ou envoie-la directement.':'Sur iPhone, tu peux aussi appuyer longuement sur l\'image puis choisir « Enregistrer dans Photos ».')+'</p>';
+  m.querySelector("[data-sh]").onclick=()=>{if(can)navigator.share({files:[f],title:"Mon profil Curio"}).catch(()=>{});else{const a=document.createElement("a");a.href=u;a.download="curio-profil.png";document.body.appendChild(a);a.click();a.remove()}}},"image/png"))}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest('[data-act="shareprof"]');if(b)shareProfile()});
+
 /* Collection : tes cartes d'abord, les emplacements vides repliés */
 function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.filter((l,i)=>ts[i]>=0),cnt=[0,1,2,3].map(t=>ts.filter(x=>x===t).length);
  const lo=LANG.filter(it=>lRar(it.id)>=0);
