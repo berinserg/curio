@@ -801,7 +801,7 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 :root{--lavh:#5b4bd6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lavh:#a397ff}}
 :root[data-theme="dark"]{--lavh:#a397ff}:root[data-theme="light"]{--lavh:#5b4bd6}
-.brand .bn{font-size:28px;font-weight:800;letter-spacing:-.035em;line-height:1.15;padding:0 2px 2px;background:linear-gradient(100deg,var(--lavh),var(--tx) 72%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.brand .bn{font-size:clamp(30px,9.2vw,36px);font-weight:800;letter-spacing:-.035em;line-height:1.15;padding:0 2px 2px;background:linear-gradient(100deg,var(--lavh),var(--tx) 72%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .brand .bs{display:none}
 
 </style>
@@ -3460,8 +3460,9 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
 /* =====================================================================
    v0.11 : cloche (rappel quotidien + nouveautés), Mon savoir en tableau de bord
    ===================================================================== */
-const CURIO_V="1.1.0";
+const CURIO_V="1.1.1";
 const NEWS=[
+  {v:"1.1.1",d:"2026-12-13",t:"Nom en grand",items:["Le nom Curio est plus grand en haut de l'écran, à la même taille que dans MonBudget."]},
  {v:"1.1.0",d:"2026-12-13",t:"Nouvel en-tête",items:["L'en-tête est plus épuré : le nom Curio seul, avec la lumière lavande de ton icône. La signature Berinserg reste en bas des Réglages."]},
  {v:"1.0.2",d:"2026-12-13",t:"Nouvelle icône",items:["Curio a une nouvelle icône aux couleurs de Berinserg, assortie à celle de MonBudget. Pour la voir sur ton écran d'accueil, supprime l'ancienne icône puis rajoute Curio depuis Safari (Partager, puis « Sur l'écran d'accueil »)."]},
  {v:"1.0.0",d:"2026-12-13",t:"Curio 1.0 : la cloche arrive",items:["Curio passe en version 1.0.0, numérotée comme sur l'App Store.","Une cloche en haut à droite : ton rappel quotidien à l'heure de ton choix, et les nouveautés de chaque mise à jour.","« Mon savoir » devient un tableau de bord : niveau, chiffres clés, collection, puis le reste.","Le premier écran montre les séances de 5, 10 ou 15 minutes.","Cartes « Le mot juste » mieux cadrées, et pages d'accueil sans bande en bas."]},
