@@ -859,7 +859,7 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .pgh,.pgl{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pgh b{font-size:17px}
 .pgc .bar{margin:8px 0 2px}
-.pgk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pgk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0 4px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pgk b{display:block;font-size:20px;font-weight:700}
 .pgk small{display:block;font-size:12px;color:var(--mut);line-height:1.3;margin-top:2px}
 .pgr{margin-top:12px}
@@ -2228,14 +2228,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 /* Mon savoir : « Ma progression » et « Mes grands tests » */
 function progressCards(){const okIds=LESSONS.filter(l=>S.results[l.id]&&S.results[l.id].ok).map(l=>l.id),ms=okIds.filter(id=>(S.mastered||{})[id]).length,st=streaks();
  let h='<div class="sect">Ma progression</div><div class="card pgc"><div class="pgh"><b>Semaine '+(S.week.n||1)+'</b><span class="mut">'+okIds.length+' / '+LESSONS.length+' leçons</span></div><div class="bar"><i style="width:'+Math.round(okIds.length/Math.max(1,LESSONS.length)*100)+'%"></i></div>';
- h+='<div class="pgk"><div><b>'+okIds.length+'</b><small>terminée'+(okIds.length>1?"s":"")+'</small></div><div><b>'+ms+'</b><small>maîtrisée'+(ms>1?"s":"")+' au grand test</small></div><div><b>'+st.cur+' j</b><small>de série · record '+st.best+' j</small></div></div>';
+ h+='<div class="pgk"><div><b>'+ms+'</b><small>maîtrisée'+(ms>1?"s":"")+' au grand test</small></div><div><b>'+st.cur+' j</b><small>de série · record '+st.best+' j</small></div></div>';
  ["passe","present","futur"].forEach(d=>{const all=LESSONS.filter(l=>l.dir===d),dn=all.filter(l=>okIds.includes(l.id)).length;
   h+='<div class="pgr" style="'+dirStyle(d)+'"><div class="pgl"><span>'+DIRS[d].t+'</span><span class="mut">'+dn+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(dn/Math.max(1,all.length)*100)+'%"></i></div></div>'});
  h+='</div><div class="sect">Mes grands tests</div><div class="card pgc">';
  const B=(S.bilans||[]).filter(b=>b.total>0);
  if(!B.length)h+='<p class="mut" style="margin:0;font-size:14.5px">Ton premier grand test arrive le 7e jour de ta semaine. Tes résultats s\'afficheront ici, semaine après semaine.</p>';
  else{const pc=b=>Math.round(b.score/b.total*100),sh=B.slice(-8),best=B.reduce((a,b)=>pc(b)>pc(a)?b:a,B[0]),avg=Math.round(B.reduce((a,b)=>a+pc(b),0)/B.length);
-  h+='<div class="tch">'+sh.map(b=>'<div><span class="tv">'+pc(b)+'</span><i class="'+(b===best?"hl":"")+'" style="height:'+Math.max(6,Math.round(pc(b)*.8))+'px"></i><span>S'+b.week+'</span></div>').join("")+'</div><div class="pgl" style="margin-top:8px"><span class="mut">Meilleur : semaine '+best.week+' · '+best.score+' / '+best.total+'</span><span class="mut">Moyenne '+avg+' %</span></div>'}
+  h+='<div class="tch">'+sh.map(b=>'<div><span class="tv">'+pc(b)+'</span><i class="'+(b===best?"hl":"")+'" style="height:'+Math.max(6,Math.round(pc(b)*.8))+'px"></i><span>S'+b.week+'</span></div>').join("")+'</div><div class="pgl" style="margin-top:8px;flex-direction:column;align-items:flex-start;gap:2px"><span class="mut">Meilleur : semaine '+best.week+' · '+best.score+' / '+best.total+'</span><span class="mut">Moyenne aux grands tests : '+avg+' %</span></div>'}
  return h+'</div>'}
 /* Collection : tes cartes d'abord, les emplacements vides repliés */
 function collectionHTML(){const ts=LESSONS.map(l=>rarityOf(l.id)),own=LESSONS.filter((l,i)=>ts[i]>=0),cnt=[0,1,2,3].map(t=>ts.filter(x=>x===t).length);
