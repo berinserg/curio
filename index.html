@@ -31,16 +31,15 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.015em}
 .mut{color:var(--mut);font-size:13px}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 
-/* ===== Socle : ouverture (le B Berinserg) ===== */
-#splash{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;color:var(--tx);pointer-events:none;animation:spOut .01s linear .95s forwards}
-#splash::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 38% at 50% 46%,rgba(190,195,240,.55),transparent 72%),var(--bg);opacity:.94;animation:spVeil .4s ease-in .5s forwards}
-.sp-logo{position:relative;animation:spLogo .45s cubic-bezier(.2,.8,.2,1) both,spLogoOut .4s ease-in .55s forwards}
-@keyframes spLogo{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes spLogoOut{to{opacity:0;transform:scale(1.18)}}
-@keyframes spVeil{to{opacity:0}}
-@keyframes spOut{to{opacity:0;visibility:hidden}}
-:root[data-theme="dark"] #splash::before{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.28),transparent 72%),var(--bg)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #splash::before{background:radial-gradient(70% 38% at 50% 46%,rgba(112,102,224,.28),transparent 72%),var(--bg)}}
+/* Ouverture Berinserg : le B fait sa mise au point sur des halos, un reflet glisse sur ses arches, puis il s'envole dans le logo de l'en-tête (environ 2,2 s, à chaque ouverture) */
+#splash{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+#splash .sp-bg{position:absolute;inset:0;background:#141233}
+#splash .sp-h{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;will-change:transform,opacity}
+#splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
+#splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#c4b5fd}
+#splash .sp-h3{width:40vmax;height:40vmax;left:calc(50% - 20vmax);top:46%;background:#fdba9b}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity,filter}
+#splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 
 /* ===== Socle : en-tête ===== */
 .brand{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;column-gap:6px;margin:2px 0 14px;text-align:center}
@@ -112,7 +111,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:-.015em}
 @keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @keyframes rise2{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#splash{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* ===== Curio : semaine ===== */
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:14px}
@@ -894,7 +893,7 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg class="sp-logo" viewBox="44 26 116 168" width="40" height="58"><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/></svg></div>
+<div id="splash" aria-hidden="true"><div class="sp-bg"></div><i class="sp-h sp-h1"></i><i class="sp-h sp-h2"></i><i class="sp-h sp-h3"></i><svg class="sp-logo" viewBox="44 26 116 168"><defs><clipPath id="spc"><path d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path d="M50 100H108A45 45 0 0 1 108 190H50Z"/></clipPath><linearGradient id="sps" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#c4b5fd" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path fill="currentColor" d="M50 30H100A30 30 0 0 1 100 90H50Z"/><path fill="currentColor" d="M50 100H108A45 45 0 0 1 108 190H50Z"/><g clip-path="url(#spc)"><rect class="sp-sh" x="-10" y="0" width="50" height="220" fill="url(#sps)" transform="rotate(18 102 110)"/></g></svg></div>
 <div id="root"></div>
 <div class="toast" id="ts"></div>
 <script src="contenu/socle.js?v=1.6.2"></script>
@@ -2182,7 +2181,7 @@ video=function(el,l,vid){const st=el.querySelector(".story");if(st&&!st.querySel
    ===================================================================== */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.6.2";
+const CURIO_V="1.6.3";
 const NEWS=[
   {v:"1.5.0",d:"2026-12-13",t:"Ta carte de profil",items:["Dans Mon savoir, « Partager mon profil » crée ta carte Curio : tes points, ton titre, tes 6 compétences sur 100, ton record et ton meilleur grand test.","Enregistre-la dans Photos ou envoie-la à tes amis : et eux, ils en sont où ?"]},
   {v:"1.4.0",d:"2026-12-13",t:"Mon savoir s'enrichit",items:["Ma progression : ta semaine, tes leçons sur le passé, le présent et le futur, et celles que tu as maîtrisées au grand test.","Ta série de jours d'apprentissage, avec ton record.","Mes grands tests : tes résultats semaine après semaine, ton meilleur score et ta moyenne."]},
@@ -2376,6 +2375,27 @@ function swEnd(){var s=sw;sw=null;if(!s||!s.lock)return;var it=s.it,fast=s.dx<-4
 document.addEventListener("touchend",swEnd,{passive:true});document.addEventListener("touchcancel",swEnd,{passive:true});
 })();
 </script>
-<script>(function(){var e=document.getElementById("splash");if(!e)return;function r(){if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}try{e.addEventListener("click",r)}catch(x){}setTimeout(r,1050)})();</script>
+<script>(function(){var e=document.getElementById("splash");if(!e)return;var done=false;
+function end(){if(done)return;done=true;var m=document.querySelector(".brand .bl:not(.bell) svg");if(m)m.style.opacity="";if(e&&e.parentNode)e.parentNode.removeChild(e);e=null}
+setTimeout(end,3200);
+try{var q=function(s){return e.querySelector(s)},bg=q(".sp-bg"),lg=q(".sp-logo"),sh=q(".sp-sh"),hs=e.querySelectorAll(".sp-h");
+if(!lg.animate){setTimeout(end,900);return}
+var F="forwards",T=2200,io="cubic-bezier(.65,0,.35,1)";
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){lg.style.opacity=1;hs[0].style.opacity=.8;
+ e.animate([{opacity:1},{opacity:1,offset:.5},{opacity:0}],{duration:900,fill:F}).onfinish=end;return}
+hs[0].animate([{opacity:0,transform:"scale(.7)"},{opacity:.8,transform:"translate(8vmax,6vmax) scale(1)",offset:.4},{opacity:.8,transform:"translate(13vmax,10vmax) scale(1.25)",offset:.6},{opacity:0,transform:"translate(18vmax,12vmax) scale(1.6)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[1].animate([{opacity:0,transform:"scale(.7)"},{opacity:.65,transform:"translate(-8vmax,-6vmax) scale(1)",offset:.4},{opacity:.65,transform:"translate(-12vmax,-12vmax) scale(1.2)",offset:.6},{opacity:0,transform:"translate(-16vmax,-16vmax) scale(1.5)"}],{duration:T,fill:F,easing:"ease-in-out"});
+hs[2].animate([{opacity:0,transform:"scale(.5)"},{opacity:.4,transform:"scale(1)",offset:.45},{opacity:.4,offset:.6},{opacity:0,transform:"scale(1.8)"}],{duration:T,fill:F,easing:"ease-in-out"});
+bg.animate([{opacity:1},{opacity:1,offset:.6},{opacity:0}],{duration:T,fill:F,easing:"cubic-bezier(.4,0,.2,1)"});
+lg.animate([{opacity:0,filter:"blur(10px)",transform:"scale(.9)"},{opacity:1,filter:"blur(0)",transform:"scale(1)"}],{duration:530,fill:F,easing:"cubic-bezier(.2,.8,.2,1)"});
+sh.animate([{transform:"rotate(18deg) translateX(-60px)"},{transform:"rotate(18deg) translateX(180px)"}],{duration:530,delay:530,fill:F,easing:"ease-in-out"});
+setTimeout(function(){if(!e)return;var m=document.querySelector(".brand .bl:not(.bell) svg"),r=m&&m.getBoundingClientRect();
+ var vis=!!(r&&r.width);for(var z=m;vis&&z&&z.nodeType===1;z=z.parentElement){var cs=getComputedStyle(z);if(+cs.opacity<.1||cs.visibility==="hidden"||cs.display==="none")vis=false}
+ if(!vis){lg.animate([{opacity:1,transform:"scale(1)"},{opacity:0,transform:"scale(1.15)"}],{duration:500,fill:F,easing:"ease-in"});setTimeout(end,1100);return}
+ var L=lg.getBoundingClientRect(),dx=r.left+r.width/2-(L.left+L.width/2),dy=r.top+r.height/2-(L.top+L.height/2),s=r.height/L.height,c=getComputedStyle(m).color;
+ m.style.opacity="0";
+ lg.animate([{transform:"scale(1)",color:"#fff",offset:0},{transform:"translate("+dx*.55+"px,"+dy*.45+"px) scale("+(1+s)/2+")",color:c,offset:.6,easing:"cubic-bezier(.3,0,.2,1)"},{transform:"translate("+dx+"px,"+dy+"px) scale("+s+")",color:c,offset:1}],{duration:1000,fill:F,easing:io}).onfinish=function(){if(m){m.style.opacity=""}lg.animate([{opacity:1},{opacity:0}],{duration:120,fill:F}).onfinish=end};
+},1100);
+}catch(x){end()}})();</script>
 </body>
 </html>
