@@ -41,7 +41,8 @@ F.forEach(l=>{const id=l&&l.id||"?";
  ["title","hook","know","more","today","model"].forEach(k=>{if(!isStr(l[k]))err(id,k+" manquant")});
  if(isStr(l.title)&&l.title.length>48)warn(id,"titre long ("+l.title.length+" caractères, idéal ≤ 40)");
  if(isStr(l.hook)&&l.hook.length>110)warn(id,"accroche longue ("+l.hook.length+" caractères, idéal ≤ 90)");
- if(!arr(l.read,5)||l.read.length>6)err(id,"read : 5 ou 6 parties [titre, texte]");else l.read.forEach((r,i)=>{if(!arr(r,2)||!isStr(r[0])||!isStr(r[1]))err(id,"read["+i+"] doit être [\"Titre\",\"Texte\"]");else if(r[1].length<200)warn(id,"read["+i+"] court ("+r[1].length+" caractères)")});
+ if(!arr(l.read,5)||l.read.length>6)err(id,"read : 5 ou 6 parties [titre, texte]");else if(l.read.length<6)warn(id,"NIVEAU : 6 parties de lecture attendues (référence Gutenberg)");else l.read.forEach((r,i)=>{if(!arr(r,2)||!isStr(r[0])||!isStr(r[1]))err(id,"read["+i+"] doit être [\"Titre\",\"Texte\"]");else if(r[1].length<200)warn(id,"read["+i+"] court ("+r[1].length+" caractères)")});
+ {const rd=(l.read||[]).reduce((a,r)=>a+((r&&r[1])||"").length,0);if(rd&&rd<1900)warn(id,"NIVEAU : lecture courte ("+rd+" caractères, environ 2 200 attendus)")}
  if(!arr(l.keys,4))err(id,"keys : 4 points clés");
  if(!arr(l.words,3))err(id,"words : 3 mots [\"Mot\",\"Définition\"]");else l.words.forEach((w,i)=>{if(!arr(w,2))err(id,"words["+i+"] doit être [\"Mot\",\"Définition\"]")});
  if(!arr(l.tell,3))err(id,"tell : 3 anecdotes à raconter");
@@ -51,7 +52,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
  if(!arr(w.syn,2))err(id,"word.syn : 2 ou 3 synonymes");if(!arr(w.o,3)||typeof w.a!=="number"||w.a<0||w.a>=(w.o||[]).length)err(id,"word.o / word.a : 3 choix et l'index de la bonne réponse");
  if(isStr(w.q)&&!w.q.includes("___"))err(id,"word.q doit contenir ___ à l'endroit du mot");
  /* Vidéo */
- if(!arr(l.story,8)||l.story.length>10)err(id,"story : 8 à 10 scènes");else{
+ if(!arr(l.story,8)||l.story.length>10)err(id,"story : 8 à 10 scènes");else{if(l.story.length<10)warn(id,"NIVEAU : 10 scènes de vidéo attendues (référence Gutenberg)");
   l.story.forEach((s,i)=>{const at="story["+i+"]";
    if(s.y!=="scene")err(id,at+" : y doit valoir \"scene\"");
    if(!SCN.includes(s.sc))err(id,at+" : scène inconnue « "+s.sc+" » (possibles : "+SCN.join(", ")+")");
@@ -61,18 +62,18 @@ F.forEach(l=>{const id=l&&l.id||"?";
    const p=s.p||{};const ico=x=>{if(x&&!ICO.includes(x))warn(id,at+" : icône « "+x+" » inconnue, l'app mettra une ampoule")};
    if(s.sc==="g_hero"){ico(p.i);if(!arr(p.tags,1))err(id,at+" g_hero : p.tags (1 ou 2 étiquettes)")}
    if(s.sc==="g_vs"){if(!arr(p.a,3)||!arr(p.b,3))err(id,at+" g_vs : p.a et p.b = [\"Titre\",\"Sous-titre\",\"icône\"]");else{ico(p.a[2]);ico(p.b[2])}}
-   if(s.sc==="g_cycle"){if(!arr(p.items,3)||p.items.length>5)err(id,at+" g_cycle : p.items, 3 à 5 éléments");ico(p.i)}
+   if(s.sc==="g_cycle"){if(!arr(p.items,3)||p.items.length>4)err(id,at+" g_cycle : p.items, 3 ou 4 éléments (au-delà, ils ne s'affichent pas)");ico(p.i)}
    if(s.sc==="g_steps"&&(!arr(p.items,3)||p.items.length>5))err(id,at+" g_steps : p.items, 3 à 5 étapes");
    if(s.sc==="g_count"){ico(p.i);if(typeof s.count!=="number")warn(id,at+" g_count : pas de count, le grand nombre ne sera pas animé");if(typeof p.pct!=="number")err(id,at+" g_count : p.pct (0 à 100) manquant")}
-   if(s.sc==="g_dots"&&(typeof p.k!=="number"||typeof p.total!=="number"||p.k>p.total))err(id,at+" g_dots : p.k ≤ p.total (nombres)");
-   if(s.sc==="g_time"){if(!arr(p.items,3)||p.items.some(x=>!arr(x,2)))err(id,at+" g_time : p.items = [[\"date\",\"légende\"],…] (3 à 5)");else if(typeof p.hl!=="number"||p.hl>=p.items.length)err(id,at+" g_time : p.hl = index de l'élément mis en avant")}
-   if(s.sc==="g_bars"){if(!arr(p.items,2)||p.items.some(x=>!arr(x,2)||typeof x[1]!=="number"))err(id,at+" g_bars : p.items = [[\"légende\",nombre],…]");else if(typeof p.hl!=="number"||p.hl>=p.items.length)err(id,at+" g_bars : p.hl = index de la barre mise en avant")}
-   if(s.sc==="g_gauge"&&(typeof p.v!=="number"||p.v<0||p.v>100||!isStr(p.l)||!isStr(p.r)))err(id,at+" g_gauge : p.v (0 à 100), p.l et p.r (légendes gauche/droite)");
-   if(s.sc==="g_orbit"&&(!isStr(p.c)||!isStr(p.s)))err(id,at+" g_orbit : p.c (centre), p.s (satellite), p.t (légende)");
+   if(s.sc==="g_dots"&&(typeof p.k!=="number"||typeof p.total!=="number"||p.k>p.total||p.total>100))err(id,at+" g_dots : p.k ≤ p.total ≤ 100 (nombres)");
+   if(s.sc==="g_time"){if(!arr(p.items,3)||p.items.length>5||p.items.some(x=>!arr(x,2)))err(id,at+" g_time : p.items = [[\"date\",\"légende\"],…] (3 à 5)");else if(typeof p.hl!=="number"||p.hl>=p.items.length)err(id,at+" g_time : p.hl = index de l'élément mis en avant")}
+   if(s.sc==="g_bars"){if(!arr(p.items,2)||p.items.length>5||p.items.some(x=>!arr(x,2)||typeof x[1]!=="number"))err(id,at+" g_bars : p.items = [[\"légende\",nombre,\"texte affiché\"],…] (2 à 5)");else if(typeof p.hl!=="number"||p.hl>=p.items.length)err(id,at+" g_bars : p.hl = index de la barre mise en avant")}
+   if(s.sc==="g_gauge"&&(typeof p.v!=="number"||p.v<0||p.v>1||!isStr(p.l)||!isStr(p.r)))err(id,at+" g_gauge : p.v entre 0 et 1 (ex. 0.33), p.l et p.r (légendes gauche/droite)");
+   if(s.sc==="g_orbit"){if(!isStr(p.c)||!isStr(p.s))err(id,at+" g_orbit : p.c (icône au centre), p.s (icône en orbite), p.t (légende)");else{ico(p.c);ico(p.s)}}
    if(s.sc==="g_ripple"&&!isStr(p.label))err(id,at+" g_ripple : p.label");
    if(s.sc==="g_quote"&&(!isStr(p.t)||!isStr(p.who)))err(id,at+" g_quote : p.t (citation) et p.who (auteur)");
   });
-  const kinds=new Set(l.story.map(s=>s.sc));if(kinds.size<5)warn(id,"vidéo peu variée : seulement "+kinds.size+" types de scènes");
+  const kinds=new Set(l.story.map(s=>s.sc));if(kinds.size<7)warn(id,"NIVEAU : vidéo peu variée, "+kinds.size+" types de scènes (7 attendus)");
  }
  /* Exercices */
  const exOk=(x,at,skillNeeded)=>{if(!x||!["qcm","vf","ordre","paires","trous"].includes(x.t)){err(id,at+" : type t inconnu (qcm, vf, ordre, paires, trous)");return}
@@ -100,6 +101,6 @@ F.forEach(l=>{if(!inW.has(l.id))warn(l.id,"n'est dans aucune semaine : ajoute-la
 const inD=new Map();DS.forEach(d=>{const id="dossier "+d.id;if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(d.id))err(id,"id invalide");if(!d.titre)err(id,"titre manquant");if(d.titre&&d.titre.length>32)warn(id,"titre long ("+d.titre.length+" caractères, idéal ≤ 28)");
  if(!Array.isArray(d.semaines)||!d.semaines.length)err(id,"semaines : liste des numéros de semaine, ex. [9,10]");else d.semaines.forEach(n=>{if(inD.has(n))err(id,"la semaine "+n+" est déjà dans le dossier « "+inD.get(n)+" »");inD.set(n,d.id);if(!W.some(w=>w.n===n))warn(id,"la semaine "+n+" n'existe pas encore : le dossier s'affichera « Bientôt »")})});
 const ns=W.map(w=>w.n);ns.forEach((n,i)=>{if(i&&n!==ns[i-1]+1)err("semaines","il manque la semaine "+(ns[i-1]+1))});
-console.log("\n"+F.length+" leçons complètes · "+W.length+" semaines · "+E+" erreur(s) · "+A+" point(s) à relire");
+const niv=new Set();F.forEach(l=>{});console.log("\n"+F.length+" leçons complètes · "+W.length+" semaines · "+E+" erreur(s) · "+A+" point(s) à relire");
 console.log(E?"À CORRIGER avant de publier.":"OK : le contenu peut être publié.");
 process.exitCode=E?1:0;
