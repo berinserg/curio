@@ -26,6 +26,16 @@ semaine(5,["bande-dessinee","photographie","series-tv"]); // complète la semain
 semaine(6,["…","…","…","…","…","…"]);
 ```
 
+## Mots expliqués (champ `gloss`)
+Chaque leçon porte 2 à 5 mots importants ou un peu techniques, mis en gras dans la lecture (1re apparition) :
+```js
+gloss:[["solstice d'été","Jour où le Soleil monte le plus haut dans le ciel, vers le 21 juin.","Ce jour-là, à Syène, le Soleil est pile au-dessus des têtes."]],
+```
+1. La forme doit apparaître telle quelle dans le texte (lecture, « Le saviez-tu ? », « Et aujourd'hui ? » ou « Pour aller plus loin »).
+2. Définition simple en une phrase, puis ce que le mot veut dire dans cette leçon.
+3. Seulement les termes vraiment utiles : pas de mots courants.
+Les leçons du socle ont leurs mots dans `contenu/glossaire.js`.
+
 ## Dossier thématique (tous les 2 à 3 mois)
 Dans le lot du mois, après les semaines concernées :
 ```js

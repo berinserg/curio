@@ -24,6 +24,7 @@ const run=(f,label)=>{const code=fs.readFileSync(f,"utf8");try{vm.runInContext(c
 run(path.join(ROOT,"contenu/socle.js"),"socle.js");
 let lots=[];try{const L=fs.readFileSync(path.join(ROOT,"contenu/lots.js"),"utf8");const m=L.match(/^const LOTS=\[([\s\S]*?)\]/m);if(m)lots=[...m[1].matchAll(/"([^"]+)"/g)].map(x=>x[1])}catch(e){}
 lots.forEach(n=>{const f=path.join(ROOT,"contenu","lot-"+n+".js");if(!fs.existsSync(f)){console.log("ERREUR  lots.js annonce lot-"+n+".js, mais ce fichier n'existe pas");process.exitCode=1}else run(f,"lot-"+n+".js")});
+if(fs.existsSync(path.join(ROOT,"contenu/glossaire.js")))run(path.join(ROOT,"contenu/glossaire.js"),"glossaire.js");
 const extra=process.argv[2];if(extra)run(path.resolve(extra),path.basename(extra));
 const F=vm.runInContext("FULL_LESSONS",ctx),O=vm.runInContext("OLD_LESSONS",ctx),W=vm.runInContext("SEMAINES",ctx);
 const DS=vm.runInContext("typeof DOSSIERS==='undefined'?[]:DOSSIERS",ctx);
@@ -46,6 +47,13 @@ F.forEach(l=>{const id=l&&l.id||"?";
  {const rd=(l.read||[]).reduce((a,r)=>a+((r&&r[1])||"").length,0);if(rd&&rd<1900)warn(id,"NIVEAU : lecture courte ("+rd+" caractères, environ 2 200 attendus)")}
  if(!arr(l.keys,4))err(id,"keys : 4 points clés");
  if(!arr(l.words,3))err(id,"words : 3 mots [\"Mot\",\"Définition\"]");else l.words.forEach((w,i)=>{if(!arr(w,2))err(id,"words["+i+"] doit être [\"Mot\",\"Définition\"]")});
+ /* Mots expliqués : gloss:[["forme exacte dans le texte","Définition simple.","Ce que ça veut dire dans la leçon."]] (2 à 5) */
+ {const G=l.gloss||vm.runInContext("typeof GLOSS==='undefined'?{}:GLOSS",ctx)[id];
+  if(!arr(G,2))warn(id,"gloss : 2 à 5 mots expliqués attendus [\"forme\",\"définition\",\"contexte\"]");
+  else{if(G.length>5)warn(id,"gloss : "+G.length+" mots, 5 maximum pour ne pas surcharger");
+   const T=[...(l.read||[]).map(r=>r&&r[1]),l.know,l.today,l.more].filter(Boolean).join("\n");
+   G.forEach((g,i)=>{if(!arr(g,3)||!g.every(isStr))return err(id,"gloss["+i+"] doit être [\"forme\",\"définition\",\"contexte\"]");
+    if(!new RegExp("(^|[^\\p{L}\\p{N}])"+g[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![\\p{L}\\p{N}])","iu").test(T))err(id,"gloss : « "+g[0]+" » introuvable tel quel dans le texte de la leçon")})}}
  if(!arr(l.tell,3))err(id,"tell : 3 anecdotes à raconter");
  if(!arr(l.check,3))err(id,"check : 3 idées [\"Idée\",[\"mot-clé\",…]] pour corriger le résumé");else l.check.forEach((c,i)=>{if(!arr(c,2)||!isStr(c[0])||!arr(c[1],2))err(id,"check["+i+"] doit être [\"Idée\",[\"motclé1\",\"motclé2\",…]]");else c[1].forEach(k=>{if(k!==k.toLowerCase())warn(id,"check["+i+"] : mot-clé « "+k+" » à écrire en minuscules")})});
  if(!arr(l.related))err(id,"related : liste (même vide) d'ids de leçons proches");

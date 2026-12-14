@@ -7,6 +7,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `index.html` : structure de la page (écran d'ouverture, racine de l'app) et ordre de chargement.
 - `style.css` : tout le style.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
+- `contenu/glossaire.js` : mots expliqués des leçons du socle (`GLOSS`), chargé après `lots.js`.
 - `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
 - `outils/verifier.js` : vérificateur du contenu (`node outils/verifier.js`, 0 erreur avant de publier).
 
@@ -49,6 +50,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | reglages.js | Onglet Réglages (liste façon iOS), durée de séance |
 | actions.js | Actions des boutons (bind) |
 | voix.js | Voix de lecture (synthèse vocale) |
+| mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
 | seance.js | Séance : lecture, exercices, correction, mots, leçon |
 | video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |

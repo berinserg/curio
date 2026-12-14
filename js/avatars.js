@@ -1,15 +1,15 @@
 /* Curio · Avatars (petites arches) et pastille de profil */
 /* ---------- Avatars : 10 petites arches ---------- */
 const AVATARS=[
- {n:"Pousse",c:"#8b7cff",d:"#5b4bd6"},{n:"Lunette",c:"#22c3ae",d:"#0f8c7d"},{n:"Béret",c:"#4b92ff",d:"#2a62cf"},{n:"Écoute",c:"#ff8fbf",d:"#d9558f"},{n:"Majesté",c:"#ffc64a",d:"#d9931a"},
- {n:"Nœud",c:"#ff8a65",d:"#d4573a"},{n:"Pompon",c:"#5fd8a8",d:"#2a9e72"},{n:"Diplôme",c:"#9a6bff",d:"#6a3fd0"},{n:"Antenne",c:"#5ec8ff",d:"#2b8fcc"},{n:"Fleur",c:"#ffb38a",d:"#d97d4f"}];
+ {n:"Darwin",c:"#8b7cff",d:"#5b4bd6"},{n:"Galilée",c:"#22c3ae",d:"#0f8c7d"},{n:"Picasso",c:"#4b92ff",d:"#2a62cf"},{n:"Mozart",c:"#ff8fbf",d:"#d9558f"},{n:"Cléo",c:"#ffc64a",d:"#d9931a"},
+ {n:"Ada",c:"#ff8a65",d:"#d4573a"},{n:"Jules",c:"#5fd8a8",d:"#2a9e72"},{n:"Marie",c:"#9a6bff",d:"#6a3fd0"},{n:"Tesla",c:"#5ec8ff",d:"#2b8fcc"},{n:"Frida",c:"#ffb38a",d:"#d97d4f"}];
 let AVN=0;
 const myAv=()=>S.profile.avatar==null?0:S.profile.avatar;
 function pastille(){const r=rankOf(S.xp||0);return '<span class="pst av">'+avatarSVG(myAv(),40)+'</span>'}
 /* ---------- v0.10 : avatars v2 (plus ronds, plus expressifs) ---------- */
 const AVATARS2=[
- {n:"Pousse",c:"#a99bff",d:"#6c5ce7"},{n:"Lunette",c:"#6ee7d4",d:"#14a593"},{n:"Béret",c:"#8fc2ff",d:"#3d7ef0"},{n:"Écoute",c:"#ffb3d1",d:"#ee6fa5"},{n:"Majesté",c:"#ffd977",d:"#f0a92a"},
- {n:"Nœud",c:"#ffab8a",d:"#ec6b45"},{n:"Pompon",c:"#8ff0c4",d:"#2fb47e"},{n:"Diplôme",c:"#c3a4ff",d:"#8150ea"},{n:"Antenne",c:"#8fdcff",d:"#2b9bd6"},{n:"Fleur",c:"#ffcfa6",d:"#f09a5c"}];
+ {n:"Darwin",c:"#a99bff",d:"#6c5ce7"},{n:"Galilée",c:"#6ee7d4",d:"#14a593"},{n:"Picasso",c:"#8fc2ff",d:"#3d7ef0"},{n:"Mozart",c:"#ffb3d1",d:"#ee6fa5"},{n:"Cléo",c:"#ffd977",d:"#f0a92a"},
+ {n:"Ada",c:"#ffab8a",d:"#ec6b45"},{n:"Jules",c:"#8ff0c4",d:"#2fb47e"},{n:"Marie",c:"#c3a4ff",d:"#8150ea"},{n:"Tesla",c:"#8fdcff",d:"#2b9bd6"},{n:"Frida",c:"#ffcfa6",d:"#f09a5c"}];
 AVATARS.splice(0,AVATARS.length,...AVATARS2);
 function avatarSVG(i,size,ring){const a=AVATARS[(i|0)%AVATARS.length],g="av"+(++AVN),dk="#26213d",happy=i===3||i===8;
  const eyes=happy?'<path d="M-14 3q5-7 10 0M4 3q5-7 10 0" stroke="'+dk+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>':'<g class="blk"><ellipse cx="-9" cy="2" rx="7" ry="8.5" fill="'+dk+'"/><ellipse cx="9" cy="2" rx="7" ry="8.5" fill="'+dk+'"/><circle cx="-6.5" cy="-1.5" r="2.8" fill="#fff"/><circle cx="11.5" cy="-1.5" r="2.8" fill="#fff"/><circle cx="-10.5" cy="6" r="1.2" fill="#fff"/><circle cx="7.5" cy="6" r="1.2" fill="#fff"/></g>';
