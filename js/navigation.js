@@ -8,9 +8,11 @@ function shell(){
  root.innerHTML='<header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb">'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
  root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
  $("#me").onclick=()=>nfOpen();
+ root.querySelectorAll(".brand .bl:not(.bell),.brand .bn").forEach(e=>e.onclick=goHome);
  render();
 }
 function go(t){const a=TABS.findIndex(x=>x[0]===tab),b=TABS.findIndex(x=>x[0]===t);if(t==="settings"&&tab==="settings")rg=null;dir=b>a?1:b<a?-1:0;tab=t;render(true)}
+function goHome(){rg=null;if(tab==="today")window.scrollTo({top:0,behavior:"smooth"});else go("today")}
 function render(anim){
  if(!S.onboarded||!$("#app")){shell();return}
  applyTheme();checkStreak();
