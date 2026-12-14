@@ -7,7 +7,8 @@
    ===================================================================== */
 const fs=require("fs"),path=require("path"),vm=require("vm");
 const ROOT=path.join(__dirname,"..");
-const html=fs.readFileSync(path.join(ROOT,"index.html"),"utf8");
+/* Le code de l'app est dans js/ (voir CLAUDE.md) : on lit tous ses fichiers */
+const html=fs.readdirSync(path.join(ROOT,"js")).filter(f=>f.endsWith(".js")).map(f=>fs.readFileSync(path.join(ROOT,"js",f),"utf8")).join("\n");
 /* Référentiels lus dans l'app elle-même, pour rester à jour */
 const grab=(re)=>{const m=html.match(re);return m?m[1]:""};
 const DOM=[...grab(/const DOMAIN_GROUPS=\[([\s\S]*?)\n\];/).matchAll(/\["([a-z]+)","/g)].map(m=>m[1]).filter(k=>k.length>1);

@@ -1,0 +1,79 @@
+# Curio — plan du dépôt
+
+App de culture générale Berinserg, publiée sur GitHub Pages : https://berinserg.github.io/curio/
+
+## Fichiers
+
+- `index.html` : structure de la page (écran d'ouverture, racine de l'app) et ordre de chargement.
+- `style.css` : tout le style.
+- `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
+- `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
+- `outils/verifier.js` : vérificateur du contenu (`node outils/verifier.js`, 0 erreur avant de publier).
+
+## Ordre de chargement (index.html)
+
+1. `js/lancement.js` : compte à rebours d'avant lancement (inactif depuis le 14/12/2026 à 7 h 30).
+2. `contenu/socle.js` puis `contenu/lots.js` (qui charge les lots du mois).
+3. `js/chargement.js` : vérifie que les leçons sont arrivées, puis charge les fichiers de code ci-dessous dans l'ordre de sa liste `FICHIERS`. Si les leçons manquent, il affiche le message d'erreur et ne charge rien (la progression n'est pas touchée).
+4. `js/ouverture.js` : animation d'ouverture (logo B qui rejoint l'en-tête).
+
+## Code (`js/`), un fichier par fonctionnalité, dans l'ordre de chargement
+
+| Fichier | Rôle |
+|---|---|
+| scenes.js | Scènes animées des vidéos (motion design en arches) : formes, couleurs par direction, icônes des scènes |
+| musique.js | Musique douce des vidéos, créée dans l'app |
+| theme.js | Couleur d'accent et thème clair/sombre |
+| points.js | Points de savoir, rangs et niveaux par domaine |
+| celebrations.js | Sons courts, confettis, bulles, passage de rang |
+| question-du-jour.js | Question du jour |
+| telechargements.js | Téléchargements (rappel Calendrier .ics, fichiers) |
+| langue.js | Pilier langue : règles d'orthographe, vocabulaire, expressions, « Repère la faute » |
+| cartes.js | Cartes de savoir holographiques : rareté, collection, ouverture, inclinaison |
+| resume.js | « Raconte-le en 3 phrases » et « Explique-le avec tes mots » |
+| contenu.js | Référentiels (domaines, époques, niveaux…) et liste des leçons (socle + lots) |
+| donnees.js | État de l'app (S), chargement, copie de sécurité, migrations, enregistrement (localStorage), dates |
+| programme.js | Parcours personnalisé : ordre des leçons, semaine de 6 séances, révision, leçon du jour |
+| serie.js | Série de jours, record et joker |
+| icones.js | Icônes de l'interface et logo Curio « Horizon » |
+| interface.js | Petits utilitaires communs : $, toast, échappement, feuilles |
+| questionnaire.js | Questionnaire de départ en 7 étapes (profil) |
+| accueil.js | Écrans d'accueil (présentation en 3 écrans) |
+| clavier.js | Clavier iPhone : le champ reste visible, « Entrée » valide |
+| navigation.js | Coquille de l'app : en-tête, onglets, rendu (render), balayage entre onglets |
+| aujourdhui.js | Onglet Aujourd'hui |
+| aide.js | « Pour bien démarrer », revoir la présentation et les mots de l'app, calcul des points |
+| cartes-langue.js | Cartes de langue (une par règle maîtrisée) |
+| parcours.js | Onglet Parcours |
+| progres.js | Onglet Progrès / Mon savoir (tableau de bord) |
+| reglages.js | Onglet Réglages (liste façon iOS), durée de séance |
+| actions.js | Actions des boutons (bind) |
+| voix.js | Voix de lecture (synthèse vocale) |
+| seance.js | Séance : lecture, exercices, correction, mots, leçon |
+| video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
+| expert.js | Défi expert |
+| bilan.js | Jour 7 : grand test et bilan |
+| avatars.js | Avatars (petites arches) et pastille de profil |
+| nouveautes.js | Numéro de version (CURIO_V) et notes de mise à jour (NEWS) |
+| cloche.js | Cloche : centre de notifications, rappel de sauvegarde, nouveautés |
+| partage.js | Carte de profil partageable (1080 × 1920) |
+| dossiers.js | Dossiers thématiques et badges |
+| demarrage.js | Démarrage de l'app |
+| socle.js | Socle Berinserg : fond figé sous les feuilles, glisser à gauche pour effacer une notif |
+
+## Où trouver
+
+- Version `CURIO_V` et notes `NEWS` : `nouveautes.js`.
+- `setScc(dir)` et `sceneSVG(sc,p)` (contrôle visuel des vidéos) : `scenes.js`.
+- `DOMAIN_GROUPS`, `EPOCHS` : `contenu.js` ; `ICO` (icônes des scènes) : `scenes.js` (lus par le vérificateur).
+- Clé de stockage `curio-v1`, `DATA_V`, copies de sécurité et migrations : `donnees.js`.
+
+## Règles
+
+- Scripts classiques partagés en global (pas de modules) : toute fonction est visible partout.
+- Chaque fonction n'existe qu'une seule fois : pour la changer, la modifier là où elle est (pas de nouvelle version plus bas qui la remplace).
+- Un fichier ne doit rien exécuter au chargement qui dépende d'un fichier chargé après lui. Le code exécuté au chargement reste à sa place : `donnees.js` (lecture et migrations), `programme.js` (`syncPath()`), `demarrage.js` (`checkBadges`, `shell()`).
+- `demarrage.js` puis `socle.js` restent les derniers de `FICHIERS` ; un nouveau fichier s'ajoute dans `FICHIERS` avant `demarrage`.
+- Ne jamais changer la clé `curio-v1` ni la forme des données sans migration dans `donnees.js` (monter `DATA_V`) : les données des utilisateurs doivent rester intactes.
+- Version : numéro X.Y.Z dans `nouveautes.js` (`CURIO_V`), notification dans la cloche seulement pour les vraies mises à jour. Les `?v=` d'`index.html` concernent `contenu/socle.js` et `contenu/lots.js`.
+- Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).
