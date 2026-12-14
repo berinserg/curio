@@ -24,7 +24,7 @@
  g.innerHTML='<img class="lg" src="/curio.png" alt="">'+
   '<h1>Curio</h1><div class="k">OUVRE DANS</div>'+
   '<div class="clk"><div class="u"><b id="cgh">00</b><span>HEURES</span></div><div class="u"><b id="cgm">00</b><span>MIN</span></div><div class="u"><b id="cgs">00</b><span>SEC</span></div></div>'+
-  '<p>Lundi 14 décembre à 7 h 30.<br>10 minutes par jour pendant 6 jours, ton bilan dimanche.</p>';
+  '<p>Lundi 14 décembre à 7 h 30.<br>10 minutes par jour pendant 6 jours, ton bilan au 7e jour.</p>';
  document.body.appendChild(g);
  function p(n){return (n<10?'0':'')+n}
  function tick(){
