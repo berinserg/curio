@@ -69,12 +69,10 @@ async function drawCardShare(d){
  c.save();c.translate(M-6,92);c.scale(.64,.64);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9a9aa3"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#3b3b42"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#0b0b0d"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
  cvT(c,"CURIO",M+70,146,cvF(700,32),ac,"left",6);
  cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}).toUpperCase().replace(".",""),W-M,146,cvF(600,28),mu,"right",3);
- await drawHolo(c,d,(W-780)/2,232,780);
+ await drawHolo(c,d,(W-860)/2,236,860);
  const nm=(S.profile.name||"").trim();
- cvT(c,"Carte "+RAR[d.t].n,W/2,1452,cvF(800,84),tx,"center",-2);
- cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1518,cvF(600,36),ac,"center");
- cvR(c,(W-600)/2,1620,600,100,50);c.fillStyle=D?"rgba(255,255,255,.08)":"#fff";c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
- cvT(c,"Découvre Curio sur @berinserg",W/2,1681,cvF(600,32),tx,"center");
+ cvT(c,"Carte "+RAR[d.t].n,W/2,1588,cvF(800,92),tx,"center",-2);
+ cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1658,cvF(600,38),ac,"center");
  cvT(c,"A BERINSERG PRODUCT",W/2,1868,cvF(600,18),D?"rgba(255,255,255,.38)":"rgba(17,17,20,.34)","center",4);
  return cv}
 const shareLesson=l=>shareImage("Ma carte "+RAR[rarityOf(l.id)].n,"curio-carte-"+l.id+".png",()=>drawCardShare(cardInfo(l)));
