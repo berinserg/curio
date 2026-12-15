@@ -30,7 +30,7 @@ function drawProfileCard(){return new Promise(res=>{
  txt(P.name,M,596,F(800,fit(P.name,560,800,76)),T.tx);
  txt(P.rank,M,656,F(600,42),T.ac);
  c.font=F(700,30);const pw=c.measureText(P.title).width+56;rr(M,690,pw,62,31);c.fillStyle=T.pill;c.fill();txt(P.title,M+28,732,F(700,30),T.pillT);
- const ax=W-M-150,ay=470;c.beginPath();c.arc(ax,ay,170,0,Math.PI*2);c.fillStyle=D?"rgba(255,255,255,.06)":"rgba(255,255,255,.7)";c.fill();
+ const ax=W-M-170,ay=470;c.beginPath();c.arc(ax,ay,170,0,Math.PI*2);c.fillStyle=D?"rgba(255,255,255,.06)":"rgba(255,255,255,.7)";c.fill();
  /* Stats de compétences */
  line(810);
  if(P.done<3){rr(M,880,W-2*M,300,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
@@ -48,7 +48,7 @@ function drawProfileCard(){return new Promise(res=>{
  txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" dont "+P.rares+" rare"+(P.rares>1?"s":""):"")+(P.badges?"  ·  "+P.badges+" badge"+(P.badges>1?"s":""):""),M,1522,F(500,28),T.mu);
  /* Défi */
  rr(M,1590,W-2*M,190,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
- txt("Et toi, tu en es où ?",W/2,1700,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1746,F(500,26),T.mu,"center");
+ txt("Et toi, tu en es où ?",W/2,1678,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1729,F(500,26),T.mu,"center");
  txt("A BERINSERG PRODUCT",W/2,1868,F(600,18),D?"rgba(255,255,255,.38)":"rgba(17,17,20,.34)","center",4);
  /* Avatar (dessin vectoriel de l'app) */
  let sv=avatarSVG(myAv(),300,1);if(!/xmlns=/.test(sv))sv=sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
