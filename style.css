@@ -704,9 +704,8 @@ body{touch-action:pan-y;position:relative}
 .hc.live,.hc.live .hc-foil,.hc.live .hc-in::after{animation:none!important}
 .hc.big{width:min(66vw,270px);padding:8px;border-radius:18px;touch-action:none}
 /* Le mot juste : cartes sticker */
-.hc.lc.st{border-radius:16px}
 .hc.lc.st.t0{--fr:linear-gradient(145deg,#ffffff,#eef0f6)}
-.hc.lc.st .hc-in{position:absolute;height:auto;inset:4% 5.5%;border-radius:11px;background:radial-gradient(120% 70% at 100% 0%,var(--d2),transparent 55%),radial-gradient(110% 90% at 0% 100%,var(--dbg2),transparent 70%),var(--dbg1)}
+.hc.lc.st .hc-in{background:radial-gradient(120% 70% at 100% 0%,var(--d2),transparent 55%),radial-gradient(110% 90% at 0% 100%,var(--dbg2),transparent 70%),var(--dbg1)}
 .lc-g{position:absolute;right:-4cqw;top:14cqw;font:900 46cqw/1 Georgia,"Times New Roman",serif;color:#fff;opacity:.13;letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
 .hc.lc.st .lc-mid{justify-content:flex-end;padding-bottom:2cqw}
 .hc.lc.st .lc-t{font-size:12.5cqw}
@@ -929,3 +928,15 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .sect{font-size:15px;letter-spacing:0}
 :root{--r-card:28px}
 .kt b.kt0{color:var(--mut)}
+/* Cartes : même cadre (couleur de la rareté) et mêmes marges pour toutes, leçons et Le mot juste, à toutes les tailles */
+.hc{border-radius:14px}.hc.big{border-radius:22px}.hc.xs{border-radius:10px}
+.hc .hc-in{position:absolute;height:auto;inset:3.3% 4.6%;border-radius:9px;padding:5cqw 5cqw 4.5cqw}
+.hc.big .hc-in{border-radius:12px}.hc.xs .hc-in{border-radius:6px}
+.hc-dir,.hc-gem{flex:none}
+.lc-t{padding-top:.16em}.hc .lc-mid{padding-left:0;padding-right:0}
+.hc.lc:not(.big) .lc-s{display:none}
+.hc.lc:not(.big) .lc-t{-webkit-line-clamp:4}
+.hc.sm .hc-top{font-size:7.2cqw}.hc.sm .hc-foot{font-size:6.3cqw}
+.hc.sm .hc-name{font-size:8.6cqw;height:20cqw;min-height:0;flex:none}
+.hc.big .hc-gem svg{transform:none;margin:0;width:6cqw;height:7.4cqw}.hc.big.t3 .hc-gem svg{width:8.6cqw;height:8.6cqw}
+.hc.sm .hc-name.tri{font-size:7.4cqw;line-height:1.3}

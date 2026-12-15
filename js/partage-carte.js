@@ -7,7 +7,7 @@ function svgImg(s,w,h,col){return new Promise(r=>{s=s.replace(/<svg([^>]*)>/,(m,
  const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)})}
 /* Ce qu'il faut dessiner : d = {t, n, pill, icon, col:{d1,d2,b1,b2}, name | (g, title, sub), art} */
 function cardInfo(l){const c=DIRC[l.dir];return {t:rarityOf(l.id),n:LESSONS.indexOf(l)+1,pill:DIRS[l.dir].t,icon:DIRI[l.dir],col:{d1:c.c1,d2:c.c2,b1:c.bg1,b2:c.bg2},name:l.title,art:cardArt(l)}}
-function langInfo(it){const c=LCC[it.cat]||LCC.expr;return {t:Math.max(0,lRar(it.id)),n:LANG.indexOf(it)+1,pill:LANGCAT[it.cat][0],icon:{ortho:"abc",vocab:"book",expr:"quote"}[it.cat],col:{d1:c.d1,d2:c.d2,b1:c.b1,b2:c.b2},g:LCG[it.cat],title:lcTitle(it),sub:it.tip||it.rule||""}}
+function langInfo(it){const c=LCC[it.cat]||LCC.expr;return {t:Math.max(0,lRar(it.id)),n:LANG.indexOf(it)+1,pill:LANGCAT[it.cat][0],icon:{ortho:"abc",vocab:"book",expr:"quote"}[it.cat],col:{d1:c.d1,d2:c.d2,b1:c.b1,b2:c.b2},g:LCG[it.cat],title:lcTitle(it),sub:nbT(it.tip||it.rule||"")}}
 const cvF=(w,s)=>w+" "+s+"px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',system-ui,sans-serif";
 const cvA=(h,a)=>{const n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"};
 function cvT(c,t,x,y,font,col,al,ls){c.font=font;c.fillStyle=col;c.textAlign=al||"left";const s="letterSpacing" in c;if(s)c.letterSpacing=(ls||0)+"px";c.fillText(t,x,y);if(s)c.letterSpacing="0px"}
@@ -27,17 +27,17 @@ async function drawHolo(c,d,x,y,w){
  c.save();cvR(c,x,y,w,h,R);c.clip();
  const fr=cvLin(c,x,y,w,h,145);(lang&&t===0?[["#ffffff",0],["#eef0f6",1]]:FRAMES[t]).forEach(([k,p])=>fr.addColorStop(p,k));c.fillStyle=fr;c.fillRect(x,y,w,h);
  /* Intérieur */
- const ix=x+w*(lang?.055:.046),iy=y+h*(lang?.04:.034),iw=w-2*(ix-x),ih=h-2*(iy-y),ir=(lang?3.8:4.5)*u;
+ const ix=x+w*.046,iy=y+h*.033,iw=w-2*(ix-x),ih=h-2*(iy-y),ir=(lang?3.8:4.5)*u;
  c.save();cvR(c,ix,iy,iw,ih,ir);c.clip();c.fillStyle=b1;c.fillRect(ix,iy,iw,ih);
  if(lang){cvHalo(c,ix,iy,iw,ih,0,1,1.1,.9,b2,.7);cvHalo(c,ix,iy,iw,ih,1,0,1.2,.7,d2,.55)}
  else{cvHalo(c,ix,iy,iw,ih,1,1,.9,.6,d1,.75);cvHalo(c,ix,iy,iw,ih,.2,0,1.1,.7,b2,.7)}
  const px=ix+4.5*u,pw=iw-9*u,py=iy+4.5*u;
  if(lang){c.save();c.globalAlpha=.13;let z=30;const gf=()=>"900 "+z*u+"px Georgia,'Times New Roman',serif";c.font=gf();while(c.measureText(d.g).width>pw&&z>14){z-=1;c.font=gf()}c.fillStyle="#fff";c.textAlign="center";c.fillText(d.g,ix+iw/2,iy+18*u+z*.82*u);c.restore()}
  /* Étiquette et gemmes */
- const ph=9.6*u,pt=d.pill.toUpperCase(),pf=cvF(800,6.4*u),sp="letterSpacing" in c?.384*u:0;c.font=pf;const tw=c.measureText(pt).width+sp*pt.length;
+ const ph=9.6*u,pt=d.pill.toUpperCase(),ps=pt.length>8?5.2:6.4,pf=cvF(800,ps*u),sp="letterSpacing" in c?.06*ps*u:0;c.font=pf;const tw=c.measureText(pt).width+sp*pt.length;
  cvR(c,px,py,2*u+6.6*u+1.5*u+tw+3*u,ph,ph/2);c.fillStyle="rgba(255,255,255,.16)";c.fill();
  if(icon)c.drawImage(icon,px+2*u,py+(ph-6.6*u)/2,6.6*u,6.6*u);
- c.save();c.textBaseline="alphabetic";cvT(c,pt,px+10.1*u,py+ph/2+6.4*.355*u,pf,"#fff","left",sp);c.restore();
+ c.save();c.textBaseline="alphabetic";cvT(c,pt,px+10.1*u,py+ph/2+ps*.355*u,pf,"#fff","left",sp);c.restore();
  c.fillStyle=GEMC[t];if(t>=3){const s=8*u;c.save();c.translate(px+pw-s,py+(ph-s)/2);c.scale(s/16,s/16);c.fill(new Path2D("M8 0l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L8 12.4 3 15.2l1.2-5.6L0 5.8l5.6-.6z"));c.restore()}
  else for(let i=0;i<=t;i++){const gw=5.4*u,gh=6.3*u;c.save();c.translate(px+pw-gw-(t-i)*(gw+.9*u),py+(ph-gh)/2);c.scale(gw/12,gh/14);c.fill(new Path2D("M6 0 12 7 6 14 0 7Z"));c.restore()}
  /* Pied */
