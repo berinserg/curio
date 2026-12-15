@@ -9,10 +9,10 @@
 ## La semaine type
 | Jour | Quoi |
 |---|---|
-| Mardi | Nouvelle conversation Claude, skill « curio-lecons » : leçons 1 et 2 |
-| Jeudi | Nouvelle conversation : leçons 3 et 4 |
-| Samedi | Nouvelle conversation : leçons 5 et 6, relecture, ligne `semaine(n,[…])` |
-| Dimanche | Publication : ajout au fichier du mois, vérificateur, mise en ligne |
+| Mardi, 10 h | Nouvelle conversation Claude, skill « curio-lecons » : leçons 1 et 2 |
+| Jeudi, 10 h | Nouvelle conversation : leçons 3 et 4 |
+| Vendredi, 10 h | Nouvelle conversation : leçons 5 et 6, relecture, ligne `semaine(n,[…])` |
+| Dimanche, vers 18 h | Publication : ajout au fichier du mois, vérificateur, mise en ligne |
 
 ## Format d'un lot
 ```js
