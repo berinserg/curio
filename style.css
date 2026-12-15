@@ -924,3 +924,8 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 
 /* Bandeaux de protection des données */
 .card.warnc{border:1px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}.card.warnc b{color:var(--bad);display:block;margin-bottom:4px}.card.warnc .fromb{margin-top:12px}
+
+/* Cohérence Berinserg (déc. 2026) : titres de section et arrondi des cartes comme MonBudget */
+.sect{font-size:15px;letter-spacing:0}
+:root{--r-card:28px}
+.kt b.kt0{color:var(--mut)}

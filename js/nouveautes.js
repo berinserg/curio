@@ -1,7 +1,7 @@
 /* Curio · Numéro de version (CURIO_V) et notes de mise à jour (NEWS) */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.1.3";
+const CURIO_V="1.1.4";
 const NEWS=[
   {v:"1.1.0",d:"2026-12-15",t:"Partage tes cartes",s:"Montre tes cartes à tes amis en une image.",items:["Dès que tu gagnes une carte, touche « Partager ma carte » : Curio en fait une image à envoyer ou à garder dans Photos.","Tu peux aussi partager toutes celles de ta collection, dans Mon savoir : touche une carte pour l'ouvrir.","Le défi expert ne se tente plus qu'une seule fois par leçon. Raté ? Au bilan du 7e jour, tu peux sauver une carte avec un sans-faute."]},
   {v:"1.0.4",d:"2026-12-14",t:"Des mots expliqués dans tes leçons",s:"Touche un mot en gras pour comprendre une notion sans quitter ta lecture.",items:["Dans chaque leçon, les mots importants ou un peu techniques sont en gras.","Touche-en un : une fiche s'ouvre avec sa définition et ce qu'il veut dire dans la leçon.","Glisse la fiche vers le bas pour reprendre ta lecture.","Ton compagnon a aussi un prénom : Darwin, Galilée, Mozart, Frida… à retrouver dans Réglages, Mon profil."]},
