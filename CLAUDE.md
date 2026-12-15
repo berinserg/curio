@@ -79,6 +79,6 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `demarrage.js` puis `socle.js` restent les derniers de `FICHIERS` ; un nouveau fichier s'ajoute dans `FICHIERS` avant `demarrage`.
 - Ne jamais changer la clé `curio-v1` ni la forme des données sans migration dans `donnees.js` (monter `DATA_V`) : les données des utilisateurs doivent rester intactes.
 - Messages (`toast`, `bubble`) : jamais de texte coupé ni hors écran. Ils passent à la ligne avec 16 px de marge ; garder des phrases courtes et tester avec le titre de leçon le plus long.
-- Défi expert : une seule tentative (`S.expert[id]`, `S.xweek`), score gardé dès la première réponse.
+- Défi expert : une seule tentative (`S.expert[id]`, `S.xweek`), score gardé dès la première réponse. Rattrapage au bilan : une carte au choix par semaine, sans-faute, sans points (`canRetry`, `S.expert[id].rt`, `S.xretry`).
 - Version : numéro X.Y.Z dans `nouveautes.js` (`CURIO_V`), notification dans la cloche seulement pour les vraies mises à jour. Les `?v=` d'`index.html` concernent `contenu/socle.js` et `contenu/lots.js`.
 - Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).

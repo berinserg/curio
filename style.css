@@ -908,3 +908,11 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .reveal.flip .shpill{opacity:1}
 /* Titre de carte avec un très long mot (ex. « L'impressionnisme ») : jamais coupé */
 .hc .hc-name.long,.hc.big .hc-name.long,.hc.xs .hc-name.long{font-size:8.2cqw}
+/* Rattrapage du bilan : liste des cartes à sauver */
+.rtl{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.rtl button{display:flex;align-items:center;gap:14px;width:100%;padding:10px 14px 10px 10px;border:0;border-radius:16px;background:var(--soft);color:var(--tx);text-align:left;transition:transform .25s var(--ios)}
+.rtl button:active{transform:scale(.98)}
+.rtl .hc.xs{width:60px;border-radius:7px;box-shadow:0 3px 10px rgba(0,0,0,.2)}.rtl .hc.xs .hc-in{border-radius:4px}
+.rtl button>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rtl b{font-size:15.5px;line-height:1.25}.rtl small{font-size:13px;color:var(--mut)}
+.rtl .ic{flex:none;color:var(--mut)}.rtl .hc .ic{color:inherit}

@@ -46,8 +46,8 @@ function wordEx(l){const w=l.word;return {t:"trous",k:"vocabulaire",q:w.q,o:w.o,
 function addWord(l){const w=l.word;if(!w)return;if(!S.words[w.w])addXP(5);S.words[w.w]=Object.assign({ok:0,ko:0,date:today()},S.words[w.w]||{},{nat:w.nat,def:w.def,ex:w.ex,syn:w.syn,lid:l.id});save()}
 function markWord(x,ok){if(!x.word||!S.words[x.word])return;S.words[x.word][ok?"ok":"ko"]++}
 let COMBO=0;
-function scoreEx(x,st,results){st.done=true;st.ok=exCheck(x,st);results.push(st.ok);trackSkill(x.k,st.ok);markWord(x,st.ok);
- if(st.ok){COMBO++;snd("ok");if(COMBO===3||COMBO===5||COMBO===8){setTimeout(()=>{bubble(COMBO+" bonnes réponses d'affilée !");snd("combo")},250);addXP(3)}}else{COMBO=0;snd("ko")}save()}
+function scoreEx(x,st,results,noXP){st.done=true;st.ok=exCheck(x,st);results.push(st.ok);trackSkill(x.k,st.ok);markWord(x,st.ok);
+ if(st.ok){COMBO++;snd("ok");if(COMBO===3||COMBO===5||COMBO===8){const nb=COMBO;setTimeout(()=>{bubble(nb+" bonnes réponses d'affilée !");snd("combo")},250);if(!noXP)addXP(3)}}else{COMBO=0;snd("ko")}save()}
 /* Creuser ce sujet : la leçon liée devient la prochaine séance */
 function digDeeper(id){if(S.results[id]&&S.results[id].ok){toast("Tu as déjà fait cette leçon");return}const i=S.path.indexOf(id);if(i<0)return;S.path.splice(i,1);S.path.splice(S.pos,0,id);save();toast("Prochaine séance : "+L[id].title)}
 function openLesson(l,mode){

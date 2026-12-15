@@ -5,7 +5,10 @@ function openBilan(){COMBO=0;
  const xs=shuffle(ids.flatMap((id,i)=>pickExercises(L[id],Math.min(per[i],L[id].ex.length)).map(e=>Object.assign({lid:id},e))).concat(wx));
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  let xi=0,xst=exState(xs[0]);const res=[];
- const close=()=>{el.remove();render()},wxH=()=>{const x=S.xweek;return x&&x.n===S.week.n?'<div class="xmeta"><span>Défi relevé : '+x.sc+' / '+x.tot+'</span></div>':'<button class="fromb" id="wxp">Relever le défi</button>'};
+ const close=()=>{el.remove();render()},wxH=()=>{const x=S.xweek;return x&&x.n===S.week.n?'<div class="xmeta"><span>Défi relevé : '+x.sc+' / '+x.tot+'</span></div>':'<button class="fromb" id="wxp">Relever le défi</button>'},
+  /* Rattrapage : une seule carte au choix parmi les défis ratés de la semaine */
+  rtH=()=>{const r=S.xretry,hd='<div class="xpert">Rattrapage</div>';if(r&&r.n===S.week.n&&L[r.id])return hd+'<h2 style="margin-top:8px">'+esc(L[r.id].title)+'</h2><p class="mut" style="font-size:14.5px;margin:6px 0 0">'+(r.sc>=r.tot?"Sans-faute : ta carte est maintenant "+RAR[rarityOf(r.id)].n+".":"Ta carte garde son rang : "+RAR[Math.max(0,rarityOf(r.id))].n+".")+'</p><div class="xmeta"><span>Rattrapage : '+r.sc+' / '+r.tot+'</span></div>';
+   const c=[...new Set(ids)].filter(canRetry);return c.length?hd+'<h2 style="margin-top:8px">'+(c.length>1?"Sauve une de tes cartes":"Sauve ta carte")+'</h2><p class="mut" style="font-size:14.5px;margin:6px 0 4px">'+(c.length>1?"Choisis un seul défi raté cette semaine. ":"Une dernière chance pour ton défi raté. ")+'Réponds juste aux 3 questions et la carte devient Épique.</p><div class="rtl">'+c.map(id=>'<button data-rt="'+id+'">'+holoCard(L[id],rarityOf(id),"xs")+'<span><b>'+esc(L[id].title)+'</b><small>Défi : '+S.expert[id].sc+' / '+S.expert[id].tot+'</small></span>'+ic("right",16)+'</button>').join("")+'</div><div class="xmeta"><span>Un seul rattrapage par semaine</span><span>Sans points</span></div>':""};
  function draw(){
   let h;
   if(xi<xs.length){const x=xs[xi];
@@ -23,10 +26,12 @@ function openBilan(){COMBO=0;
     (strong.length?'<p class="mut" style="font-size:14.5px;margin-top:14px">Tes points forts : '+esc(strong.join(", "))+'.</p>':'')+
     (weakK.length?'<p class="mut" style="font-size:14.5px;margin-top:8px">La semaine prochaine, tu auras un peu plus d\'exercices de '+esc(weakK.map(k=>SKILLN[k].toLowerCase()).join(" et "))+'.</p>':'')+'</div>'+
     (weak.length?'<div class="card"><h2>Ajouté à « À revoir »</h2><p class="mut" style="font-size:14.5px;margin-top:6px">'+weak.map(id=>esc(L[id].title)).join(" · ")+'</p></div>':'')+
+    (rtH()?'<div class="card xcard" id="rtb">'+rtH()+'</div>':'')+
     (ids.some(id=>L[id].expert)?'<div class="card xcard"><div class="xpert">Niveau expert</div><h2 style="margin-top:8px">Défi expert de la semaine</h2><p class="mut" style="font-size:14.5px;margin:6px 0 0">5 questions pointues sur tes 6 séances. Bonus : 5 points par bonne réponse. Une seule tentative.</p><div id="wxb">'+wxH()+'</div></div>':'')+
     '<button class="pbtn" id="fin">Passer à la semaine '+(S.week.n+1)+'</button>';
    el.innerHTML='<div class="lw"><div class="enter">'+h+'</div></div>';el.scrollTop=0;
    const wxp=el.querySelector("#wxp");if(wxp)wxp.onclick=()=>openExpert(shuffle(ids.flatMap(id=>L[id].expert||[])).slice(0,5),"Défi expert de la semaine",null,()=>{if(S.xweek&&S.xweek.n===S.week.n)el.querySelector("#wxb").innerHTML=wxH()});
+   const rtBind=()=>el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>openExpert(L[b.dataset.rt].expert,"Rattrapage",b.dataset.rt,()=>{el.querySelector("#rtb").innerHTML=rtH();rtBind()},true));rtBind();
    el.querySelector("#fin").onclick=()=>{S.bilans.push({week:S.week.n,date:today(),score:sc,total:xs.length});logDay();S.review=[...new Set([...S.review,...weak])];
     S.boost={};weakK.forEach(k=>S.boost[k]=1.5);S.week={n:S.week.n+1,days:[]};addXP(30+sc*2);save();close();snd("done");confetti();toast("Semaine "+S.week.n+" : c'est parti !")};
    return}
