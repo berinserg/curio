@@ -36,7 +36,7 @@ function bind(){
   if(a==="voice"){S.settings.voice=!S.settings.voice;save();render()}
   if(a==="copy"){const t=$("#bk");t.select();try{const mark=()=>{S.bkAt=today();save();const d=$("#bkd");if(d)d.textContent=bkLine();bellUpd(true)};navigator.clipboard.writeText(t.value).then(()=>{mark();toast("Sauvegarde copiée")},()=>{mark();toast("Sélectionne le texte et copie-le")})}catch(e){toast("Sélectionne le texte et copie-le")}}
   if(a==="restore"){let d;try{d=JSON.parse($("#bk").value)}catch(e){}if(!d||!Array.isArray(d.path)){toast("Ce texte n'est pas une sauvegarde Curio");return}
-   ask("Restaurer cette sauvegarde ?","Ta progression actuelle sera remplacée.","Restaurer").then(y=>{if(!y)return;S=Object.assign(blank(),d);S.settings=Object.assign(blank().settings,S.settings||{});save();rg=null;shell();toast("Sauvegarde restaurée")})}
-  if(a==="reset")ask("Tout recommencer ?","Toute ta progression sur cet appareil sera effacée. C'est définitif.","Tout effacer",true).then(y=>{if(!y)return;try{localStorage.removeItem(KEY)}catch(e){}S=blank();rg=null;tab="today";shell()});
+   ask("Restaurer cette sauvegarde ?","Ta progression actuelle sera remplacée.","Restaurer").then(y=>{if(!y)return;BAD=null;S=Object.assign(blank(),d);S.settings=Object.assign(blank().settings,S.settings||{});save();rg=null;shell();toast("Sauvegarde restaurée")})}
+  if(a==="reset")ask("Tout recommencer ?","Toute ta progression sur cet appareil sera effacée. C'est définitif.","Tout effacer",true).then(y=>{if(!y)return;BAD=null;try{localStorage.removeItem(KEY)}catch(e){}S=blank();rg=null;tab="today";shell()});
  });
 }

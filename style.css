@@ -921,3 +921,6 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .kt::after{display:none}
 .bar i,.ob .prog i.on{background:var(--bar1)}
 :root{--gsh:0 1px 2px rgba(17,17,20,.04),0 4px 12px rgba(17,17,20,.05);--spec:0 0 0 0 transparent;--cardb:var(--line)}
+
+/* Bandeaux de protection des données */
+.card.warnc{border:1px solid var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}.card.warnc b{color:var(--bad);display:block;margin-bottom:4px}.card.warnc .fromb{margin-top:12px}

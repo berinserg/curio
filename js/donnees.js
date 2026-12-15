@@ -10,10 +10,15 @@ const RAW0=(()=>{try{return localStorage.getItem(KEY)}catch(e){return null}})();
 let copied=false;
 function safeCopy(why){if(copied||!RAW0)return;copied=true;try{const p=localStorage.getItem(KEY+"-copie");if(p)localStorage.setItem(KEY+"-copie-prec",p);localStorage.setItem(KEY+"-copie",JSON.stringify({date:new Date().toISOString(),why,data:RAW0}))}catch(e){}}
 let S;
-try{S=JSON.parse(RAW0)||blank()}catch(e){S=blank()};
+/* Protection (comme MonBudget) : sauvegarde illisible → copie mise de côté sous curio-v1-secours, BAD rempli, plus aucune écriture.
+   SVF = dernier enregistrement échoué (bandeau sur Aujourd'hui). */
+let BAD=null,SVF=false;
+{let _p=null;try{_p=JSON.parse(RAW0)}catch(e){}
+ if(RAW0&&!(_p&&typeof _p==="object"&&!Array.isArray(_p))){BAD=RAW0;try{let k=KEY+"-secours";if(localStorage.getItem(k)!==RAW0){if(localStorage.getItem(k)!==null)k+="-"+Date.now();localStorage.setItem(k,RAW0)}}catch(e){}}
+ S=(!BAD&&_p)||blank()};
 /* 1.6.4 : le mode test est retiré pour le lancement ; on le coupe pour tout le monde. */
 try{if(S&&S.settings)S.settings.demo=false}catch(e){};
-if(RAW0&&(S.dv||0)<DATA_V)safeCopy("donnees-v"+DATA_V);
+if(RAW0&&!BAD&&(S.dv||0)<DATA_V)safeCopy("donnees-v"+DATA_V);
 S=Object.assign(blank(),S);
 S.settings=Object.assign(blank().settings,S.settings||{});
 S.profile=Object.assign(blank().profile,S.profile||{});
@@ -23,7 +28,8 @@ if(S.v!==2){ /* migration v0.1 → v0.2 : anciens domaines et époques */
  S.profile.epochs=[...new Set((S.profile.epochs||[]).flatMap(e=>e==="renaissance"?["moyenage","renaissance"]:[e]))];
  S.v=2;
 };
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const save=()=>{if(BAD)return;const was=SVF;try{localStorage.setItem(KEY,JSON.stringify(S));SVF=false}catch(e){SVF=true}svfUpd();if(SVF&&!was&&typeof toast==="function")try{toast("Non enregistré")}catch(e){}};
+function svfUpd(){const e=document.getElementById("svf");if(e)e.style.display=SVF?"":"none"}
 if((S.dv||0)<DATA_V){S.dv=DATA_V;if(RAW0)save()};
 /* ---------- Dates (heure locale) ---------- */
 const pad=n=>String(n).padStart(2,"0");

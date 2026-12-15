@@ -6,7 +6,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 
 - `index.html` : structure de la page (écran d'ouverture, racine de l'app) et ordre de chargement.
 - `style.css` : tout le style.
-- `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app).
+- `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app) ; `assets/icon-192.png`, `assets/icon-512.png` + `manifest.webmanifest` : installation sur l'écran d'accueil.
+- `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `contenu/glossaire.js` : mots expliqués des leçons du socle (`GLOSS`), chargé après `lots.js`.
 - `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
 - `outils/verifier.js` : vérificateur du contenu (`node outils/verifier.js`, 0 erreur avant de publier).
@@ -80,5 +81,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Ne jamais changer la clé `curio-v1` ni la forme des données sans migration dans `donnees.js` (monter `DATA_V`) : les données des utilisateurs doivent rester intactes.
 - Messages (`toast`, `bubble`) : jamais de texte coupé ni hors écran. Ils passent à la ligne avec 16 px de marge ; garder des phrases courtes et tester avec le titre de leçon le plus long.
 - Défi expert : une seule tentative (`S.expert[id]`, `S.xweek`), score gardé dès la première réponse. Rattrapage au bilan : une carte au choix par semaine, sans-faute, sans points (`canRetry`, `S.expert[id].rt`, `S.xretry`).
+- Protection des données : si `BAD` est rempli (sauvegarde illisible, copie mise de côté sous `curio-v1-secours`), rien ne doit écrire `curio-v1`. `SVF` signale un enregistrement échoué (bandeau sur Aujourd'hui).
+- Service worker : à chaque version, mettre le même numéro dans `CV` de `sw.js` ; tout nouveau fichier de `FICHIERS` doit aussi être ajouté à la liste `F` de `sw.js`.
 - Version : numéro X.Y.Z dans `nouveautes.js` (`CURIO_V`), notification dans la cloche seulement pour les vraies mises à jour. Les `?v=` d'`index.html` concernent `contenu/socle.js` et `contenu/lots.js`.
 - Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).
