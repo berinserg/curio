@@ -706,7 +706,7 @@ body{touch-action:pan-y;position:relative}
 /* Le mot juste : cartes sticker */
 .hc.lc.st{border-radius:16px}
 .hc.lc.st.t0{--fr:linear-gradient(145deg,#ffffff,#eef0f6)}
-.hc.lc.st .hc-in{inset:4% 5.5%;border-radius:11px;background:radial-gradient(120% 70% at 100% 0%,var(--d2),transparent 55%),radial-gradient(110% 90% at 0% 100%,var(--dbg2),transparent 70%),var(--dbg1)}
+.hc.lc.st .hc-in{position:absolute;height:auto;inset:4% 5.5%;border-radius:11px;background:radial-gradient(120% 70% at 100% 0%,var(--d2),transparent 55%),radial-gradient(110% 90% at 0% 100%,var(--dbg2),transparent 70%),var(--dbg1)}
 .lc-g{position:absolute;right:-4cqw;top:14cqw;font:900 46cqw/1 Georgia,"Times New Roman",serif;color:#fff;opacity:.13;letter-spacing:-.04em;pointer-events:none;white-space:nowrap}
 .hc.lc.st .lc-mid{justify-content:flex-end;padding-bottom:2cqw}
 .hc.lc.st .lc-t{font-size:12.5cqw}
