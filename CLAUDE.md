@@ -58,7 +58,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | avatars.js | Avatars (petites arches) et pastille de profil |
 | nouveautes.js | Numéro de version (CURIO_V) et notes de mise à jour (NEWS) |
 | cloche.js | Cloche : centre de notifications, rappel de sauvegarde, nouveautés |
-| partage.js | Carte de profil partageable (1080 × 1920) |
+| partage.js | Carte de profil partageable (1080 × 1920) et fenêtre de partage commune (`shareImage`) |
+| partage-carte.js | Partage d'une carte en image : redessine `.hc` sur un canvas (à garder identique à style.css) |
 | dossiers.js | Dossiers thématiques et badges |
 | demarrage.js | Démarrage de l'app |
 | socle.js | Socle Berinserg : fond figé sous les feuilles, glisser à gauche pour effacer une notif |
@@ -77,5 +78,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Un fichier ne doit rien exécuter au chargement qui dépende d'un fichier chargé après lui. Le code exécuté au chargement reste à sa place : `donnees.js` (lecture et migrations), `programme.js` (`syncPath()`), `demarrage.js` (`checkBadges`, `shell()`).
 - `demarrage.js` puis `socle.js` restent les derniers de `FICHIERS` ; un nouveau fichier s'ajoute dans `FICHIERS` avant `demarrage`.
 - Ne jamais changer la clé `curio-v1` ni la forme des données sans migration dans `donnees.js` (monter `DATA_V`) : les données des utilisateurs doivent rester intactes.
+- Messages (`toast`, `bubble`) : jamais de texte coupé ni hors écran. Ils passent à la ligne avec 16 px de marge ; garder des phrases courtes et tester avec le titre de leçon le plus long.
+- Défi expert : une seule tentative (`S.expert[id]`, `S.xweek`), score gardé dès la première réponse.
 - Version : numéro X.Y.Z dans `nouveautes.js` (`CURIO_V`), notification dans la cloche seulement pour les vraies mises à jour. Les `?v=` d'`index.html` concernent `contenu/socle.js` et `contenu/lots.js`.
 - Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).

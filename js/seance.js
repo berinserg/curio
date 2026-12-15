@@ -49,7 +49,7 @@ let COMBO=0;
 function scoreEx(x,st,results){st.done=true;st.ok=exCheck(x,st);results.push(st.ok);trackSkill(x.k,st.ok);markWord(x,st.ok);
  if(st.ok){COMBO++;snd("ok");if(COMBO===3||COMBO===5||COMBO===8){setTimeout(()=>{bubble(COMBO+" bonnes réponses d'affilée !");snd("combo")},250);addXP(3)}}else{COMBO=0;snd("ko")}save()}
 /* Creuser ce sujet : la leçon liée devient la prochaine séance */
-function digDeeper(id){if(S.results[id]&&S.results[id].ok){toast("Tu as déjà fait cette leçon");return}const i=S.path.indexOf(id);if(i<0)return;S.path.splice(i,1);S.path.splice(S.pos,0,id);save();toast("« "+L[id].title+" » sera ta prochaine séance")}
+function digDeeper(id){if(S.results[id]&&S.results[id].ok){toast("Tu as déjà fait cette leçon");return}const i=S.path.indexOf(id);if(i<0)return;S.path.splice(i,1);S.path.splice(S.pos,0,id);save();toast("Prochaine séance : "+L[id].title)}
 function openLesson(l,mode){
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  COMBO=0;setScc(l.dir);el.setAttribute("style",dirStyle(l.dir));el.classList.add("dcol");const n=exCount(l),excl=(S.qod&&S.qod.date===today()&&S.qod.id===l.id)?qodEx(l):null,mk=()=>l.word?[...pickExercises(l,n-1,excl),wordEx(l)]:pickExercises(l,n,excl);
@@ -85,7 +85,7 @@ function openLesson(l,mode){
    const rel=(l.related||[]).filter(id=>L[id]&&!(S.results[id]&&S.results[id].ok));
    const gain=R.after>R.before&&R.after>=0;
    h='<div class="card" style="text-align:center;margin-top:4vh"><div class="mut">Résultat</div><div class="score'+(R.ok?" ok":"")+'">'+R.sc+' / '+R.tot+'</div><p class="mut" style="font-size:15px;line-height:1.5">'+esc(R.msg)+'</p>'+(R.xp||LG.res.length?'<div class="xpline">'+(R.xp?'+'+R.xp+' points de savoir':'')+(R.xp&&LG.res.length?' · ':'')+(LG.res.length?'le mot juste '+LG.res.filter(Boolean).length+' / '+LG.res.length:'')+'</div>':'')+'</div>'+
-    (gain?'<div class="card gainc" style="text-align:center;'+dirStyle(l.dir)+'"><div class="mut">'+(R.before<0?"Carte gagnée":"Carte améliorée")+'</div><button class="cslot" data-cardg style="width:118px;margin:10px auto 4px">'+holoCard(l,R.after,"sm")+'</button><div style="font-weight:700">'+RAR[R.after].n+'</div></div>':'')+
+    (gain?'<div class="card gainc" style="text-align:center;'+dirStyle(l.dir)+'"><div class="mut">'+(R.before<0?"Carte gagnée":"Carte améliorée")+'</div><button class="cslot" data-cardg style="width:118px;margin:10px auto 4px">'+holoCard(l,R.after,"sm")+'</button><div style="font-weight:700">'+RAR[R.after].n+'</div>'+(S.expert[l.id]?'':shareBtn('data-shcard="'+l.id+'"'))+'</div>':'')+
     (fin&&l.tell?'<div class="card"><h2>À raconter</h2><div class="mut" style="margin:4px 0 2px">De quoi briller en conversation, retrouvables dans Mon savoir</div>'+l.tell.map(t=>'<div class="tell">'+esc(t)+'</div>').join("")+'</div>':'')+
     (fin&&l.model?explainCardHTML(l):'')+
     (fin&&l.expert?expertCardHTML(l):'')+

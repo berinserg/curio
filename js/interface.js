@@ -4,7 +4,8 @@ const $=s=>document.querySelector(s);
 const root=$("#root");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let tt=0;
-function toast(m){const e=$("#ts");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1900)}
+/* Le message passe à la ligne s'il est long (voir .toast) et reste affiché plus longtemps */
+function toast(m){const e=$("#ts");e.style.width="";e.textContent=m;const r=document.createRange();r.selectNodeContents(e);e.style.width=Math.ceil(r.getBoundingClientRect().width+34)+"px";e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),Math.max(1900,900+String(m).length*45))}
 const meta=l=>DIRS[l.dir].t+" · "+l.tags.slice(0,2).map(t=>DOMAINS[t]).join(", ");
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function ask(title,text,ok,danger){return new Promise(res=>{const m=document.createElement("div");m.className="sheet";
