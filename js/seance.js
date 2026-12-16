@@ -54,7 +54,7 @@ function openLesson(l,mode){
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  COMBO=0;setScc(l.dir);el.setAttribute("style",dirStyle(l.dir));el.classList.add("dcol");const n=exCount(l),excl=(S.qod&&S.qod.date===today()&&S.qod.id===l.id)?qodEx(l):null,mk=()=>l.word?[...pickExercises(l,n-1,excl),wordEx(l)]:pickExercises(l,n,excl);
  const LG={items:mode==="review"?[]:Array.from({length:LANGN()},(_,j)=>nextLang(j)).filter((x,j,a)=>x&&a.indexOf(x)===j),k:0,it:null,f:{step:0,found:false,tap:-1},xi:0,st:null,res:[],d:{txt:"",done:false,ok:false,peek:false}};if(LG.items.length)langLoad(LG,0);
- const xs=mk();let step=0,xi=0,xst=exState(xs[0]),results=[],resDone=null;
+ const xs=mk();let step=0,xi=0,xst=exState(xs[0]),results=[],resDone=null,atTell=false;
  const STEPS=["read","video","keys"].concat(l.word?["word"]:[],["ex"],LG.it?["lang"]:[],["res"]),KEYS=STEPS.indexOf("keys");
  const vid={i:0,t:0,on:false,started:false};
  const close=()=>{if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);el.remove();render()};
@@ -62,6 +62,10 @@ function openLesson(l,mode){
  function draw(){
   stopVoice();clearTimeout(vid.t);if(vid.stop)vid.stop();musicStop();vid.on=false;
   const k=STEPS[step];let h="";
+  /* Dernier écran : une phrase à raconter */
+  if(atTell){const t=l.tell,hr=new Date().getHours();
+   el.innerHTML='<div class="lw"><div class="enter tlx"><div class="eyb">'+(hr<18?"Ce soir, tu peux raconter ça":"Demain, tu pourras raconter ça")+'</div><p class="tlx-1">'+esc(t[0])+'</p>'+(t.length>1?'<div class="tlx-o">'+t.slice(1).map(x=>'<div class="tell">'+esc(x)+'</div>').join("")+'</div>':'')+'<button class="pbtn" id="dn">Terminer</button></div></div>';
+   el.scrollTop=0;el.querySelector("#dn").onclick=close;return}
   if(k==="read"){_glL=l;const GL=glossOf(l),GU=new Set(),gt=x=>glossTxt(x,GL,GU);h='<div class="eyb">'+esc(meta(l))+'</div><h1 class="ltitle">'+esc(l.title)+'</h1><div class="mut" style="font-size:15px">'+(l.full?"Environ 4 minutes de lecture":"Lecture courte")+'</div><div class="read">'+l.read.map(r=>'<h3>'+esc(r[0])+'</h3><p>'+gt(r[1])+'</p>').join("")+'</div>'+
    (l.know?'<div class="card box"><h2>Le saviez-tu ?</h2><p>'+gt(l.know)+'</p></div>':'')+
    (l.today?'<div class="card box"><h2>Et aujourd\'hui ?</h2><p>'+gt(l.today)+'</p></div>':'')+
@@ -86,18 +90,17 @@ function openLesson(l,mode){
    const gain=R.after>R.before&&R.after>=0;
    h='<div class="card" style="text-align:center;margin-top:4vh"><div class="mut">Résultat</div><div class="score'+(R.ok?" ok":"")+'">'+R.sc+' / '+R.tot+'</div><p class="mut" style="font-size:15px;line-height:1.5">'+esc(R.msg)+'</p>'+(R.xp||LG.res.length?'<div class="xpline">'+(R.xp?'+'+R.xp+' points de savoir':'')+(R.xp&&LG.res.length?' · ':'')+(LG.res.length?'le mot juste '+LG.res.filter(Boolean).length+' / '+LG.res.length:'')+'</div>':'')+'</div>'+
     (gain?'<div class="card gainc" style="text-align:center;'+dirStyle(l.dir)+'"><div class="mut">'+(R.before<0?"Carte gagnée":"Carte améliorée")+'</div><button class="cslot" data-cardg style="width:118px;margin:10px auto 4px">'+holoCard(l,R.after,"sm")+'</button><div style="font-weight:600">'+RAR[R.after].n+'</div>'+(S.expert[l.id]?'':shareBtn('data-shcard="'+l.id+'"'))+'</div>':'')+
-    (fin&&l.tell?'<div class="card"><h2>À raconter</h2><div class="mut" style="margin:4px 0 2px">De quoi briller en conversation, retrouvables dans Mon savoir</div>'+l.tell.map(t=>'<div class="tell">'+esc(t)+'</div>').join("")+'</div>':'')+
     (fin&&l.model?explainCardHTML(l):'')+
     (fin&&l.expert?expertCardHTML(l):'')+
     (fin&&rel.length?'<div class="card"><h2>Creuser ce sujet</h2><p class="mut" style="font-size:14.5px;margin:6px 0 0">Une leçon liée, à faire dès ta prochaine séance :</p>'+rel.map(id=>'<button class="fromb" data-dig="'+id+'">'+ic("route",16)+esc(L[id].title)+'</button>').join("")+'</div>':'')+
-    (fin?'<button class="pbtn" id="dn">Terminer</button>':'<button class="pbtn" id="rt">Revoir l\'essentiel et réessayer</button><button class="fromb" id="dn">Plus tard</button>')}
+    (fin?'<button class="pbtn" id="dn">'+(l.tell&&l.tell.length?"Continuer":"Terminer")+'</button>':'<button class="pbtn" id="rt">Revoir l\'essentiel et réessayer</button><button class="fromb" id="dn">Plus tard</button>')}
   el.innerHTML='<div class="lw">'+(k==="res"?"":head())+'<div class="enter">'+h+'</div></div>';
   if(k!=="ex"&&k!=="lang"||(k==="ex"&&xi===0))el.scrollTop=0;
   if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l)}
   if(k==="lang")langBind(el,LG,()=>{const y=el.scrollTop;draw();el.scrollTop=y},()=>{step++;draw()});
   const c=el.querySelector("#cl");if(c)c.onclick=()=>{if(step>0&&k!=="res"&&mode==="daily")ask("Quitter la séance ?","Ta progression dans cette séance ne sera pas gardée.","Quitter").then(y=>{if(y)close()});else close()};
   const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=exState(xs[xi])}else step++}else step++;draw()};
-  const dn=el.querySelector("#dn");if(dn)dn.onclick=close;
+  const dn=el.querySelector("#dn");if(dn)dn.onclick=()=>{if(k==="res"&&resDone&&(resDone.ok||mode==="reread"||mode==="preview")&&l.tell&&l.tell.length){atTell=true;draw()}else close()};
   const xp=el.querySelector("#xp");if(xp)xp.onclick=()=>openExplain(l,()=>draw());
   const xpb=el.querySelector("#xpb");if(xpb)xpb.onclick=()=>openExpert(l.expert,"Défi expert",l.id,()=>{const y=el.scrollTop;draw();el.scrollTop=y});
   el.querySelectorAll("[data-dig]").forEach(b=>b.onclick=()=>{digDeeper(b.dataset.dig);b.disabled=true;b.innerHTML=ic("check",16)+"Ajouté pour ta prochaine séance"});

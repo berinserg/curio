@@ -2,7 +2,7 @@
 /* « Raconte-le en 3 phrases » : résumé guidé */
 const STARTS=[["En gros,","de quoi parle la leçon, en une phrase"],["Ce qui m'a surpris, c'est","un fait étonnant à raconter"],["Je retiens que","l'idée la plus importante pour toi"]];
 function explainCardHTML(l){const s=S.summaries[l.id];
- return '<div class="card xpl"><div class="xpl-h"><span class="xpl-i">'+ic("pen",18)+'</span><div><h2>Raconte-le en 3 phrases</h2><div class="mut">1 minute · +10 points</div></div></div><p class="mut">Expliquer, c\'est le meilleur moyen de retenir et d\'oser en parler. Le début de chaque phrase est déjà écrit :</p><div class="xpl-s">'+STARTS.map((st,i)=>'<div><b>'+(i+1)+'</b><span>'+esc(st[0])+' …</span></div>').join("")+'</div>'+(s?'<div class="tell">'+esc(s.t)+'</div>':'')+'<button class="tbtn" id="xp">'+(s?"Modifier mon récit":"Je me lance")+'</button></div>'}
+ return '<div class="card xpl"><div class="xpl-h"><span class="xpl-i">'+ic("pen",18)+'</span><div><h2>Raconte-le en 3 phrases</h2><div class="mut">1 minute · +10 points</div></div></div><p class="mut">Le début de chaque phrase est déjà écrit :</p><div class="xpl-s">'+STARTS.map((st,i)=>'<div><b>'+(i+1)+'</b><span>'+esc(st[0])+' …</span></div>').join("")+'</div>'+(s?'<div class="tell">'+esc(s.t)+'</div>':'')+'<button class="tbtn" id="xp">'+(s?"Modifier mon récit":"Je me lance")+'</button></div>'}
 function openExplain(l,after){
  const el=document.createElement("div");el.className="lsn";el.style.zIndex=45;el.setAttribute("style",dirStyle(l.dir)+";z-index:45");el.classList.add("dcol");document.body.appendChild(el);
  const prev=S.summaries[l.id]||{};let P=(prev.p||["","",""]).slice(),cmp=false;const hint=[0,0,0];

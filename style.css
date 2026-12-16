@@ -940,3 +940,11 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .hc.sm .hc-name{font-size:8.6cqw;height:20cqw;min-height:0;flex:none}
 .hc.big .hc-gem svg{transform:none;margin:0;width:6cqw;height:7.4cqw}.hc.big.t3 .hc-gem svg{width:8.6cqw;height:8.6cqw}
 .hc.sm .hc-name.tri{font-size:7.4cqw;line-height:1.3}
+
+/* Fin de leçon : phrase à raconter */
+.tlx{min-height:calc(100dvh - 90px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center}
+.tlx-1{font-size:24px;font-weight:600;letter-spacing:-.02em;line-height:1.3;margin:4px 0 22px;text-wrap:pretty}
+.tlx-o{margin-bottom:26px}.tlx-o .tell{color:var(--mut)}
+/* Mon savoir : sections repliées */
+.dbl .pgc,.dbl .lvc{padding:0 0 6px}
+.bls{margin-top:12px;border-top:1px solid var(--line)}
