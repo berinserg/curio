@@ -5,7 +5,7 @@ function weekCard(){const d=days(),n=Math.min(6,d.length),left=6-n,C=2*Math.PI*2
 function hello(){const n=S.profile.name;if(!n)return"";const h=new Date().getHours();return '<div class="hello">'+(h>=18||h<4?"Bonsoir":"Bonjour")+', <b>'+esc(n)+'</b></div>'}
 function weekDots(){const d=days(),ws=weekStart();let h="";
  for(let i=0;i<7;i++){const ds=addD(ws,i),lab=WDS[parse(ds).getDay()].replace(".","");
-  if(i<6){const cls=i<d.length?"done":(i===d.length&&!doneToday()&&started()?"now":"");h+='<div class="dot '+cls+'"><i>'+(i<d.length?ic("check",15):i+1)+'</i>'+lab+'</div>'}
+  if(i<6){const cls=i<d.length?"done":(i===d.length&&!doneToday()&&started()?"now":"");h+='<div class="dot '+cls+'"><i>'+(i<d.length?"":i+1)+'</i>'+lab+'</div>'}
   else h+='<div class="dot bil '+(bilanReady()?"now":"")+'"><i>'+ic("trophy",15)+'</i>'+lab+'</div>'}
  return '<div class="week">'+h+'</div>'}
 function reviewCard(){return S.review.length?'<div class="card"><h2>À revoir</h2><p class="mut" style="font-size:14.5px;margin-top:6px">'+S.review.length+' leçon'+(S.review.length>1?"s":"")+' à consolider d\'après ton dernier bilan.</p><button class="fromb" data-go="progress">Voir mes révisions</button></div>':""}

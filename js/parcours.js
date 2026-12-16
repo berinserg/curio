@@ -10,7 +10,7 @@ function vPath(){
  else for(let w=0;w*6<known.length;w++)grp.push(["Semaine "+(w+1),known.slice(w*6,w*6+6),0]);
  grp.forEach(([tt,ids,soon])=>{if(tt==="__dossier"){h+=dossierCover(ids);return}h+='<div class="rgh">'+tt+'</div><div class="card" style="padding:4px 16px">';
   ids.forEach(id=>{const i=S.path.indexOf(id),l=L[id],r=S.results[id],ok=r&&r.ok,can=ok||S.settings.demo;
-   h+='<button class="lrow'+(ok?" done":"")+'"'+(can?' data-act="open" data-id="'+id+'"':'')+' style="'+dirStyle(l.dir)+'"><span class="nb">'+(ok?ic("check",14):i+1)+'</span><span class="rn"><b>'+esc(l.title)+'</b><span class="mut">'+esc(meta(l))+(l.full?"":" · format court")+(ok?" · "+r.score+"/"+r.total:"")+'</span></span>'+(i===S.pos?'<span class="tag">Prochaine</span>':can?ic("right",16):"")+'</button>'});
+   h+='<button class="lrow'+(ok?" done":"")+'"'+(can?' data-act="open" data-id="'+id+'"':'')+' style="'+dirStyle(l.dir)+'"><span class="nb">'+(ok?"":i+1)+'</span><span class="rn"><b>'+esc(l.title)+'</b><span class="mut">'+esc(meta(l))+(l.full?"":" · format court")+(ok?" · "+r.score+"/"+r.total:"")+'</span></span>'+(i===S.pos?'<span class="tag">Prochaine</span>':can?ic("right",16):"")+'</button>'});
   if(soon)h+='<div class="row"><span class="n mut">'+soon+' leçon'+(soon>1?'s arrivent':' arrive')+' bientôt pour compléter cette semaine</span></div>';
   h+='</div>'});
  h+='<div class="card chap lockd"><div class="mut">'+ic("lock",13)+' Chapitre 2</div><div class="big" style="font-size:22px">Approfondir</div><div class="mut" style="font-size:14px">Des leçons qui vont plus loin sur tes sujets préférés. Se débloque à la fin du chapitre 1 (contenu en préparation).</div></div>';
