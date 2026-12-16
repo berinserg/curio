@@ -948,3 +948,8 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 /* Mon savoir : sections repliées */
 .dbl .pgc,.dbl .lvc{padding:0 0 6px}
 .bls{margin-top:12px;border-top:1px solid var(--line)}
+
+/* Séance en pause : où on en est, au-dessus de « Reprendre la leçon » */
+.hero-rs{display:flex;justify-content:space-between;gap:10px;margin-top:14px;font-size:13.5px;font-weight:600}
+.hero-rs span:last-child{opacity:.65;font-weight:500}
+.bar.hero-bar{margin:7px 0 0}

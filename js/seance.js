@@ -50,6 +50,11 @@ function scoreEx(x,st,results,noXP){st.done=true;st.ok=exCheck(x,st);results.pus
  if(st.ok){COMBO++;snd("ok");if(COMBO===3||COMBO===5||COMBO===8){const nb=COMBO;setTimeout(()=>{bubble(nb+" bonnes réponses d'affilée !");snd("combo")},250);if(!noXP)addXP(3)}}else{COMBO=0;snd("ko")}save()}
 /* Creuser ce sujet : la leçon liée devient la prochaine séance */
 function digDeeper(id){if(S.results[id]&&S.results[id].ok){toast("Tu as déjà fait cette leçon");return}const i=S.path.indexOf(id);if(i<0)return;S.path.splice(i,1);S.path.splice(S.pos,0,id);save();toast("Prochaine séance : "+L[id].title)}
+/* Séance du jour en pause : gardée à part de curio-v1, reprise là où on s'est arrêté (même le lendemain) */
+const RESK="curio-v1-seance";
+function resGet(id){try{const r=JSON.parse(localStorage.getItem(RESK));return r&&r.id===id&&!(S.results[id]&&S.results[id].date>r.date)&&r.xs&&r.xs.length&&r.step<r.n&&(r.step>0||r.y>200)?r:null}catch(e){return null}}
+function resSet(r){try{localStorage.setItem(RESK,JSON.stringify(r))}catch(e){}}
+function resClear(){try{localStorage.removeItem(RESK)}catch(e){}}
 function openLesson(l,mode){
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  COMBO=0;setScc(l.dir);el.setAttribute("style",dirStyle(l.dir));el.classList.add("dcol");const n=exCount(l),excl=(S.qod&&S.qod.date===today()&&S.qod.id===l.id)?qodEx(l):null,mk=()=>l.word?[...pickExercises(l,n-1,excl),wordEx(l)]:pickExercises(l,n,excl);
@@ -57,7 +62,12 @@ function openLesson(l,mode){
  const xs=mk();let step=0,xi=0,xst=exState(xs[0]),results=[],resDone=null,atTell=false;
  const STEPS=["read","video","keys"].concat(l.word?["word"]:[],["ex"],LG.it?["lang"]:[],["res"]),KEYS=STEPS.indexOf("keys");
  const vid={i:0,t:0,on:false,started:false};
- const close=()=>{if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);el.remove();render()};
+ const RS=mode==="daily"?resGet(l.id):null;
+ if(RS){xs.splice(0,xs.length,...RS.xs);xi=RS.xi;xst=RS.xst;results=RS.results;COMBO=RS.combo||0;if(RS.LG)Object.assign(LG,RS.LG);STEPS.splice(0,STEPS.length,...RS.steps);step=RS.step}
+ function keep(){if(mode!=="daily"||!el.isConnected)return;if(STEPS[step]==="res"||atTell){resClear();return}
+  resSet({id:l.id,date:today(),step,n:STEPS.length-1,steps:STEPS,xs,xi,xst,results,combo:COMBO,LG,y:el.scrollTop})}
+ let kt=0;el.addEventListener("scroll",()=>{clearTimeout(kt);kt=setTimeout(keep,300)},{passive:true});
+ const close=()=>{keep();if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);el.remove();render()};
  function head(){return '<div class="lh"><button class="x" id="cl" aria-label="Fermer">'+ic("x",18)+'</button><div class="stepper">'+STEPS.slice(0,-1).map((_,i)=>'<i class="'+(i<=step?"on":"")+'"></i>').join("")+'</div></div>'}
  function draw(){
   stopVoice();clearTimeout(vid.t);if(vid.stop)vid.stop();musicStop();vid.on=false;
@@ -98,7 +108,7 @@ function openLesson(l,mode){
   if(k!=="ex"&&k!=="lang"||(k==="ex"&&xi===0))el.scrollTop=0;
   if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l)}
   if(k==="lang")langBind(el,LG,()=>{const y=el.scrollTop;draw();el.scrollTop=y},()=>{step++;draw()});
-  const c=el.querySelector("#cl");if(c)c.onclick=()=>{if(step>0&&k!=="res"&&mode==="daily")ask("Quitter la séance ?","Ta progression dans cette séance ne sera pas gardée.","Quitter").then(y=>{if(y)close()});else close()};
+  const c=el.querySelector("#cl");if(c)c.onclick=()=>{close()};
   const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=exState(xs[xi])}else step++}else step++;draw()};
   const dn=el.querySelector("#dn");if(dn)dn.onclick=()=>{if(k==="res"&&resDone&&(resDone.ok||mode==="reread"||mode==="preview")&&l.tell&&l.tell.length){atTell=true;draw()}else close()};
   const xp=el.querySelector("#xp");if(xp)xp.onclick=()=>openExplain(l,()=>draw());
@@ -109,8 +119,9 @@ function openLesson(l,mode){
    exBind(el.querySelector("#exb"),x,xst,redraw);
    const v=el.querySelector("#val");if(v)v.onclick=()=>{scoreEx(x,xst,results);const y=el.scrollTop;draw();el.scrollTop=y}}
   if(k==="video")video(el,l,vid);
+  keep();
  }
- draw();
+ const y0=RS?RS.y:0;draw();if(y0)el.scrollTop=y0;
 }
 /* Explique-le avec tes mots : résumé libre, comparé à un modèle */
 /* Réviser mes mots : quiz de définitions */
