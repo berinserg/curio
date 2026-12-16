@@ -675,6 +675,8 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .tabs::after{display:none}
 .tabs{background:color-mix(in srgb,var(--bg) 86%,transparent)}
 html,body{overflow-x:hidden;overscroll-behavior:none;max-width:100%}
+/* clip et non hidden : sinon la barre d'onglets ne peut pas rester en haut */
+@supports (overflow-x:clip){html,body{overflow-x:clip}}
 body{touch-action:pan-y;position:relative}
 .car{margin:0 -16px;touch-action:pan-x pan-y}
 /* Parcours : profil compact */
@@ -998,11 +1000,11 @@ details.fx-cl>:not(summary){animation:fxHide .17s ease forwards}
    elle doit rester unie, opaque et posée sur .veil lui-même. En dessous, la couleur se fond dans la page. */
 :root{--veil:color-mix(in srgb,var(--g1) 50%,var(--bg))}
 .veil{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);z-index:6;pointer-events:none;background-color:var(--veil)}
-.veil::before,.veil::after{content:"";position:absolute;left:0;right:0;top:100%;height:34px}
+.veil::before,.veil::after{content:"";position:absolute;left:0;right:0;top:100%;height:64px}
 html body .veil::before{-webkit-backdrop-filter:blur(12px)!important;backdrop-filter:blur(12px)!important;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
 .veil::after{background:linear-gradient(var(--veil),color-mix(in srgb,var(--veil) 86%,transparent) 30%,color-mix(in srgb,var(--veil) 50%,transparent) 60%,color-mix(in srgb,var(--veil) 15%,transparent) 84%,transparent)}
 .brand{position:relative;z-index:8}
-/* Ici la barre d'onglets défile avec la page : elle passe sous le voile */
-.tabs{z-index:5}
+/* Barre d'onglets fixée en haut, pleine : le texte ne se voit pas à travers */
+html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 /* Le logo et le nom s'effacent en montant, au lieu d'être coupés net sous l'heure */
 @supports (animation-timeline:scroll()){@keyframes brandOut{to{opacity:0}}.brand{animation:brandOut linear both;animation-timeline:scroll(root);animation-range:0 34px}}

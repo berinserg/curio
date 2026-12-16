@@ -11,7 +11,7 @@ function shell(){
  root.querySelectorAll(".brand .bl:not(.bell),.brand .bn").forEach(e=>e.onclick=goHome);
  render();
 }
-function go(t){const a=TABS.findIndex(x=>x[0]===tab),b=TABS.findIndex(x=>x[0]===t);if(t==="settings"&&tab==="settings")rg=null;dir=b>a?1:b<a?-1:0;tab=t;render(true)}
+function go(t){const a=TABS.findIndex(x=>x[0]===tab),b=TABS.findIndex(x=>x[0]===t);if(t==="settings"&&tab==="settings")rg=null;dir=b>a?1:b<a?-1:0;const ch=a!==b;tab=t;render(true);if(ch)window.scrollTo(0,0)}
 function goHome(){rg=null;if(tab==="today")window.scrollTo({top:0,behavior:"smooth"});else go("today")}
 function render(anim){
  if((!S.onboarded&&!BAD)||!$("#app")){shell();return}
