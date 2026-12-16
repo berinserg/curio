@@ -5,7 +5,7 @@ function shell(){
  applyTheme();
  if(!S.onboarded&&!BAD){obStart(false);return}
  document.body.classList.remove("obm");
- root.innerHTML='<header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb">'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
+ root.innerHTML='<div class="veil" aria-hidden="true"></div><header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb">'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
  root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
  $("#me").onclick=()=>nfOpen();
  root.querySelectorAll(".brand .bl:not(.bell),.brand .bn").forEach(e=>e.onclick=goHome);
