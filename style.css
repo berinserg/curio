@@ -1014,3 +1014,15 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .veil::before,.veil::after{pointer-events:none}
 .toast{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
 .toast.on{visibility:visible;transition:opacity .25s,transform .25s,visibility 0s}
+
+/* À retenir : fiche mémo (repère en gros, texte court) */
+.memo>div{padding:14px 0}.memo>div:first-child{padding-top:2px}.memo>div+.mk{border-top:1px solid var(--cardb)}
+.memo b{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.15;margin-bottom:4px;color:var(--acc,#8b7cff)}
+.memo span{display:block;font-size:16.5px;line-height:1.45}
+.memo>.mx{margin-top:2px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--acc,#8b7cff) 12%,transparent)}
+.memo>.mx b{font-size:13px;letter-spacing:.01em}
+.memo.sm>div{padding:10px 0}.memo.sm b{font-size:20px}.memo.sm span{font-size:15px}.memo.sm>.mx{padding:12px 14px}.memo.sm>.mx b{font-size:13px}
+.dcol .memo b,.cv-info .memo b{color:var(--dtx)}.dcol .memo>.mx,.cv-info .memo>.mx{background:var(--dsoft)}
+:root[data-theme="dark"] .dcol .memo b,:root[data-theme="dark"] .cv-info .memo b{color:var(--d2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dcol .memo b,:root:not([data-theme="light"]) .cv-info .memo b{color:var(--d2)}}
+.memo.sm{margin-bottom:16px}

@@ -85,3 +85,5 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Service worker : à chaque version, mettre le même numéro dans `CV` de `sw.js` ; tout nouveau fichier de `FICHIERS` doit aussi être ajouté à la liste `F` de `sw.js`.
 - Version : numéro X.Y.Z dans `nouveautes.js` (`CURIO_V`), notification dans la cloche seulement pour les vraies mises à jour. Les `?v=` d'`index.html` concernent `contenu/socle.js` et `contenu/lots.js`.
 - Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).
+- Correction (`fbHead`, `fbGood` dans `seance.js`) : « Presque » seulement quand il ne manque qu'un rien (une inversion, une erreur de trop, la faute repérée mais mal corrigée). Une réponse fausse = « Ce n'est pas ça. » et le rappel de la bonne réponse.
+- À retenir (`keysHTML`) : fiche mémo `keys:[["repère","texte"],…]`, 4 lignes, la dernière « À ne pas confondre ». Les leçons non converties gardent leurs 4 phrases ; toujours lire une clé avec `keyText`.
