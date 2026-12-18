@@ -29,33 +29,23 @@ function drawProfileCard(){return new Promise(res=>{
  txt(P.rank,M,478,F(600,36),T.ac);
  c.font=F(700,26);const pw=c.measureText(P.title).width+48;rr(M,504,pw,54,27);c.fillStyle=T.pill;c.fill();txt(P.title,M+24,540,F(700,26),T.pillT);
  const ax=W-M-150,ay=318;c.beginPath();c.arc(ax,ay,150,0,Math.PI*2);c.fillStyle=D?"rgba(255,255,255,.06)":"rgba(255,255,255,.7)";c.fill();
- /* Ce que tu maîtrises */
- line(604);
- if(P.done<3){rr(M,644,W-2*M,300,36);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
-  txt("Ce que tu maîtrises",W/2,764,F(800,44),T.tx,"center",-1);txt("s'affiche après 3 leçons",W/2,814,F(500,28),T.mu,"center");
-  txt(P.done+" / 3",W/2,872,F(700,28),T.ac,"center",2)}
- else{const sv=P.sv;txt("Ce que tu maîtrises",M,664,F(800,36),T.tx,"left",-.5);
-  /* Résumé : point fort et point à renforcer, réduit si trop long */
-  const sg=sv.strong.length?[[(sv.strong.length>1?"Points forts":"Point fort")+" : ",500,T.mu],[sv.strong.join(", "),700,T.tx]].concat(sv.weak?[["   ·   À renforcer : ",500,T.mu],[sv.weak,700,T.tx]]:[]):[["Tes scores apparaissent après 6 questions d'un même type.",500,T.mu]];
-  let z=26;const sw=()=>sg.reduce((a,[t,w])=>{c.font=F(w,z);return a+c.measureText(t).width},0);while(sw()>W-2*M&&z>18)z--;
-  let sx=M;sg.forEach(([t,w,col])=>{txt(t,sx,708,F(w,z),col);c.font=F(w,z);sx+=c.measureText(t).width});
-  /* 6 jauges : nom, % ou « pas encore », barre */
-  const gap=56,cw2=(W-2*M-gap)/2;
-  sv.it.forEach((x,i)=>{const gx=M+(i%2)*(cw2+gap),gy=774+Math.floor(i/2)*72,nul=x.v==null;
-   txt(x.n,gx,gy,F(600,26),nul?T.mu:T.tx);
-   if(nul)txt("pas encore",gx+cw2,gy,F(500,24),T.mu,"right");else txt(x.v+" %",gx+cw2,gy,F(800,28),T.tx,"right");
-   rr(gx,gy+15,cw2,12,6);c.fillStyle=T.track;c.fill();if(x.v){rr(gx,gy+15,Math.max(12,cw2*x.v/100),12,6);c.fillStyle=T.dir[0];c.fill()}})}
- line(966);
- /* Chiffres clés */
- const K=[[String(P.done),"Leçons","faites"],[String(P.mastered),"Leçons","acquises"],[String(P.best),"Record de","jours de suite"],[P.test==null?null:P.test+" %","Test du","7e jour"]],cw=(W-2*M)/4;
- K.forEach(([v,a,b],i)=>{const x=M+cw*i+cw/2;if(v==null)txt("à venir",x,1036,F(700,34),T.mu,"center");else txt(v,x,1044,F(800,56),T.tx,"center",-1);txt(a,x,1082,F(600,22),T.mu,"center");txt(b,x,1108,F(600,22),T.mu,"center")});
- /* Passé / présent / futur */
- const by=1140,bw=W-2*M;rr(M,by,bw,16,8);c.fillStyle=T.track;c.fill();c.save();rr(M,by,bw,16,8);c.clip();let bx=M;
- [P.dn.passe,P.dn.present,P.dn.futur].forEach((n,i)=>{const w=bw*n/Math.max(1,P.total);c.fillStyle=T.dir[i];c.fillRect(bx,by,w,16);bx+=w});c.restore();
- txt("Passé "+P.dn.passe+" · Présent "+P.dn.present+" · Futur "+P.dn.futur+"  ·  "+P.cards+" carte"+(P.cards>1?"s":"")+(P.rares?" dont "+P.rares+" rare"+(P.rares>1?"s":""):"")+(P.badges?"  ·  "+P.badges+" badge"+(P.badges>1?"s":""):""),M,1190,F(500,24),T.mu);
+ /* Mes meilleurs scores : les 3 meilleures compétences (rien de négatif sur une image partagée) */
+ line(604);txt("Mes meilleurs scores",M,664,F(800,34),T.tx,"left",-.5);
+ const top=P.sv.it.filter(x=>x.v!=null).sort((a,b)=>b.v-a.v).slice(0,3),box=(x,y,w,h)=>{rr(x,y,w,h,28);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}};
+ if(!top.length){box(M,692,W-2*M,160);txt("Ils apparaissent après quelques leçons",W/2,768,F(700,30),T.tx,"center");txt(P.done+" leçon"+(P.done>1?"s":"")+" faite"+(P.done>1?"s":"")+" pour l'instant",W/2,810,F(500,24),T.mu,"center")}
+ else{const n=top.length,gp=24,bw=(W-2*M-(n-1)*gp)/n;
+  top.forEach((x,i)=>{const bx=M+i*(bw+gp);box(bx,692,bw,160);const vf=F(800,68);txt(String(x.v),bx+28,780,vf,T.ac,"left",-2);c.font=vf;txt("%",bx+28+c.measureText(String(x.v)).width+6,780,F(700,30),T.ac);txt(x.n,bx+28,824,F(600,26),T.tx)})}
+ /* Parcours passé / présent / futur */
+ let qx=M;[["Passé",P.dn.passe],["Présent",P.dn.present],["Futur",P.dn.futur]].forEach(([nm,v],i)=>{c.beginPath();c.arc(qx+9,900,9,0,Math.PI*2);c.fillStyle=T.dir[i];c.fill();
+  const t=nm+" "+v;txt(t,qx+28,909,F(600,26),T.tx);c.font=F(600,26);qx+=28+c.measureText(t).width+40});
+ line(948);
+ /* 4 chiffres à comparer */
+ const S4=[[String(P.done),"leçons",""],[String(P.best),"record de série",""],[String(P.cards),"cartes",P.rares?"dont "+P.rares+" rare"+(P.rares>1?"s":""):""],[P.test==null?null:P.test+" %","test du 7e jour",""]],cw4=(W-2*M)/4;
+ S4.forEach(([v,nm,sub],i)=>{const x=M+cw4*i+cw4/2;if(v==null)txt("à venir",x,1030,F(700,36),T.mu,"center");else txt(v,x,1040,F(800,64),T.tx,"center",-2);txt(nm,x,1080,F(600,24),T.mu,"center");if(sub)txt(sub,x,1110,F(700,22),T.ac,"center")});
+ c.fillStyle=T.ln;[1,2,3].forEach(i=>c.fillRect(M+cw4*i,990,2,100));
  /* Défi */
- rr(M,1224,W-2*M,86,28);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
- txt("Et toi, tu en es où ?",M+32,1280,F(800,34),T.tx,"left",-.5);txt("Curio sur @berinserg",W-M-32,1278,F(500,24),T.mu,"right");
+ rr(M,1184,W-2*M,96,32);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
+ txt("Et toi, tu en es où ?",M+36,1244,F(800,36),T.tx,"left",-.5);txt("Curio sur @berinserg",W-M-36,1242,F(500,24),T.mu,"right");
  /* Avatar (dessin vectoriel de l'app) */
  let sv=avatarSVG(myAv(),260,1);if(!/xmlns=/.test(sv))sv=sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
  const im=new Image();im.onload=()=>{c.drawImage(im,ax-130,ay-130,260,260);res(cv)};im.onerror=()=>res(cv);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv)})}
