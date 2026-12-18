@@ -6,7 +6,7 @@ const GEMC=["#ffffff","#d6ebff","#ffe0f5","#ffd24a"];
 function svgImg(s,w,h,col){return new Promise(r=>{s=s.replace(/<svg([^>]*)>/,(m,a)=>'<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'"'+a.replace(/ (width|height|xmlns)="[^"]*"/g,"")+'>').replace(/currentColor/g,col||"#fff");
  const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s)})}
 /* Ce qu'il faut dessiner : d = {t, n, pill, icon, col:{d1,d2,b1,b2}, name | (g, title, sub), art} */
-function cardInfo(l){const c=DIRC[l.dir];return {t:rarityOf(l.id),n:LESSONS.indexOf(l)+1,pill:DIRS[l.dir].t,icon:DIRI[l.dir],col:{d1:c.c1,d2:c.c2,b1:c.bg1,b2:c.bg2},name:l.title,art:cardArt(l)}}
+function cardInfo(l){const c=DIRC[l.dir];return {t:rarityOf(l.id),n:LESSONS.indexOf(l)+1,pill:DIRS[l.dir].t,icon:DIRI[l.dir],col:{d1:c.c1,d2:c.c2,b1:c.bg1,b2:c.bg2},name:l.title,art:cardArt(l),res:S.results[l.id]||null}}
 function langInfo(it){const c=LCC[it.cat]||LCC.expr;return {t:Math.max(0,lRar(it.id)),n:LANG.indexOf(it)+1,pill:LANGCAT[it.cat][0],icon:{ortho:"abc",vocab:"book",expr:"quote"}[it.cat],col:{d1:c.d1,d2:c.d2,b1:c.b1,b2:c.b2},g:LCG[it.cat],title:lcTitle(it),sub:nbT(it.tip||it.rule||"")}}
 const cvF=(w,s)=>w+" "+s+"px -apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',system-ui,sans-serif";
 const cvA=(h,a)=>{const n=parseInt(h.slice(1),16);return "rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"};
@@ -69,10 +69,15 @@ async function drawCardShare(d){
  c.save();c.translate(M-5,46);c.scale(.56,.56);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9a9aa3"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#3b3b42"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#0b0b0d"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
  cvT(c,"CURIO",M+62,98,cvF(700,28),ac,"left",6);
  cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}).toUpperCase().replace(".",""),W-M,98,cvF(600,24),mu,"right",3);
- await drawHolo(c,d,(W-660)/2,170,660);
- const nm=(S.profile.name||"").trim();
- cvT(c,"Carte "+RAR[d.t].n,W/2,1202,cvF(800,72),tx,"center",-2);
- cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1258,cvF(600,32),ac,"center");
+ const r=d.res&&d.res.total?d.res:null,cw0=r?620:660;
+ await drawHolo(c,d,(W-cw0)/2,r?160:170,cw0);
+ const nm=(S.profile.name||"").trim(),y0=r?1128:1202;
+ cvT(c,"Carte "+RAR[d.t].n,W/2,y0,cvF(800,72),tx,"center",-2);
+ cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,y0+56,cvF(600,32),ac,"center");
+ /* Résultat à la leçon : de quoi se comparer */
+ if(r){const ok=r.score>=r.total,t=ok?"Sans faute · "+r.score+" / "+r.total:r.score+" / "+r.total+" bonnes réponses",f=cvF(700,30);c.font=f;const w=c.measureText(t).width+64,x=(W-w)/2,y=y0+94;
+  cvR(c,x,y,w,62,31);c.fillStyle=ok?cvA(d.col.d1,D?.9:1):(D?"rgba(255,255,255,.1)":"#ffffff");c.fill();if(!ok&&!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
+  cvT(c,t,W/2,y+41,f,ok?"#fff":tx,"center")}
  return cv}
 const shareLesson=l=>shareImage("Ma carte "+RAR[rarityOf(l.id)].n,"curio-carte-"+l.id+".png",()=>drawCardShare(cardInfo(l)));
 const shareLang=it=>shareImage("Ma carte "+RAR[Math.max(0,lRar(it.id))].n,"curio-carte-"+it.id+".png",()=>drawCardShare(langInfo(it)));
