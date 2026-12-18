@@ -1,4 +1,4 @@
-/* Curio · Partage d'une carte en image (1080 × 1920) : cartes de leçon et cartes « Le mot juste » */
+/* Curio · Partage d'une carte en image (1080 × 1350, format 4:5) : cartes de leçon et cartes « Le mot juste » */
 /* La carte est redessinée sur un canvas avec les mêmes proportions que .hc dans style.css (u = 1 % de la largeur). */
 const FOIL2=["#ff7ac6","#ffd36e","#7cf5c8","#6ec3ff","#b58cff"],FOIL3=["#ffd36e","#fff1b0","#ff9ec4","#9eead9"];
 const FRAMES=[[["#f6f6f9",0],["#b5b9c7",.5],["#eceef3",1]],[["#dcefff",0],["#5b9dff",.4],["#cfe0ff",.65],["#3d6ddf",1]],[["#ffc6ea",0],["#9b6bff",.3],["#6ec3ff",.55],["#ffd36e",.8],["#ff9ec4",1]],[["#fff4c2",0],["#f2b53a",.25],["#fff1b0",.5],["#c98a12",.75],["#ffe58a",1]]];
@@ -60,19 +60,19 @@ async function drawHolo(c,d,x,y,w){
  const gl=c.createRadialGradient(x+w*.5,y+h*.22,0,x+w*.5,y+h*.22,w*.8);gl.addColorStop(0,"rgba(255,255,255,.6)");gl.addColorStop(1,"rgba(255,255,255,0)");c.save();c.globalCompositeOperation="overlay";c.globalAlpha=.4;c.fillStyle=gl;c.fillRect(x,y,w,h);c.restore();
  c.restore()}
 async function drawCardShare(d){
- const W=1080,H=1920,M=96,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark();
+ const W=1080,H=1350,M=84,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark();
  const tx=D?"#fff":"#111114",ac=D?"#cecbf6":"#3c3489",mu=D?"rgba(255,255,255,.64)":"#6b6b72";
  if(D){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#26215c");g.addColorStop(1,"#0b0b14");c.fillStyle=g}else c.fillStyle="#f5f3ee";c.fillRect(0,0,W,H);
  /* Halo à la couleur de la carte */
  const hl=(x,y,r,a)=>{const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,cvA(d.col.d2,a));g.addColorStop(1,cvA(d.col.d2,0));c.fillStyle=g;c.fillRect(0,0,W,H)};hl(W*.86,0,W*1.05,D?.5:.75);hl(W*.1,H*.62,W*.8,D?.16:.35);
  /* En-tête : logo Horizon + date, comme la carte de profil */
- c.save();c.translate(M-6,92);c.scale(.64,.64);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9a9aa3"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#3b3b42"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#0b0b0d"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
- cvT(c,"CURIO",M+70,146,cvF(700,32),ac,"left",6);
- cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}).toUpperCase().replace(".",""),W-M,146,cvF(600,28),mu,"right",3);
- await drawHolo(c,d,(W-860)/2,236,860);
+ c.save();c.translate(M-5,46);c.scale(.56,.56);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9a9aa3"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#3b3b42"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#0b0b0d"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
+ cvT(c,"CURIO",M+62,98,cvF(700,28),ac,"left",6);
+ cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}).toUpperCase().replace(".",""),W-M,98,cvF(600,24),mu,"right",3);
+ await drawHolo(c,d,(W-660)/2,170,660);
  const nm=(S.profile.name||"").trim();
- cvT(c,"Carte "+RAR[d.t].n,W/2,1588,cvF(800,92),tx,"center",-2);
- cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1658,cvF(600,38),ac,"center");
+ cvT(c,"Carte "+RAR[d.t].n,W/2,1202,cvF(800,72),tx,"center",-2);
+ cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1258,cvF(600,32),ac,"center");
  return cv}
 const shareLesson=l=>shareImage("Ma carte "+RAR[rarityOf(l.id)].n,"curio-carte-"+l.id+".png",()=>drawCardShare(cardInfo(l)));
 const shareLang=it=>shareImage("Ma carte "+RAR[Math.max(0,lRar(it.id))].n,"curio-carte-"+it.id+".png",()=>drawCardShare(langInfo(it)));

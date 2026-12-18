@@ -864,7 +864,7 @@ body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-directio
 .shp{display:flex;align-items:center;justify-content:center;gap:8px;margin:-2px 0 12px}
 .prfw{display:flex;flex-direction:column;align-items:center}
 .prfl{padding:60px 0;color:var(--mut)}
-.prfi{display:block;width:auto;max-width:100%;max-height:58vh;aspect-ratio:9/16;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
+.prfi{display:block;width:auto;max-width:100%;max-height:58vh;aspect-ratio:4/5;border-radius:18px;box-shadow:0 12px 34px rgba(0,0,0,.25)}
 .prf .pbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
 .prfh{font-size:13px;text-align:center;margin:10px 4px 0}
 /* Dossiers thématiques et badges */
