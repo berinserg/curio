@@ -1014,3 +1014,12 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .veil::before,.veil::after{pointer-events:none}
 .toast{visibility:hidden;transition:opacity .25s,transform .25s,visibility 0s .25s}
 .toast.on{visibility:visible;transition:opacity .25s,transform .25s,visibility 0s}
+
+/* Ce que tu maîtrises (Mon savoir) */
+.skc{padding:16px 18px}
+.skr{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--mut)}.skr b{color:var(--tx);font-weight:600}
+.skg{display:grid;grid-template-columns:1fr;gap:12px}
+.skl{display:grid;grid-template-columns:1fr auto;gap:6px 6px;align-items:baseline;min-width:0}
+.skl span{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.skl b{font-size:14.5px;font-weight:700}
+.skl .bar{grid-column:1/-1;margin:0}
+.skl.sk0 span,.skl.sk0 b{color:var(--mut);font-weight:500}.skl.sk0 b{font-size:13px}

@@ -1,19 +1,28 @@
 /* Curio · Onglet Progrès / Mon savoir (tableau de bord) */
+/* Compétences : % de bonnes réponses par type de question (à partir de 6 réponses), point fort et point à renforcer */
+const SKORD=["dates","ordre","personnages","mecanismes","vocabulaire","lieux"];
+function skillView(){const sk=S.skills||{},it=SKORD.map(k=>{const v=sk[k];return {k,n:SKILLN[k],v:v&&v[1]>=6?Math.round(v[0]/v[1]*100):null}}),got=it.filter(x=>x.v!=null),ord=got.concat(it.filter(x=>x.v==null));
+ if(!got.length)return {it,strong:[],weak:null};
+ const mx=Math.max(...got.map(x=>x.v)),lo=got.reduce((a,b)=>b.v<a.v?b:a);
+ return {it:ord,strong:got.filter(x=>x.v===mx).map(x=>x.n).slice(0,2),weak:lo.v<mx?lo.n:null}}
+function skillsHTML(){const s=skillView();
+ return '<div class="sect">Ce que tu maîtrises</div><div class="card skc"><p class="skr">'+(s.strong.length?(s.strong.length>1?'Points forts':'Point fort')+'\u00a0: <b>'+s.strong.map(esc).join(", ")+'</b>'+(s.weak?'<br>À renforcer\u00a0: <b>'+esc(s.weak)+'</b>':''):'Tes scores apparaissent après 6 questions d\'un même type.')+'</p><div class="skg">'+
+  s.it.map(x=>'<div class="skl'+(x.v==null?' sk0':'')+'"><span>'+esc(x.n)+'</span><b>'+(x.v==null?'pas encore':x.v+'\u00a0%')+'</b><div class="bar"><i style="width:'+(x.v||0)+'%"></i></div></div>').join("")+'</div></div>'}
 /* Mon savoir : tableau de bord */
 function vProgress(){
  const rs=Object.values(S.results),done=rs.filter(r=>r.ok).length,q=rs.reduce((a,r)=>[a[0]+r.score,a[1]+r.total],[0,0]),rate=q[1]?Math.round(q[0]/q[1]*100):0;
  const okL=Object.keys(S.results).filter(id=>S.results[id].ok&&L[id]),tl=okL.filter(id=>L[id].tell),wk=Object.keys(S.words),sm=Object.keys(S.summaries).filter(id=>L[id]),rk=rankOf(S.xp||0);
  let h='<div class="card dbh"><div class="dbh-a">'+avatarSVG(myAv(),72,rk.next?rk.prog:1)+'</div><div class="dbh-t"><div class="mut">Ton niveau</div><div class="dbh-n">'+esc(rk.name)+'</div><div class="bar"><i style="width:'+Math.round(rk.prog*100)+'%"></i></div><div class="mut sm">'+(S.xp||0)+' pts'+(rk.next?' · encore '+(rk.next-(S.xp||0))+' avant «\u00a0'+esc(rk.nextName)+'\u00a0»':'')+'</div></div></div><button class="fromb shp" data-act="shareprof">'+ic("share",17)+'Partager mon profil</button>';
  h+='<div class="kt4">'+[["book",done,"sujet"+(done>1?"s":"")+" compris","#7b6cf6"],["abc",wk.length,"mot"+(wk.length>1?"s":"")+" appris","#ff8fbf"],["check",q[1]?rate+" %":"À venir","de bonnes réponses","#1fb5a3"],["trophy",S.bilans.length,"bilan"+(S.bilans.length>1?"s":"")+" passé"+(S.bilans.length>1?"s":""),"#f5b73b"]].map(k=>'<div class="kt" style="--c:'+k[3]+'"><span class="kti">'+ic(k[0],16)+'</span><b'+(k[1]==="À venir"?' class="kt0"':'')+'>'+k[1]+'</b><small>'+k[2]+'</small></div>').join("")+'</div>';
+ if(done)h+=skillsHTML();
  if(!done)h+='<div class="card dbe"><b>Ton tableau se remplit à chaque séance</b><p class="mut">Fais ta première séance pour démarrer.</p><button class="pbtn" data-go="today">'+ic("play",16)+'Aller à ma séance</button></div>';
  if(S.review.length)h+='<div class="sect">À revoir</div><div class="card" style="padding:4px 16px">'+S.review.map(id=>'<button class="lrow" data-act="review" data-id="'+id+'"><span class="nb">'+ic("redo",14)+'</span><span class="rn"><b>'+esc(L[id].title)+'</b><span class="mut">Relire et refaire sans faute</span></span>'+ic("right",16)+'</button>').join("")+'</div>';
 /* Où j'en suis : progression, grands tests, niveaux, repliés */
  const pg=progressParts();
  const lv=Object.entries(S.dxp||{}).sort((a,b)=>b[1]-a[1]).map(([t,x])=>[DOMAINS[t]||t,lvOf(x)]).concat(Object.keys(LANGCAT).filter(c=>(S.lxp||{})[c]).map(c=>["Le mot juste · "+LANGCAT[c][0],lvOf(S.lxp[c])]));
- const sk=Object.entries(S.skills).filter(([,v])=>v[1]>0);
  let oj='<details class="dd"><summary><b>'+ic("route",16)+'Ma progression</b><span class="mut">'+pg.n+' / '+LESSONS.length+'</span></summary><div class="pgc">'+pg.prog+'</div></details>'+
   '<details class="dd"><summary><b>'+ic("trophy",16)+'Mes grands tests</b><span class="mut">'+(pg.nb||"À venir")+'</span></summary><div class="pgc">'+pg.tests+'</div></details>';
- if(lv.length||sk.length)oj+='<details class="dd"><summary><b>'+ic("star",16)+'Mes niveaux</b><span class="mut">'+lv.length+'</span></summary><div class="lvc">'+lv.map(([n,v])=>'<div class="lvr"><span>'+esc(n)+'</span><b>Niv. '+v.lv+'</b><div class="bar"><i style="width:'+Math.round(v.prog*100)+'%"></i></div></div>').join("")+(sk.length?'<details class="dd"><summary><b>Par compétence</b><span class="mut">'+sk.length+'</span></summary>'+sk.map(([k,[a,b]])=>'<div class="lvr"><span>'+SKILLN[k]+'</span><b>'+Math.round(a/b*100)+' %</b><div class="bar"><i style="width:'+Math.round(a/b*100)+'%"></i></div></div>').join("")+'</details>':'')+'</div></details>';
+ if(lv.length)oj+='<details class="dd"><summary><b>'+ic("star",16)+'Mes niveaux</b><span class="mut">'+lv.length+'</span></summary><div class="lvc">'+lv.map(([n,v])=>'<div class="lvr"><span>'+esc(n)+'</span><b>Niv. '+v.lv+'</b><div class="bar"><i style="width:'+Math.round(v.prog*100)+'%"></i></div></div>').join("")+'</div></details>';
  h+='<div class="sect">Où j’en suis</div><div class="card dbl">'+oj+'</div>';
  h+=collectionHTML().replace(/class="rgh"/g,'class="sect"')+badgesHTML();
  const lst=[];

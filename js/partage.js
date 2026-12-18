@@ -1,13 +1,11 @@
 /* Curio · Carte de profil partageable (1080 × 1920) */
-const SKL=[["dates","DATES"],["ordre","CHRONOLOGIE"],["personnages","PERSONNAGES"],["mecanismes","COMPRENDRE"],["vocabulaire","VOCABULAIRE"],["lieux","LIEUX"]];
 function profileData(){const rk=rankOf(S.xp||0),ok=LESSONS.filter(l=>S.results[l.id]&&S.results[l.id].ok),st=streaks();
  const dirN=d=>ok.filter(l=>l.dir===d).length,dn={passe:dirN("passe"),present:dirN("present"),futur:dirN("futur")};
  const tops=Object.entries(dn).sort((a,b)=>b[1]-a[1]),mx=tops[0][1],mn=tops[2][1];
  const title=ok.length<3?"Nouveau curieux":ok.length>=6&&mx-mn<=1?"Esprit encyclopédique":{passe:"Spécialiste du passé",present:"Expert du présent",futur:"Explorateur du futur"}[tops[0][0]];
- const sk=SKL.map(([k,n])=>{const v=(S.skills||{})[k];return [n,v&&v[1]>=6?Math.round(v[0]/v[1]*100):null]});
  const B=(S.bilans||[]).filter(b=>b.total>0),best=B.length?Math.max(...B.map(b=>Math.round(b.score/b.total*100))):null;
  const rar=LESSONS.map(l=>rarityOf(l.id)),cards=rar.filter(t=>t>=0).length,rares=rar.filter(t=>t>=1).length;
- return {badges:Object.keys(S.badges||{}).length,name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sk,done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
+ return {badges:Object.keys(S.badges||{}).length,name:(S.profile.name||"").trim()||"Moi",xp:S.xp||0,rank:rk.name,title,sv:skillView(),done:ok.length,mastered:ok.filter(l=>(S.mastered||{})[l.id]).length,best:st.best,cur:st.cur,test:best,dn,total:LESSONS.length,cards,rares}}
 function drawProfileCard(){return new Promise(res=>{
  const W=1080,H=1920,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark(),P=profileData(),M=96;
  const T=D?{tx:"#ffffff",ac:"#cecbf6",mu:"rgba(255,255,255,.64)",ln:"rgba(255,255,255,.14)",box:"rgba(255,255,255,.08)",track:"rgba(255,255,255,.12)",dir:["#afa9ec","#5dcaa5","#85b7eb"],pill:"rgba(175,169,236,.24)",pillT:"#eeedfe"}
@@ -34,14 +32,23 @@ function drawProfileCard(){return new Promise(res=>{
  /* Stats de compétences */
  line(810);
  if(P.done<3){rr(M,880,W-2*M,300,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
-  txt("Mes 6 compétences",W/2,1000,F(800,50),T.tx,"center",-1);txt("se débloquent après 3 leçons",W/2,1056,F(500,32),T.mu,"center");
+  txt("Ce que tu maîtrises",W/2,1000,F(800,50),T.tx,"center",-1);txt("s'affiche après 3 leçons",W/2,1056,F(500,32),T.mu,"center");
   txt(P.done+" / 3",W/2,1118,F(700,30),T.ac,"center",2)}
- else P.sk.forEach(([n,v],i)=>{const col=i%2,row=Math.floor(i/2),x=M+col*((W-2*M)/2),y=930+row*128;
-  txt(v==null?"–":String(v),x,y,F(800,86),T.tx,"left",-2);c.font=F(800,86);const w=Math.max(c.measureText(v==null?"–":String(v)).width,96);txt(n,x+w+22,y-12,F(700,26),T.mu,"left",3)});
+ else{const sv=P.sv;txt("Ce que tu maîtrises",M,880,F(800,40),T.tx,"left",-.5);
+  /* Résumé : point fort et point à renforcer, réduit si trop long */
+  const sg=sv.strong.length?[[(sv.strong.length>1?"Points forts":"Point fort")+" : ",500,T.mu],[sv.strong.join(", "),700,T.tx]].concat(sv.weak?[["   ·   À renforcer : ",500,T.mu],[sv.weak,700,T.tx]]:[]):[["Tes scores apparaissent après 6 questions d'un même type.",500,T.mu]];
+  let z=28;const sw=()=>sg.reduce((a,[t,w])=>{c.font=F(w,z);return a+c.measureText(t).width},0);while(sw()>W-2*M&&z>20)z--;
+  let sx=M;sg.forEach(([t,w,col])=>{txt(t,sx,928,F(w,z),col);c.font=F(w,z);sx+=c.measureText(t).width});
+  /* 6 jauges : nom, % ou « pas encore », barre */
+  const gap=56,cw2=(W-2*M-gap)/2;
+  sv.it.forEach((x,i)=>{const gx=M+(i%2)*(cw2+gap),gy=1004+Math.floor(i/2)*82,nul=x.v==null;
+   txt(x.n,gx,gy,F(600,28),nul?T.mu:T.tx);
+   if(nul)txt("pas encore",gx+cw2,gy,F(500,26),T.mu,"right");else txt(x.v+" %",gx+cw2,gy,F(800,30),T.tx,"right");
+   rr(gx,gy+18,cw2,14,7);c.fillStyle=T.track;c.fill();if(x.v){rr(gx,gy+18,Math.max(14,cw2*x.v/100),14,7);c.fillStyle=T.dir[0];c.fill()}})}
  line(1222);
  /* Chiffres clés */
- const K=[[P.done,"LEÇONS"],[P.mastered,"MAÎTRISÉES"],[P.best+" j","RECORD"],[P.test==null?"–":P.test+" %","MEILLEUR TEST"]],cw=(W-2*M)/4;
- K.forEach(([v,n],i)=>{const x=M+cw*i+cw/2;txt(String(v),x,1340,F(800,66),T.tx,"center",-1);txt(n,x,1390,F(700,22),T.mu,"center",2)});
+ const K=[[String(P.done),"Leçons","faites"],[String(P.mastered),"Leçons","acquises"],[String(P.best),"Record de","jours de suite"],[P.test==null?null:P.test+" %","Test du","7e jour"]],cw=(W-2*M)/4;
+ K.forEach(([v,a,b],i)=>{const x=M+cw*i+cw/2;if(v==null)txt("à venir",x,1308,F(700,40),T.mu,"center");else txt(v,x,1318,F(800,66),T.tx,"center",-1);txt(a,x,1362,F(600,24),T.mu,"center");txt(b,x,1392,F(600,24),T.mu,"center")});
  /* Passé / présent / futur */
  const by=1450,bw=W-2*M;rr(M,by,bw,22,11);c.fillStyle=T.track;c.fill();c.save();rr(M,by,bw,22,11);c.clip();let bx=M;
  [P.dn.passe,P.dn.present,P.dn.futur].forEach((n,i)=>{const w=bw*n/Math.max(1,P.total);c.fillStyle=T.dir[i];c.fillRect(bx,by,w,22);bx+=w});c.restore();
@@ -49,7 +56,6 @@ function drawProfileCard(){return new Promise(res=>{
  /* Défi */
  rr(M,1590,W-2*M,190,40);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
  txt("Et toi, tu en es où ?",W/2,1678,F(800,56),T.tx,"center",-1);txt("Découvre Curio sur @berinserg",W/2,1729,F(500,26),T.mu,"center");
- txt("A BERINSERG PRODUCT",W/2,1868,F(600,18),D?"rgba(255,255,255,.38)":"rgba(17,17,20,.34)","center",4);
  /* Avatar (dessin vectoriel de l'app) */
  let sv=avatarSVG(myAv(),300,1);if(!/xmlns=/.test(sv))sv=sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
  const im=new Image();im.onload=()=>{c.drawImage(im,ax-150,ay-150,300,300);res(cv)};im.onerror=()=>res(cv);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv)})}

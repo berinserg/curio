@@ -73,7 +73,6 @@ async function drawCardShare(d){
  const nm=(S.profile.name||"").trim();
  cvT(c,"Carte "+RAR[d.t].n,W/2,1588,cvF(800,92),tx,"center",-2);
  cvT(c,nm?"Dans la collection de "+nm:"Dans ma collection Curio",W/2,1658,cvF(600,38),ac,"center");
- cvT(c,"A BERINSERG PRODUCT",W/2,1868,cvF(600,18),D?"rgba(255,255,255,.38)":"rgba(17,17,20,.34)","center",4);
  return cv}
 const shareLesson=l=>shareImage("Ma carte "+RAR[rarityOf(l.id)].n,"curio-carte-"+l.id+".png",()=>drawCardShare(cardInfo(l)));
 const shareLang=it=>shareImage("Ma carte "+RAR[Math.max(0,lRar(it.id))].n,"curio-carte-"+it.id+".png",()=>drawCardShare(langInfo(it)));
