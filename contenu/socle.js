@@ -233,20 +233,20 @@ const FULL_LESSONS = [
   {y:"scene",sc:"g_hero",p:{i:"news",tags:["Martin Luther","1517"]},k:"1517",big:"Les idées de Luther",v:"En 1517, les idées de Martin Luther sont imprimées et réimprimées : elles traversent le monde germanique en quelques semaines. C'est un moteur de la Réforme protestante."},
   {y:"scene",sc:"g_hero",p:{i:"book",tags:["Savoir partagé"]},k:"À retenir",big:"Le savoir partagé",v:"À retenir : l'imprimerie rend les livres moins rares, moins chers, et tous identiques. Le savoir devient beaucoup plus partagé."}
  ],
- keys:["Vers 1450, à Mayence, Gutenberg réunit caractères mobiles en métal, moule, encre à l'huile et presse.","La Bible de Gutenberg (vers 1455) est tirée à environ 180 exemplaires.","Vers 1500, plus de 200 villes européennes impriment : les idées circulent vite (Renaissance, Réforme).","Les caractères mobiles existaient déjà en Chine et en Corée."],
+ keys:[["Vers 1450","Gutenberg imprime à Mayence avec des lettres de métal réutilisables."],["180 exemplaires","Le tirage de sa Bible en latin, achevée vers 1455."],["Copier à l'identique","Un texte ne se déforme plus d'une copie à l'autre : les idées voyagent."],["À ne pas confondre","Xylographie : une page gravée dans un bloc de bois. Typographie : des lettres mobiles."]],
  ex:[
-  {t:"qcm",k:"dates",q:"Vers quelle année Gutenberg met-il au point son imprimerie ?",o:["Vers 1250","Vers 1450","Vers 1650"],a:1,e:"Vers 1450, à Mayence. Sa Bible est achevée vers 1455."},
-  {t:"vf",k:"mecanismes",q:"Gutenberg a inventé le papier.",a:false,e:"Faux. Le papier a été inventé en Chine, plus de mille ans avant lui. Gutenberg invente un système d'impression."},
+  {t:"qcm",k:"dates",q:"Vers quelle année Gutenberg met-il au point son imprimerie ?",o:["Vers 1377","Vers 1517","Vers 1450"],a:2,e:"Vers 1450, à Mayence. 1377, c'est le Jikji coréen ; 1517, les thèses de Luther."},
+  {t:"vf",k:"mecanismes",q:"Gutenberg a inventé le papier.",a:false,e:"Faux : le papier a été inventé en Chine, plus de mille ans avant lui. Gutenberg invente un système d'impression."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre chronologique.",items:["Caractères en argile en Chine","Le Jikji imprimé en Corée","La Bible de Gutenberg","Les thèses de Luther imprimées"],e:"Vers 1040, 1377, vers 1455, puis 1517."},
   {t:"paires",k:"personnages",q:"Associe chaque personnage à son rôle.",pairs:[["Gutenberg","Inventeur de l'imprimerie en Europe"],["Johann Fust","Son financier"],["Martin Luther","Figure de la Réforme"],["Alde Manuce","Imprimeur à Venise"]],e:"Fust finance puis récupère l'atelier ; Luther profite de l'imprimerie ; Alde Manuce invente les livres de petit format."},
   {t:"trous",k:"vocabulaire",q:"Un livre imprimé en Europe avant 1501 s'appelle un ___.",o:["manuscrit","incunable","parchemin"],a:1,e:"Un incunable. Un manuscrit, lui, est écrit à la main."},
-  {t:"qcm",k:"mecanismes",q:"De quoi s'inspire la presse de Gutenberg ?",o:["Des pressoirs à vin","Des moulins à eau","Des métiers à tisser"],a:0,e:"Des pressoirs à vin, qui exercent une pression régulière grâce à une vis."},
-  {t:"qcm",k:"lieux",q:"Dans quelle ville Gutenberg installe-t-il son atelier ?",o:["Venise","Paris","Mayence"],a:2,e:"À Mayence, sa ville natale, en Allemagne."},
+  {t:"qcm",k:"mecanismes",q:"De quoi s'inspire la presse de Gutenberg ?",o:["Des pressoirs à vin","Des moulins à papier","Des métiers à tisser"],a:0,e:"Des pressoirs à vin, qui exercent une pression régulière grâce à une vis."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville Gutenberg installe-t-il son atelier ?",o:["Venise","Cologne","Mayence"],a:2,e:"À Mayence, sa ville natale, en Allemagne."},
   {t:"vf",k:"dates",q:"La Bible de Gutenberg a été tirée à des dizaines de milliers d'exemplaires.",a:false,e:"Faux : environ 180 exemplaires. Il en reste une cinquantaine aujourd'hui."}
  ],
  expert:[
-  {t:"qcm",k:"lieux",q:"Dans quelle ville Gutenberg a-t-il mis au point son imprimerie ?",o:["Mayence","Venise","Strasbourg"],a:0,e:"À Mayence, même s'il avait déjà fait des essais à Strasbourg."},
-  {t:"qcm",k:"mecanismes",q:"Quel alliage Gutenberg utilisait-il pour fondre ses caractères ?",o:["Plomb, étain et antimoine","Fer et cuivre","Or et argent"],a:0,e:"Un alliage à base de plomb, assez fusible et assez dur."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville Gutenberg a-t-il mis au point son imprimerie ?",o:["Nuremberg","Mayence","Strasbourg"],a:1,e:"À Mayence, même s'il avait déjà fait des essais à Strasbourg."},
+  {t:"qcm",k:"mecanismes",q:"Quel alliage Gutenberg utilisait-il pour fondre ses caractères ?",o:["Plomb, étain et antimoine","Plomb, cuivre et zinc","Fer, étain et argent"],a:0,e:"Un alliage à base de plomb, assez fusible et assez dur."},
   {t:"vf",k:"personnages",q:"Le premier livre connu imprimé avec des caractères mobiles en métal vient de Corée, avant Gutenberg.",a:true,e:"Vrai : le Jikji, imprimé en Corée en 1377."}
  ]},
 
@@ -281,21 +281,21 @@ const FULL_LESSONS = [
   {y:"scene",sc:"g_dots",p:{k:25,total:100,t:"du CO₂ émis est absorbé par l'océan, qui s'acidifie"},k:"L'océan",big:"≈ 1/4",v:"L'océan absorbe environ un quart du CO₂ que nous émettons. Il nous aide, mais il devient plus acide."},
   {y:"scene",sc:"g_hero",p:{i:"earth",tags:["Naturel","Amplifié"]},k:"À retenir",big:"Naturel, mais amplifié",v:"À retenir : l'effet de serre est naturel et vital. C'est son renforcement par nos émissions qui réchauffe la planète."}
  ],
- keys:["L'effet de serre est naturel : sans lui, il ferait −18 °C en moyenne au lieu de +15 °C.","Vapeur d'eau, CO₂, méthane et protoxyde d'azote sont les principaux gaz.","Nos émissions ont fait passer le CO₂ de 280 à plus de 420 ppm : +1 °C et plus déjà.","Fourier (1824), Tyndall (1859), Arrhenius (1896) : une science ancienne."],
+ keys:[["1896","Arrhenius relie déjà le CO₂ à un climat plus chaud."],["De 280 à 420 ppm","La hausse du CO₂ dans l'air depuis l'époque préindustrielle."],["Vital, puis dopé","Naturel, il nous garde au chaud ; renforcé, il dérègle le climat."],["À ne pas confondre","Météo : le temps des prochains jours. Climat : la moyenne sur une trentaine d'années."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Sans effet de serre, quelle serait la température moyenne sur Terre ?",o:["Environ +30 °C","Environ −18 °C","Environ +15 °C"],a:1,e:"Environ −18 °C. Grâce à l'effet de serre naturel, elle est d'environ +15 °C."},
+  {t:"qcm",k:"mecanismes",q:"Sans effet de serre, quelle serait la température moyenne sur Terre ?",o:["Environ 0 °C","Environ −50 °C","Environ −18 °C"],a:2,e:"Environ −18 °C. Grâce à l'effet de serre naturel, elle est d'environ +15 °C."},
   {t:"vf",k:"mecanismes",q:"Le trou dans la couche d'ozone est la cause principale du réchauffement climatique.",a:false,e:"Faux : ce sont deux problèmes différents. Le réchauffement vient surtout des gaz à effet de serre."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes de l'histoire du climat dans l'ordre.",items:["Fourier décrit l'effet de serre","Tyndall le mesure en laboratoire","Arrhenius calcule l'effet du CO₂","L'Accord de Paris"],e:"1824, 1859, 1896, puis 2015."},
   {t:"paires",k:"mecanismes",q:"Associe chaque gaz à une source importante.",pairs:[["CO₂","Charbon, pétrole et gaz brûlés"],["Méthane","Élevage et rizières"],["Protoxyde d'azote","Engrais agricoles"],["Vapeur d'eau","Principal gaz à effet de serre naturel"]],e:"Chaque gaz a ses sources ; le CO₂ reste le premier responsable du réchauffement d'origine humaine."},
-  {t:"trous",k:"vocabulaire",q:"La concentration de CO₂ se mesure souvent en ___ (parties par million).",o:["degrés","ppm","kilomètres"],a:1,e:"En ppm : plus de 420 aujourd'hui, contre environ 280 avant l'ère industrielle."},
-  {t:"qcm",k:"dates",q:"Quel objectif fixe l'Accord de Paris (2015) ?",o:["Arrêter tout réchauffement dès 2020","Limiter le réchauffement bien en dessous de 2 °C","Réduire la population mondiale"],a:1,e:"Bien en dessous de 2 °C, en poursuivant les efforts pour 1,5 °C."},
+  {t:"trous",k:"vocabulaire",q:"La concentration de CO₂ dans l'air se mesure le plus souvent en ___.",o:["hPa","ppm","kWh"],a:1,e:"En ppm, ou parties par million : plus de 420 aujourd'hui, contre environ 280 avant l'ère industrielle. L'hectopascal (hPa) mesure la pression de l'air."},
+  {t:"qcm",k:"dates",q:"Quel objectif fixe l'Accord de Paris (2015) ?",o:["Limiter le réchauffement bien en dessous de 2 °C","Limiter le réchauffement à 3 °C au maximum","Ramener la concentration de CO₂ à 280 ppm"],a:0,e:"Bien en dessous de 2 °C, en poursuivant les efforts pour 1,5 °C."},
   {t:"vf",k:"mecanismes",q:"Le méthane reste dans l'atmosphère plus longtemps que le CO₂.",a:false,e:"Faux : une dizaine d'années pour le méthane, des siècles pour une partie du CO₂. Mais le méthane réchauffe plus fort."},
-  {t:"qcm",k:"lieux",q:"Quelle part du CO₂ émis par les humains l'océan absorbe-t-il ?",o:["Presque tout","Environ un quart","Rien du tout"],a:1,e:"Environ un quart, ce qui rend l'océan plus acide."}
+  {t:"qcm",k:"lieux",q:"Quelle part du CO₂ émis par les humains l'océan absorbe-t-il ?",o:["Environ un dixième","Environ les trois quarts","Environ un quart"],a:2,e:"Environ un quart, ce qui rend l'océan plus acide."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Pourquoi le méthane inquiète-t-il malgré sa courte durée de vie dans l'air ?",o:["Il réchauffe beaucoup plus que le CO₂ à masse égale","Il détruit directement la couche d'ozone","Il rend l'océan plus salé"],a:0,e:"Sur 100 ans, environ 30 fois plus que le CO₂ à masse égale."},
-  {t:"qcm",k:"personnages",q:"Qui a, le premier, calculé l'effet d'un doublement du CO₂ sur la température, en 1896 ?",o:["Svante Arrhenius","Joseph Fourier","John Tyndall"],a:0,e:"Le chimiste suédois Svante Arrhenius."},
-  {t:"vf",k:"mecanismes",q:"La vapeur d'eau est le principal gaz à effet de serre naturel.",a:true,e:"Vrai, mais sa quantité dépend surtout de la température : elle amplifie le réchauffement causé par le CO₂."}
+  {t:"qcm",k:"mecanismes",q:"Pourquoi le méthane inquiète-t-il malgré sa courte durée de vie dans l'air ?",o:["Il abîme la couche d'ozone autant que les CFC","Il réchauffe beaucoup plus que le CO₂ à masse égale","Il est bien plus abondant dans l'air que le CO₂"],a:1,e:"Sur 100 ans, environ 30 fois plus que le CO₂ à masse égale."},
+  {t:"qcm",k:"personnages",q:"Qui a, le premier, calculé l'effet d'un doublement du CO₂ sur la température, en 1896 ?",o:["Svante Arrhenius","Joseph Fourier","John Tyndall"],a:0,e:"Le chimiste suédois Svante Arrhenius. Fourier avait décrit le phénomène, Tyndall l'avait mesuré."},
+  {t:"vf",k:"mecanismes",q:"La vapeur d'eau est le principal gaz à effet de serre naturel.",a:true,e:"Vrai : sa quantité dépend surtout de la température, si bien qu'elle amplifie le réchauffement causé par le CO₂."}
  ]}
 ];
 
@@ -330,21 +330,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_time","p":{"items":[["−350","Aristote"],["−240","Ératosthène"],["1492","Colomb"],["Auj.","Satellites"]],"hl":1},"k":"Une longue histoire","big":"Une idée ancienne","v":"Aristote avait montré que la Terre est ronde. Ératosthène l'a mesurée. Aujourd'hui, les satellites confirment son génie."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Mesure de la Terre","Crible des nombres","Carte du monde"],"i":"bulb"},"k":"Un touche-à-tout","big":"Un esprit universel","v":"Astronome, mathématicien, géographe : Ératosthène a aussi inventé une méthode pour trouver les nombres premiers."},
   {"y":"scene","sc":"g_hero","p":{"i":"bulb","tags":["Observer","Raisonner","Calculer"]},"k":"À retenir","big":"Une ombre, une idée","v":"À retenir : avec une ombre, de la géométrie et un bon raisonnement, Ératosthène a mesuré la Terre il y a plus de deux mille ans."}],
- keys:["Vers 240 av. J.-C., Ératosthène compare l'ombre d'un bâton à Syène et à Alexandrie.","Un écart de 7,2° correspond à 1/50 du tour de la Terre.","Il obtient une valeur proche des 40 000 km réels.","Les Grecs savaient déjà que la Terre est ronde : il en a mesuré la taille."],
+ keys:[["Vers 240 av. J.-C.","Ératosthène calcule le tour de la Terre depuis Alexandrie."],["7,2°, soit 1/50","L'angle de l'ombre donne la part du tour entre les deux villes."],["Mesurer sans voyager","Une ombre et une règle de proportion suffisent pour toute la planète."],["À ne pas confondre","Solstice : le jour le plus long ou le plus court. Équinoxe : jour et nuit égaux."]],
  ex:[
-  {t:"qcm",k:"dates",q:"Vers quelle époque Ératosthène mesure-t-il la Terre ?",o:["Vers 240 av. J.-C.","Vers l'an 1000","Vers 1500"],a:0,e:"Vers 240 av. J.-C., dans l'Égypte grecque."},
+  {t:"qcm",k:"dates",q:"Vers quelle époque Ératosthène mesure-t-il la Terre ?",o:["Vers 240 av. J.-C.","Vers 500 av. J.-C.","Vers 150 apr. J.-C."],a:0,e:"Vers 240 av. J.-C., dans l'Égypte grecque."},
   {t:"vf",k:"mecanismes",q:"Ératosthène a été le premier à affirmer que la Terre est ronde.",a:false,e:"Faux : Aristote et d'autres Grecs le savaient déjà. Ératosthène, lui, a mesuré sa taille."},
-  {t:"qcm",k:"mecanismes",q:"Quel outil Ératosthène utilise-t-il à Alexandrie ?",o:["Un bâton planté droit","Une lunette astronomique","Une boussole"],a:0,e:"Un simple bâton, un gnomon : on mesure l'angle de son ombre."},
-  {t:"trous",k:"vocabulaire",q:"Le bâton vertical dont on mesure l'ombre s'appelle un ___.",o:["gnomon","compas","sextant"],a:0,e:"Le gnomon : l'ancêtre du cadran solaire."},
-  {t:"qcm",k:"mecanismes",q:"Un angle de 7,2° représente quelle part d'un cercle ?",o:["1/10","1/50","1/360"],a:1,e:"360 ÷ 7,2 = 50."},
+  {t:"qcm",k:"mecanismes",q:"Quel outil Ératosthène utilise-t-il à Alexandrie ?",o:["Un astrolabe de bronze","Un bâton planté droit","Une corde graduée"],a:1,e:"Un simple bâton, un gnomon : on mesure l'angle de son ombre."},
+  {t:"trous",k:"vocabulaire",q:"Le bâton vertical dont on mesure l'ombre s'appelle un ___.",o:["compas","sextant","gnomon"],a:2,e:"Le gnomon : l'ancêtre du cadran solaire."},
+  {t:"qcm",k:"mecanismes",q:"Un angle de 7,2° représente quelle part d'un cercle ?",o:["1/36","1/50","1/72"],a:1,e:"360 ÷ 7,2 = 50."},
   {t:"paires",k:"lieux",q:"Associe chaque lieu à son rôle dans l'expérience.",pairs:[["Syène","Le Soleil y est à la verticale"],["Alexandrie","Le bâton y projette une ombre"],["Tropique du Cancer","Passe tout près de Syène"]],e:"C'est la position de Syène, près du tropique, qui rend l'expérience possible."},
   {t:"ordre",k:"ordre",q:"Remets le raisonnement dans l'ordre.",items:["Observer l'absence d'ombre à Syène","Mesurer l'ombre à Alexandrie","Trouver l'angle de 7,2°","Multiplier la distance par 50"],e:"Observer, mesurer, calculer l'angle, puis en déduire le tour complet."},
-  {t:"qcm",k:"lieux",q:"Dans quel pays se trouve Assouan, l'ancienne Syène ?",o:["En Grèce","En Égypte","En Italie"],a:1,e:"En Égypte, au sud du pays, sur le Nil."}
+  {t:"qcm",k:"lieux",q:"Dans quel pays se trouve Assouan, l'ancienne Syène ?",o:["En Égypte","En Libye","Au Soudan"],a:0,e:"En Égypte, au sud du pays, sur le Nil."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Pourquoi Ératosthène peut-il supposer que les rayons du Soleil arrivent parallèles ?",o:["Parce que le Soleil est extrêmement loin de la Terre","Parce que la lumière ne se courbe jamais","Parce que les deux villes sont à la même altitude"],a:0,e:"Le Soleil est à environ 150 millions de km : à l'échelle de la Terre, ses rayons sont quasiment parallèles."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi Ératosthène peut-il supposer que les rayons du Soleil arrivent parallèles ?",o:["Parce que l'atmosphère redresse la lumière","Parce que les deux villes sont à la même altitude","Parce que le Soleil est extrêmement loin"],a:2,e:"Le Soleil est à environ 150 millions de km : à l'échelle de la Terre, ses rayons sont quasiment parallèles."},
   {t:"vf",k:"mecanismes",q:"Si la Terre était plate, le bâton d'Alexandrie ne projetterait pas d'ombre non plus ce jour-là.",a:true,e:"Vrai : avec des rayons parallèles et une Terre plate, l'angle serait le même partout, donc aucune ombre à Alexandrie."},
-  {t:"qcm",k:"mecanismes",q:"Avec la même méthode, à combien de stades correspondrait un écart d'angle de 36° ?",o:["25 000 stades","50 000 stades","180 000 stades"],a:0,e:"36° = 5 × 7,2°, donc 5 × 5 000 = 25 000 stades."}
+  {t:"qcm",k:"mecanismes",q:"Avec la même méthode, à combien de stades correspondrait un écart d'angle de 36° ?",o:["50 000 stades","180 000 stades","25 000 stades"],a:2,e:"36° = 5 × 7,2°, donc 5 × 5 000 = 25 000 stades."}
  ]},
 
 {id:"impressionnisme",dir:"passe",tags:["arts"],epochs:["xix"],full:true,
@@ -376,20 +376,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_dots","p":{"k":20,"total":20,"t":"environ 250 Nymphéas peints à Giverny"},"k":"Giverny","big":"Les Nymphéas","v":"À Giverny, Monet peint pendant près de trente ans environ deux cent cinquante toiles de nymphéas."},
   {"y":"scene","sc":"g_time","p":{"items":[["1872","Le tableau"],["1874","1re exposition"],["1886","Dernière"],["1986","Orsay"]],"hl":1},"k":"De la moquerie au musée","big":"Un long chemin","v":"D'abord moqués, les impressionnistes entrent au musée. Celui d'Orsay ouvre en 1986 dans une ancienne gare."},
   {"y":"scene","sc":"g_orbit","p":{"c":"palette","s":"sun","t":"Van Gogh, Cézanne, l'art moderne"},"k":"À retenir","big":"Peindre l'instant","v":"À retenir : peindre la lumière d'un instant, en plein air. Une révolution qui a ouvert la voie à l'art moderne."}],
- keys:["Les impressionnistes peignent la lumière et l'instant, souvent en plein air.","Ils exposent seuls en 1874, à Paris, chez le photographe Nadar.","Le nom vient d'« Impression, soleil levant » de Monet, repris par un critique moqueur.","Monet, Renoir, Degas, Pissarro, Sisley, Morisot : les grands noms du groupe."],
+ keys:[["1874","Le groupe expose chez Nadar, loin du Salon officiel."],["8 expositions","En douze ans, il impose son regard sans l'Académie."],["L'instant d'abord","Le vrai sujet du tableau, c'est la lumière du moment."],["À ne pas confondre","Monet peint les nymphéas. Manet, son aîné, a peint « Olympia » et « Le Déjeuner sur l'herbe »."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"D'où vient le nom « impressionnisme » ?",o:["D'un manifeste écrit par Renoir","D'un tableau de Monet, repris par un critique moqueur","D'une technique d'imprimerie"],a:1,e:"Louis Leroy s'inspire du titre « Impression, soleil levant » pour se moquer du groupe."},
-  {t:"qcm",k:"dates",q:"En quelle année a lieu la première exposition impressionniste ?",o:["1789","1874","1914"],a:1,e:"En 1874, chez Nadar, à Paris."},
+  {t:"qcm",k:"mecanismes",q:"D'où vient le nom « impressionnisme » ?",o:["D'un manifeste écrit par Renoir","D'une remarque de Nadar sur ses photos","D'un tableau de Monet, moqué par un critique"],a:2,e:"Louis Leroy s'inspire du titre « Impression, soleil levant » pour se moquer du groupe."},
+  {t:"qcm",k:"dates",q:"En quelle année a lieu la première exposition impressionniste ?",o:["1863","1874","1886"],a:1,e:"En 1874, chez Nadar, à Paris. En 1886 a lieu la huitième et dernière."},
   {t:"vf",k:"mecanismes",q:"Les impressionnistes peignaient surtout de grands sujets historiques en atelier.",a:false,e:"Faux : ça, c'était l'art officiel. Eux peignaient la lumière, souvent en plein air."},
-  {t:"qcm",k:"mecanismes",q:"Qu'est-ce qui les aide à peindre en plein air ?",o:["Les tubes de peinture","L'électricité","La photographie couleur"],a:0,e:"La peinture en tube, facile à transporter."},
+  {t:"qcm",k:"mecanismes",q:"Qu'est-ce qui les aide à peindre en plein air ?",o:["La peinture en tube","La peinture acrylique","La toile en rouleau"],a:0,e:"La peinture en tube, facile à transporter. L'acrylique n'arrive qu'au XXe siècle."},
   {t:"paires",k:"personnages",q:"Associe chaque nom à ce qui le caractérise.",pairs:[["Claude Monet","Impression, soleil levant"],["Louis Leroy","Le critique moqueur"],["Nadar","Photographe qui accueille l'exposition"],["Berthe Morisot","Une des rares femmes du groupe"]],e:"Monet peint, Leroy se moque, Nadar accueille, Morisot expose avec eux."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["Monet peint « Impression, soleil levant »","Première exposition chez Nadar","Huitième et dernière exposition du groupe","Ouverture du musée d'Orsay"],e:"1872, 1874, 1886, puis 1986."},
-  {t:"trous",k:"vocabulaire",q:"La petite trace de pinceau laissée visible s'appelle une ___.",o:["touche","rature","esquisse"],a:0,e:"La touche : visible chez les impressionnistes, lissée dans l'art officiel."},
-  {t:"qcm",k:"lieux",q:"Quel port Monet peint-il dans « Impression, soleil levant » ?",o:["Marseille","Le Havre","Brest"],a:1,e:"Le port du Havre, en Normandie."}
+  {t:"trous",k:"vocabulaire",q:"La petite trace de pinceau laissée visible s'appelle une ___.",o:["touche","hachure","esquisse"],a:0,e:"La touche : visible chez les impressionnistes, lissée dans l'art officiel."},
+  {t:"qcm",k:"lieux",q:"Quel port Monet peint-il dans « Impression, soleil levant » ?",o:["Honfleur","Le Havre","Dieppe"],a:1,e:"Le port du Havre, en Normandie."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Lequel de ces peintres est souvent classé parmi les post-impressionnistes ?",o:["Paul Cézanne","Claude Monet","Alfred Sisley"],a:0,e:"Cézanne, Van Gogh, Gauguin ou Seurat prolongent et transforment l'impressionnisme."},
-  {t:"qcm",k:"dates",q:"Combien d'expositions le groupe impressionniste a-t-il organisées entre 1874 et 1886 ?",o:["Trois","Huit","Quinze"],a:1,e:"Huit expositions, de 1874 à 1886."},
+  {t:"qcm",k:"personnages",q:"Lequel de ces peintres est souvent classé parmi les post-impressionnistes ?",o:["Claude Monet","Alfred Sisley","Paul Cézanne"],a:2,e:"Cézanne, Van Gogh, Gauguin ou Seurat prolongent et transforment l'impressionnisme."},
+  {t:"qcm",k:"dates",q:"Combien d'expositions le groupe impressionniste a-t-il organisées entre 1874 et 1886 ?",o:["Cinq","Douze","Huit"],a:2,e:"Huit expositions, de 1874 à 1886."},
   {t:"vf",k:"mecanismes",q:"Le Salon officiel était organisé par les impressionnistes eux-mêmes.",a:false,e:"Faux : c'était l'exposition officielle. Les impressionnistes ont justement créé la leur à côté."}
  ]},
 
@@ -422,20 +422,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"people","tags":["9 novembre 1989","Schabowski"]},"k":"Berlin","big":"Le mur tombe","v":"Le neuf novembre 1989, une annonce confuse pousse des milliers de Berlinois aux frontières. Dans la nuit, elles s'ouvrent."},
   {"y":"scene","sc":"g_time","p":{"items":[["1949","Deux Allemagnes"],["1961","Le mur"],["1989","La chute"],["1990","Réunification"]],"hl":2},"k":"Les dates clés","big":"De 1949 à 1990","v":"Moins d'un an après la chute du mur, l'Allemagne est réunifiée, le trois octobre 1990."},
   {"y":"scene","sc":"g_orbit","p":{"c":"earth","s":"wall","t":"La fin de la guerre froide"},"k":"À retenir","big":"La fin d'un monde","v":"À retenir : la chute du mur de Berlin marque la fin de la guerre froide et la réunification de l'Allemagne."}],
- keys:["Après 1945, l'Allemagne et Berlin sont divisées entre Ouest et Est.","Le mur est construit en août 1961 par la RDA.","Il tombe dans la nuit du 9 novembre 1989.","L'Allemagne est réunifiée le 3 octobre 1990."],
+ keys:[["9 novembre 1989","Les postes-frontières s'ouvrent, presque par erreur."],["28 ans","La durée de vie du mur, dressé en août 1961."],["Enfermer les siens","Il visait les Allemands de l'Est, pas un ennemi extérieur."],["À ne pas confondre","Le mur de Berlin coupait une ville. Le « rideau de fer » de Churchill, toute l'Europe."]],
  ex:[
-  {t:"qcm",k:"dates",q:"En quelle année le mur de Berlin est-il construit ?",o:["1945","1961","1975"],a:1,e:"En août 1961."},
-  {t:"qcm",k:"dates",q:"Quand le mur tombe-t-il ?",o:["Le 9 novembre 1989","Le 14 juillet 1989","Le 1er janvier 1991"],a:0,e:"Dans la nuit du 9 au 10 novembre 1989."},
+  {t:"qcm",k:"dates",q:"En quelle année le mur de Berlin est-il construit ?",o:["1961","1949","1968"],a:0,e:"En août 1961. 1949, c'est la création des deux Allemagnes."},
+  {t:"qcm",k:"dates",q:"Quand le mur tombe-t-il ?",o:["Le 3 octobre 1990","Le 9 novembre 1989","Le 26 décembre 1991"],a:1,e:"Dans la nuit du 9 au 10 novembre 1989. Le 3 octobre 1990, c'est la réunification."},
   {t:"vf",k:"mecanismes",q:"Le mur a été construit pour empêcher les habitants de l'Est de partir vers l'Ouest.",a:true,e:"Vrai : environ 2,7 millions de personnes avaient fui entre 1949 et 1961."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre.",items:["Création de la RFA et de la RDA","Construction du mur","Chute du mur","Réunification de l'Allemagne"],e:"1949, 1961, 1989, puis 1990."},
   {t:"paires",k:"personnages",q:"Associe chaque personnage à son rôle.",pairs:[["John F. Kennedy","« Ich bin ein Berliner » (1963)"],["Günter Schabowski","L'annonce confuse de 1989"],["Mikhaïl Gorbatchev","Dirigeant soviétique de l'ouverture"]],e:"Trois figures de l'histoire du mur."},
-  {t:"trous",k:"vocabulaire",q:"La rivalité entre les États-Unis et l'URSS s'appelle la guerre ___.",o:["froide","sainte","éclair"],a:0,e:"La guerre froide, de 1947 à 1991."},
-  {t:"qcm",k:"lieux",q:"Où se trouvait Berlin pendant la division de l'Allemagne ?",o:["À la frontière avec la France","En plein territoire de la RDA","Au bord de la mer"],a:1,e:"Berlin-Ouest était une enclave au cœur de la RDA."},
-  {t:"qcm",k:"dates",q:"Quand l'Allemagne est-elle réunifiée ?",o:["En 1989","En 1990","En 1995"],a:1,e:"Le 3 octobre 1990."}
+  {t:"trous",k:"vocabulaire",q:"La rivalité entre les États-Unis et l'URSS s'appelle la guerre ___.",o:["totale","blanche","froide"],a:2,e:"La guerre froide, de 1947 à 1991."},
+  {t:"qcm",k:"lieux",q:"Où se trouvait Berlin pendant la division de l'Allemagne ?",o:["À cheval entre la RFA et la RDA","En plein territoire de la RFA","En plein territoire de la RDA"],a:2,e:"Berlin-Ouest était une enclave au cœur de la RDA."},
+  {t:"qcm",k:"dates",q:"Quand l'Allemagne est-elle réunifiée ?",o:["En 1989","En 1990","En 1991"],a:1,e:"Le 3 octobre 1990, moins d'un an après la chute du mur. L'URSS, elle, disparaît fin 1991."}
  ],
  expert:[
-  {t:"qcm",k:"lieux",q:"Quel pays a ouvert sa frontière avec l'Autriche en 1989, permettant à des Allemands de l'Est de fuir avant la chute du mur ?",o:["La Hongrie","La Suède","Le Portugal"],a:0,e:"La Hongrie a démantelé son rideau de fer en 1989, puis laissé passer les Allemands de l'Est en septembre."},
-  {t:"qcm",k:"dates",q:"Environ combien de kilomètres mesurait la frontière fortifiée autour de Berlin-Ouest ?",o:["Environ 15 km","Environ 155 km","Environ 1 500 km"],a:1,e:"Environ 155 km."},
+  {t:"qcm",k:"lieux",q:"Quel pays a ouvert sa frontière avec l'Autriche en 1989, permettant à des Allemands de l'Est de fuir avant la chute du mur ?",o:["La Hongrie","La Pologne","La Tchécoslovaquie"],a:0,e:"La Hongrie a démantelé son rideau de fer en 1989, puis laissé passer les Allemands de l'Est en septembre."},
+  {t:"qcm",k:"dates",q:"Environ combien de kilomètres mesurait la frontière fortifiée autour de Berlin-Ouest ?",o:["Environ 55 km","Environ 355 km","Environ 155 km"],a:2,e:"Environ 155 km."},
   {t:"vf",k:"dates",q:"L'Union soviétique a disparu avant la chute du mur de Berlin.",a:false,e:"Faux : le mur tombe en 1989, l'URSS disparaît fin 1991."}
  ]},
 
@@ -451,7 +451,7 @@ FULL_LESSONS.push(
  know:"Le drapeau européen compte 12 étoiles, mais ce nombre ne correspond pas au nombre de pays : le chiffre 12 symbolise l'unité et la perfection. Il n'a jamais changé, même quand l'Union s'est agrandie.",
  words:[["Traité","Accord écrit entre plusieurs États."],["Suffrage universel direct","Élection où tous les citoyens votent directement pour leurs représentants."],["Zone euro","Les pays de l'Union qui utilisent l'euro comme monnaie."]],
  more:"Une loi européenne passe donc souvent par trois étapes : proposition de la Commission, puis accord entre le Parlement et le Conseil de l'UE. C'est la « procédure législative ordinaire ». Une fois adoptés, les règlements s'appliquent directement dans tous les pays.",
- word:{w:"supranational",nat:"adjectif",def:"Qui se situe au-dessus des États, qui dépasse le cadre national.",ex:"L'Union européenne prend certaines décisions à un niveau supranational.",syn:["communautaire","transnational","international"],q:"Certaines règles de l'UE s'appliquent à un niveau ___ : au-dessus des États.",o:["supranational","régional","municipal"],a:0,e:"Supranational : au-dessus du niveau national."},
+ word:{w:"supranational",nat:"adjectif",def:"Qui se situe au-dessus des États, qui dépasse le cadre national.",ex:"L'Union européenne prend certaines décisions à un niveau supranational.",syn:["communautaire","transnational","international"],q:"Certaines règles de l'UE s'appliquent à un niveau ___ : au-dessus des États.",o:["supranational","interrégional","bilatéral"],a:0,e:"Supranational : au-dessus du niveau national."},
  today:"L'itinérance gratuite de ton forfait mobile en Europe, l'étiquetage des produits ou la protection de tes données personnelles (le RGPD) viennent de décisions européennes. Les prochaines élections européennes auront lieu en 2029.",
  tell:["Les 12 étoiles du drapeau européen ne représentent pas les pays : le chiffre 12 symbolise l'unité.","Le Conseil de l'Europe, à Strasbourg, n'est pas une institution de l'Union : c'est une autre organisation, qui réunit 46 pays.","C'est grâce à une règle européenne que tu peux utiliser ton forfait mobile dans les autres pays de l'Union sans frais supplémentaires."],
  model:"L'Union européenne réunit 27 pays qui décident ensemble sur certains sujets. La Commission propose les lois ; le Parlement, élu par les citoyens tous les 5 ans, et le Conseil de l'UE, qui réunit les ministres, les votent. Le Conseil européen des chefs d'État fixe les grandes orientations.",
@@ -468,21 +468,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_dots","p":{"k":21,"total":27,"t":"pays de l'Union utilisent l'euro"},"k":"La monnaie","big":"21 pays sur 27","v":"Depuis l'arrivée de la Bulgarie en 2026, vingt et un pays de l'Union partagent l'euro."},
   {"y":"scene","sc":"g_hero","p":{"i":"eu","tags":["12 étoiles","Unité"]},"k":"Le drapeau","big":"12 étoiles, pas 12 pays","v":"Les douze étoiles du drapeau symbolisent l'unité et l'harmonie, pas le nombre de pays."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Commission","Parlement","Conseil de l'UE"],"i":"eu"},"k":"À retenir","big":"Un trio clé","v":"À retenir : la Commission propose, le Parlement et le Conseil de l'Union votent. Un trio au cœur des décisions européennes."}],
- keys:["L'UE réunit 27 États depuis la sortie du Royaume-Uni en 2020.","La Commission propose les lois.","Le Parlement (élu tous les 5 ans) et le Conseil de l'UE (les ministres) les votent.","Le Conseil européen (chefs d'État) fixe les grandes orientations."],
+ keys:[["1957","Le traité de Rome lance le marché commun, ancêtre de l'Union."],["27 États","Dont 21 partagent l'euro depuis janvier 2026."],["Proposer, puis voter","La Commission écrit le texte, députés et ministres tranchent."],["À ne pas confondre","Cour de justice de l'UE : à Luxembourg. Cour des droits de l'homme : à Strasbourg, hors UE."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Quelle institution propose les lois européennes ?",o:["Le Parlement européen","La Commission européenne","Le Conseil européen"],a:1,e:"La Commission a l'initiative des lois."},
-  {t:"qcm",k:"dates",q:"Tous les combien les citoyens élisent-ils le Parlement européen ?",o:["Tous les 3 ans","Tous les 5 ans","Tous les 7 ans"],a:1,e:"Tous les 5 ans, au suffrage universel direct."},
-  {t:"qcm",k:"mecanismes",q:"Combien d'États compte l'Union européenne ?",o:["25","27","30"],a:1,e:"27 depuis la sortie du Royaume-Uni en 2020."},
+  {t:"qcm",k:"mecanismes",q:"Quelle institution propose les lois européennes ?",o:["Le Parlement européen","Le Conseil européen","La Commission européenne"],a:2,e:"La Commission a l'initiative des lois."},
+  {t:"qcm",k:"dates",q:"Tous les combien les citoyens élisent-ils le Parlement européen ?",o:["Tous les 4 ans","Tous les 5 ans","Tous les 6 ans"],a:1,e:"Tous les 5 ans, au suffrage universel direct."},
+  {t:"qcm",k:"mecanismes",q:"Combien d'États compte l'Union européenne ?",o:["27","26","28"],a:0,e:"27 depuis la sortie du Royaume-Uni en 2020. Ils étaient 28 juste avant."},
   {t:"vf",k:"mecanismes",q:"Le Conseil européen vote les lois de l'Union.",a:false,e:"Faux : il fixe les grandes orientations. Le Parlement et le Conseil de l'UE votent les lois."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes de la construction européenne dans l'ordre.",items:["Mise en commun du charbon et de l'acier","Traité de Rome","Traité de Maastricht","Sortie du Royaume-Uni"],e:"1951, 1957, 1992, puis 2020."},
   {t:"paires",k:"mecanismes",q:"Associe chaque institution à son rôle.",pairs:[["Commission","Propose les lois"],["Parlement européen","Élu par les citoyens"],["Conseil de l'UE","Réunit les ministres"],["Conseil européen","Réunit les chefs d'État"]],e:"Quatre institutions, quatre rôles."},
-  {t:"trous",k:"vocabulaire",q:"Un accord écrit entre plusieurs États s'appelle un ___.",o:["traité","décret","contrat"],a:0,e:"Un traité, comme celui de Rome ou de Maastricht."},
-  {t:"qcm",k:"lieux",q:"Dans quelle ville siège principalement la Commission européenne ?",o:["Strasbourg","Bruxelles","Genève"],a:1,e:"À Bruxelles, en Belgique."}
+  {t:"trous",k:"vocabulaire",q:"Un accord écrit entre plusieurs États s'appelle un ___.",o:["traité","règlement","décret"],a:0,e:"Un traité, comme celui de Rome ou de Maastricht."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville siège principalement la Commission européenne ?",o:["Strasbourg","Bruxelles","Luxembourg"],a:1,e:"À Bruxelles, en Belgique. Strasbourg accueille les sessions du Parlement."}
  ],
  expert:[
-  {t:"qcm",k:"lieux",q:"Lequel de ces pays faisait partie des six fondateurs de 1951 ?",o:["L'Espagne","Le Luxembourg","Le Danemark"],a:1,e:"France, Allemagne de l'Ouest, Italie, Belgique, Pays-Bas et Luxembourg."},
+  {t:"qcm",k:"lieux",q:"Lequel de ces pays faisait partie des six fondateurs de 1951 ?",o:["Le Danemark","L'Irlande","Le Luxembourg"],a:2,e:"France, Allemagne de l'Ouest, Italie, Belgique, Pays-Bas et Luxembourg."},
   {t:"vf",k:"mecanismes",q:"Le Conseil de l'Europe, à Strasbourg, est une institution de l'Union européenne.",a:false,e:"Faux : c'est une organisation distincte, de 46 pays, qui veille notamment aux droits de l'homme."},
-  {t:"qcm",k:"vocabulaire",q:"Comment s'appelle la procédure par laquelle le Parlement et le Conseil de l'UE adoptent ensemble la plupart des lois ?",o:["La procédure législative ordinaire","Le référendum européen","La motion de censure"],a:0,e:"La procédure législative ordinaire."}
+  {t:"qcm",k:"vocabulaire",q:"Comment s'appelle la procédure par laquelle le Parlement et le Conseil de l'UE adoptent ensemble la plupart des lois ?",o:["La procédure législative ordinaire","La procédure de consultation","La coopération renforcée"],a:0,e:"La procédure législative ordinaire."}
  ]}
 );
 
@@ -517,21 +517,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_count","p":{"pct":100,"i":"globe","t":"câbles sous-marins en service"},"k":"Sous les océans","big":"≈ 600","count":600,"v":"Entre les continents, presque tout passe par près de six cents câbles en fibre optique, posés au fond des océans."},
   {"y":"scene","sc":"g_vs","p":{"a":["Internet","Le réseau","network"],"b":["Le web","Pages et liens","globe"],"mid":"≠"},"k":"Ne pas confondre","big":"Internet ≠ web","v":"Internet, c'est le réseau. Le web, inventé en 1989 au CERN par Tim Berners-Lee, n'est qu'un de ses services, comme les e-mails."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Adresse IP","DNS","Paquets","Câbles"],"i":"network"},"k":"À retenir","big":"Un réseau de réseaux","v":"À retenir : des adresses, un annuaire, des paquets et des câbles. Et aucun propriétaire unique."}],
- keys:["Internet est un réseau de réseaux, sans centre ni propriétaire : environ 6 milliards d'internautes en 2025.","Né d'ARPANET en 1969, il adopte en 1983 une langue commune, TCP/IP.","Chaque appareil a une adresse IP, que le DNS associe à un nom ; les données voyagent en paquets, surtout par des câbles sous-marins.","Le web, inventé en 1989 au CERN, n'est qu'un service d'Internet parmi d'autres."],
+ keys:[["1983","TCP/IP devient la langue commune des réseaux."],["6 milliards","Le nombre d'internautes dans le monde en 2025."],["Découper, envoyer","Tout voyage en petits morceaux, remontés à destination."],["À ne pas confondre","Wi-Fi : la liaison sans fil jusqu'à ta box. Internet : le réseau mondial derrière."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"À quoi sert le DNS ?",o:["À traduire un nom de site en adresse IP","À protéger contre les virus","À accélérer le Wi-Fi"],a:0,e:"C'est l'annuaire d'Internet."},
-  {t:"qcm",k:"mecanismes",q:"Comment voyagent les données sur Internet ?",o:["En un seul bloc","Découpées en paquets","Uniquement par satellite"],a:1,e:"En paquets, réassemblés à l'arrivée."},
+  {t:"qcm",k:"mecanismes",q:"À quoi sert le DNS ?",o:["À chiffrer les données échangées avec un site","À découper les données en petits paquets","À traduire un nom de site en adresse IP"],a:2,e:"C'est l'annuaire d'Internet : il relie chaque nom de site à son adresse IP."},
+  {t:"qcm",k:"mecanismes",q:"Comment voyagent les données sur Internet ?",o:["D'un seul bloc, par le chemin le plus court","Découpées en paquets, réunis à l'arrivée","Copiées d'abord sur un serveur central"],a:1,e:"En paquets, qui peuvent suivre des chemins différents avant d'être réassemblés."},
   {t:"vf",k:"mecanismes",q:"Internet et le web, c'est exactement la même chose.",a:false,e:"Faux : le web est un service d'Internet, comme les e-mails ou les appels vidéo."},
-  {t:"qcm",k:"lieux",q:"Par où passe l'essentiel du trafic entre continents ?",o:["Des satellites","Des câbles sous-marins","Des antennes 5G"],a:1,e:"Les câbles sous-marins en fibre optique."},
+  {t:"qcm",k:"lieux",q:"Par où passe l'essentiel du trafic entre continents ?",o:["Des câbles au fond des océans","Des satellites en orbite basse","Des relais radio à longue portée"],a:0,e:"Les câbles sous-marins en fibre optique. Les satellites n'en portent qu'une petite part."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["Lancement d'ARPANET","Adoption de TCP/IP","Invention du web au CERN","Arrivée du smartphone"],e:"1969, 1983, 1989, puis 2007."},
   {t:"paires",k:"personnages",q:"Associe chaque élément à sa description.",pairs:[["Tim Berners-Lee","Inventeur du web"],["CERN","Laboratoire près de Genève"],["ARPANET","L'ancêtre d'Internet"]],e:"Trois noms clés de l'histoire d'Internet."},
-  {t:"trous",k:"vocabulaire",q:"Un ensemble de règles communes entre machines s'appelle un ___.",o:["protocole","logiciel","serveur"],a:0,e:"Un protocole, comme TCP/IP ou HTTP."},
-  {t:"qcm",k:"dates",q:"En quelle année le web a-t-il été inventé ?",o:["1969","1989","2004"],a:1,e:"En 1989, au CERN."}
+  {t:"trous",k:"vocabulaire",q:"Un ensemble de règles communes entre machines s'appelle un ___.",o:["logiciel","protocole","serveur"],a:1,e:"Un protocole, comme TCP/IP ou HTTP."},
+  {t:"qcm",k:"dates",q:"En quelle année le web a-t-il été inventé ?",o:["1969","1983","1989"],a:2,e:"En 1989, au CERN. 1969, c'est ARPANET ; 1983, l'adoption de TCP/IP."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Pourquoi a-t-on créé le format d'adresses IPv6 ?",o:["Les adresses IPv4, environ 4,3 milliards, ne suffisaient plus","Pour rendre Internet gratuit","Pour remplacer le DNS"],a:0,e:"IPv6 offre un nombre quasi illimité d'adresses."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi a-t-on créé le format d'adresses IPv6 ?",o:["Les adresses IPv4 devenaient trop peu nombreuses","Les adresses IPv4 étaient trop faciles à pirater","Les adresses IPv4 ralentissaient la fibre optique"],a:0,e:"L'IPv4 n'offre qu'environ 4,3 milliards d'adresses. L'IPv6 en offre un nombre quasi illimité."},
   {t:"vf",k:"mecanismes",q:"Les paquets d'un même fichier suivent forcément tous le même chemin.",a:false,e:"Faux : ils peuvent emprunter des routes différentes et sont remis dans l'ordre à l'arrivée."},
-  {t:"qcm",k:"mecanismes",q:"Dans « TCP/IP », quel est le rôle principal de TCP ?",o:["Vérifier que tous les paquets arrivent et les remettre dans l'ordre","Donner un nom aux sites","Chiffrer les mots de passe"],a:0,e:"TCP s'assure que rien ne se perd et remet les paquets dans l'ordre."}
+  {t:"qcm",k:"mecanismes",q:"Dans « TCP/IP », quel est le rôle principal de TCP ?",o:["Vérifier que tous les paquets arrivent, dans le bon ordre","Donner à chaque appareil une adresse pour le retrouver","Traduire les noms de sites en adresses numériques"],a:0,e:"TCP s'assure que rien ne se perd et remet les paquets dans l'ordre. L'adressage, c'est le rôle d'IP."}
  ]},
 
 {id:"inflation",dir:"present",tags:["eco"],full:true,
@@ -563,21 +563,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_count","p":{"pct":100,"i":"coin","t":"Allemagne, 1923 : les prix s'envolent"},"k":"L'hyperinflation","big":"1923","v":"En Allemagne, en 1923, les prix doublent en quelques jours : un pain finit par coûter des milliards de marks.","count":1923},
   {"y":"scene","sc":"g_vs","p":{"a":["Inflation","Les prix montent","chart"],"b":["Déflation","Les prix baissent","coin"],"mid":"≠"},"k":"L'autre danger","big":"Ni trop, ni trop peu","v":"La déflation est aussi dangereuse : chacun attend que les prix baissent encore, et l'économie ralentit."},
   {"y":"scene","sc":"g_cycle","p":{"items":["INSEE : mesurer","BCE : agir","Objectif : 2 %"],"i":"coin"},"k":"À retenir","big":"Hausse générale des prix","v":"À retenir : l'inflation, c'est la hausse générale des prix. L'INSEE la mesure, la BCE la surveille, avec un objectif de deux pour cent."}],
- keys:["L'inflation est une hausse générale et durable des prix.","En France, l'INSEE la mesure à partir d'un panier de biens et services.","La BCE vise 2 % et agit avec ses taux d'intérêt directeurs.","La déflation, baisse générale des prix, est aussi un danger."],
+ keys:[["2 %","La cible de la BCE : des prix qui montent, mais doucement."],["1923","En Allemagne, l'hyperinflation réduit la monnaie à du papier."],["Agir sur le crédit","Des taux plus hauts, moins d'achats, des prix qui se calment."],["À ne pas confondre","Désinflation : les prix montent moins vite. Déflation : les prix baissent."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Quel organisme mesure l'inflation en France ?",o:["La Banque de France","L'INSEE","Le ministère de l'Intérieur"],a:1,e:"L'INSEE calcule l'indice des prix à la consommation."},
-  {t:"qcm",k:"mecanismes",q:"Quel est l'objectif d'inflation de la BCE ?",o:["0 %","2 %","5 %"],a:1,e:"2 % à moyen terme."},
-  {t:"qcm",k:"mecanismes",q:"Pour freiner l'inflation, la BCE peut…",o:["Baisser ses taux","Augmenter ses taux","Imprimer plus de billets"],a:1,e:"Des taux plus hauts rendent le crédit plus cher et calment la demande."},
+  {t:"qcm",k:"mecanismes",q:"Quel organisme mesure l'inflation en France ?",o:["La Banque de France","La Cour des comptes","L'INSEE"],a:2,e:"L'INSEE calcule l'indice des prix à la consommation."},
+  {t:"qcm",k:"mecanismes",q:"Quel est l'objectif d'inflation de la BCE ?",o:["0 %","2 %","4 %"],a:1,e:"2 % à moyen terme : une inflation faible, mais positive."},
+  {t:"qcm",k:"mecanismes",q:"Pour freiner l'inflation, la BCE peut…",o:["Augmenter ses taux","Baisser ses taux","Racheter des dettes d'État"],a:0,e:"Des taux plus hauts rendent le crédit plus cher et calment la demande."},
   {t:"vf",k:"mecanismes",q:"La hausse du prix d'un seul produit suffit à parler d'inflation.",a:false,e:"Faux : l'inflation est une hausse générale des prix."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Inflation","Hausse générale des prix"],["Déflation","Baisse générale des prix"],["Pouvoir d'achat","Ce qu'on peut acheter avec ses revenus"],["Taux directeur","Taux fixé par la banque centrale"]],e:"Quatre mots clés de l'économie."},
   {t:"ordre",k:"ordre",q:"Remets dans l'ordre l'effet d'une hausse des taux.",items:["La BCE augmente ses taux","Les crédits deviennent plus chers","Ménages et entreprises dépensent moins","Les prix montent moins vite"],e:"Une réaction en chaîne."},
-  {t:"trous",k:"vocabulaire",q:"Une baisse générale et durable des prix s'appelle la ___.",o:["déflation","récession","dévaluation"],a:0,e:"La déflation."},
-  {t:"qcm",k:"lieux",q:"Dans quelle ville siège la Banque centrale européenne ?",o:["Paris","Francfort","Bruxelles"],a:1,e:"À Francfort, en Allemagne."}
+  {t:"trous",k:"vocabulaire",q:"Une baisse générale et durable des prix s'appelle la ___.",o:["récession","dévaluation","déflation"],a:2,e:"La déflation. La récession, elle, est un recul de l'activité économique."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville siège la Banque centrale européenne ?",o:["Francfort","Berlin","Bruxelles"],a:0,e:"À Francfort, en Allemagne."}
  ],
  expert:[
-  {t:"qcm",k:"vocabulaire",q:"Qu'est-ce que l'inflation « sous-jacente » ?",o:["L'inflation hors prix les plus volatils, comme l'énergie","L'inflation des produits importés seulement","L'inflation cachée par l'État"],a:0,e:"Elle montre la tendance de fond des prix."},
+  {t:"qcm",k:"vocabulaire",q:"Qu'est-ce que l'inflation « sous-jacente » ?",o:["L'inflation des seuls produits importés","L'inflation sans les prix les plus volatils","L'inflation ressentie par les ménages"],a:1,e:"On écarte par exemple l'énergie, pour voir la tendance de fond des prix."},
   {t:"vf",k:"mecanismes",q:"Si les prix augmentent de 5 % et ton salaire de 3 %, ton pouvoir d'achat augmente.",a:false,e:"Faux : les prix montent plus vite que ton salaire, donc ton pouvoir d'achat baisse d'environ 2 %."},
-  {t:"qcm",k:"dates",q:"Dans quel pays a lieu l'hyperinflation spectaculaire de 1923 ?",o:["L'Allemagne","La Suisse","Le Canada"],a:0,e:"En Allemagne, sous la république de Weimar."}
+  {t:"qcm",k:"dates",q:"Dans quel pays a lieu l'hyperinflation spectaculaire de 1923 ?",o:["L'Allemagne","L'Italie","L'Espagne"],a:0,e:"En Allemagne, sous la république de Weimar."}
  ]},
 
 {id:"ia-generative",dir:"futur",tags:["tech"],full:true,
@@ -609,21 +609,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_count","p":{"pct":15,"i":"bolt","t":"consommés par les centres de données en 2024"},"k":"L'énergie","big":"415 TWh","count":415,"suf":" TWh","v":"En 2024, les centres de données ont consommé environ quatre cent quinze térawattheures : un et demi pour cent de l'électricité mondiale."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Vérifier les faits","Croiser les sources","Garder l'esprit critique"],"i":"eye"},"k":"Le bon réflexe","big":"Vérifier","v":"Le bon réflexe : vérifier les informations importantes, croiser les sources, et garder son esprit critique."},
   {"y":"scene","sc":"g_hero","p":{"i":"network","tags":["Prédire","Vérifier"]},"k":"À retenir","big":"Un assistant, pas un oracle","v":"À retenir : une IA générative prédit la suite la plus plausible. Très utile, mais à vérifier."}],
- keys:["Un modèle de langage est entraîné sur d'immenses quantités de textes.","Il produit sa réponse en prédisant la suite, token après token.","Il peut « halluciner » : il faut vérifier les informations importantes.","L'Union européenne encadre l'IA depuis 2024 avec l'« AI Act »."],
+ keys:[["2017","Le transformer arrive : l'IA saisit tout le contexte d'un coup."],["1,5 %","La part des centres de données dans l'électricité mondiale en 2024."],["Probable, pas vrai","Une réponse bien tournée peut être fausse : on vérifie."],["À ne pas confondre","IA : le domaine entier. IA générative : celle qui crée du texte, des images ou du son."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Comment une IA générative de texte produit-elle sa réponse ?",o:["Elle copie une page Internet","Elle prédit la suite la plus plausible, morceau par morceau","Un humain écrit la réponse en direct"],a:1,e:"Elle génère des tokens successifs selon ce qu'elle a appris."},
-  {t:"qcm",k:"vocabulaire",q:"Que désigne une « hallucination » d'IA ?",o:["Une image floue","Une information fausse affirmée avec assurance","Une panne du serveur"],a:1,e:"D'où l'importance de vérifier."},
-  {t:"qcm",k:"vocabulaire",q:"Qu'est-ce qu'un « token » ?",o:["Un mot ou un bout de mot traité par le modèle","Une pièce de monnaie numérique","Un mot de passe"],a:0,e:"L'unité de texte que le modèle lit et produit."},
+  {t:"qcm",k:"mecanismes",q:"Comment une IA générative de texte produit-elle sa réponse ?",o:["Elle retrouve la phrase la plus proche dans ses textes","Elle assemble des réponses rédigées par des humains","Elle prédit la suite la plus plausible, morceau par morceau"],a:2,e:"Elle génère des tokens successifs selon ce qu'elle a appris."},
+  {t:"qcm",k:"vocabulaire",q:"Que désigne une « hallucination » d'IA ?",o:["Une réponse coupée avant la fin","Une information fausse affirmée avec assurance","Une réponse qui recopie un texte existant"],a:1,e:"L'IA se trompe avec aplomb : d'où l'importance de vérifier."},
+  {t:"qcm",k:"vocabulaire",q:"Qu'est-ce qu'un « token » ?",o:["Un mot ou un bout de mot traité par le modèle","Un réglage interne ajusté à l'entraînement","Une consigne écrite par l'utilisateur"],a:0,e:"L'unité de texte que le modèle lit et produit. Le réglage interne est un paramètre, la consigne un prompt."},
   {t:"vf",k:"mecanismes",q:"Une IA générative connaît forcément les toutes dernières actualités.",a:false,e:"Faux : ses connaissances s'arrêtent à une date, sauf si elle peut chercher sur Internet."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["Le test de Turing","L'architecture « transformer »","Le lancement de ChatGPT","Le règlement européen sur l'IA"],e:"1950, 2017, 2022, puis 2024."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Token","Mot ou bout de mot"],["Prompt","La consigne écrite à l'IA"],["Hallucination","Erreur affirmée avec assurance"],["Paramètre","Réglage interne du modèle"]],e:"Le vocabulaire de base de l'IA."},
-  {t:"trous",k:"vocabulaire",q:"La consigne écrite qu'on donne à une IA s'appelle un ___.",o:["prompt","pixel","podcast"],a:0,e:"Un prompt."},
-  {t:"qcm",k:"dates",q:"Quand ChatGPT a-t-il été lancé auprès du grand public ?",o:["Fin 2012","Fin 2022","Fin 2025"],a:1,e:"Fin novembre 2022."}
+  {t:"trous",k:"vocabulaire",q:"La consigne écrite qu'on donne à une IA s'appelle un ___.",o:["prompt","token","script"],a:0,e:"Un prompt. Le token, lui, est un bout de texte traité par le modèle."},
+  {t:"qcm",k:"dates",q:"Quand ChatGPT a-t-il été lancé auprès du grand public ?",o:["Fin 2020","Fin 2022","Fin 2024"],a:1,e:"Fin novembre 2022."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Comment s'appelle l'architecture présentée en 2017 qui a permis l'essor des grands modèles de langage ?",o:["Le transformer","Le perceptron","Le réseau de Hopfield"],a:0,e:"Le transformer, présenté dans l'article « Attention Is All You Need »."},
+  {t:"qcm",k:"mecanismes",q:"Comment s'appelle l'architecture présentée en 2017 qui a permis l'essor des grands modèles de langage ?",o:["Le perceptron","Le réseau de Hopfield","Le transformer"],a:2,e:"Le transformer, présenté dans l'article « Attention Is All You Need »."},
   {t:"vf",k:"mecanismes",q:"L'« AI Act » européen classe les usages de l'IA selon leur niveau de risque.",a:true,e:"Vrai : plus un usage est risqué, plus les obligations sont strictes ; certains usages sont interdits."},
-  {t:"qcm",k:"mecanismes",q:"Pourquoi l'entraînement d'un grand modèle consomme-t-il autant d'énergie ?",o:["Il faut faire tourner des milliers de processeurs spécialisés pendant des semaines","Il faut imprimer toutes les données","Toutes les données doivent être traduites en anglais"],a:0,e:"Des milliers de processeurs, pendant des semaines, dans des centres de données."}
+  {t:"qcm",k:"mecanismes",q:"Pourquoi l'entraînement d'un grand modèle consomme-t-il autant d'énergie ?",o:["Des milliers de processeurs tournent pendant des semaines","Toutes les données doivent d'abord être traduites en anglais","Le modèle doit rester connecté à tous les sites du web"],a:0,e:"Des milliers de processeurs spécialisés, pendant des semaines, dans des centres de données."}
  ]},
 
 {id:"artemis",dir:"futur",tags:["espace","sciences"],full:true,
@@ -655,19 +655,19 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_steps","p":{"items":["De l'eau potable","De l'oxygène","Du carburant"]},"k":"Pourquoi la glace","big":"Une ressource précieuse","v":"Cette glace pourrait donner de l'eau, de l'oxygène et même du carburant, sans tout apporter depuis la Terre."},
   {"y":"scene","sc":"g_vs","p":{"a":["Apollo","Planter un drapeau","flag"],"b":["Artemis","Apprendre à rester","moon"],"mid":"→"},"k":"La différence","big":"Rester, pas passer","v":"Apollo voulait arriver le premier. Artemis veut apprendre à rester, pour préparer la route vers Mars."},
   {"y":"scene","sc":"g_orbit","p":{"c":"moon","s":"rocket","t":"Prochaine étape : Mars"},"k":"À retenir","big":"Apprendre à rester","v":"À retenir : Artemis ramène les humains vers la Lune pour y rester durablement, et préparer les voyages vers Mars."}],
- keys:["Artemis vise à renvoyer des humains vers la Lune, une première depuis 1972.","Il utilise la fusée SLS et la capsule Orion, avec un module européen.","En avril 2026, Artemis II a fait le tour de la Lune avec quatre astronautes.","Le pôle Sud intéresse pour sa glace d'eau."],
+ keys:[["Avril 2026","Quatre astronautes contournent la Lune avec Artemis II."],["406 771 km","Le nouveau record d'éloignement de la Terre pour des humains."],["S'installer","Apollo passait ; Artemis cherche de quoi vivre sur place."],["À ne pas confondre","Face cachée : invisible d'ici, mais éclairée. Cratères du pôle Sud : toujours dans l'ombre."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Comment s'appelle la capsule de l'équipage d'Artemis ?",o:["Apollo","Orion","Soyouz"],a:1,e:"Orion, dont le module de service est européen."},
-  {t:"qcm",k:"lieux",q:"Pourquoi viser le pôle Sud de la Lune ?",o:["Il y fait plus chaud","On pense y trouver de la glace d'eau","C'est la face visible depuis la Terre"],a:1,e:"Des cratères toujours à l'ombre conserveraient de la glace d'eau."},
-  {t:"qcm",k:"dates",q:"En quelle année a eu lieu la dernière mission habitée vers la Lune avant Artemis ?",o:["1969","1972","1986"],a:1,e:"Apollo 17, en décembre 1972."},
+  {t:"qcm",k:"mecanismes",q:"Comment s'appelle la capsule de l'équipage d'Artemis ?",o:["Starliner","Orion","Dragon"],a:1,e:"Orion, dont le module de service est européen. Dragon et Starliner servent à rejoindre la Station spatiale."},
+  {t:"qcm",k:"lieux",q:"Pourquoi viser le pôle Sud de la Lune ?",o:["Le sol y est plus plat pour se poser","La Terre y reste visible en permanence","On pense y trouver de la glace d'eau"],a:2,e:"Des cratères toujours à l'ombre conserveraient de la glace d'eau."},
+  {t:"qcm",k:"dates",q:"En quelle année a eu lieu la dernière mission habitée vers la Lune avant Artemis ?",o:["1972","1969","1975"],a:0,e:"Apollo 17, en décembre 1972. 1969, ce sont les premiers pas."},
   {t:"vf",k:"mecanismes",q:"L'équipage d'Artemis II s'est posé sur la Lune en 2026.",a:false,e:"Faux : il a fait le tour de la Lune, sans s'y poser."},
   {t:"ordre",k:"ordre",q:"Remets ces missions dans l'ordre.",items:["Premiers pas sur la Lune","Mission Apollo 17","Vol sans équipage Artemis I","Vol habité Artemis II"],e:"1969, 1972, 2022, puis 2026."},
   {t:"paires",k:"personnages",q:"Associe chaque nom à ce qu'il désigne.",pairs:[["Artémis","Sœur jumelle d'Apollon"],["Orion","La capsule de l'équipage"],["SLS","La fusée géante"],["Agence spatiale européenne","Fournit le module de service"]],e:"Les acteurs du programme."},
-  {t:"trous",k:"vocabulaire",q:"Le fait de se poser sur la Lune s'appelle un ___.",o:["alunissage","amerrissage","décollage"],a:0,e:"Un alunissage. Se poser sur la mer, c'est amerrir."},
-  {t:"qcm",k:"dates",q:"Combien d'astronautes étaient à bord d'Artemis II ?",o:["Deux","Quatre","Six"],a:1,e:"Quatre : trois Américains et un Canadien."}
+  {t:"trous",k:"vocabulaire",q:"Le fait de se poser sur la Lune s'appelle un ___.",o:["amerrissage","décollage","alunissage"],a:2,e:"Un alunissage. Se poser sur la mer, c'est amerrir."},
+  {t:"qcm",k:"dates",q:"Combien d'astronautes étaient à bord d'Artemis II ?",o:["Trois","Quatre","Six"],a:1,e:"Quatre : trois Américains et un Canadien."}
  ],
  expert:[
-  {t:"qcm",k:"dates",q:"Quel record l'équipage d'Artemis II a-t-il battu ?",o:["Celui de la plus grande distance de la Terre, détenu par Apollo 13","Celui du plus long séjour dans l'espace","Celui du plus grand nombre de sorties dans l'espace"],a:0,e:"Plus de 406 000 km de la Terre, record détenu jusque-là par Apollo 13 (1970)."},
+  {t:"qcm",k:"dates",q:"Quel record l'équipage d'Artemis II a-t-il battu ?",o:["La plus grande distance de la Terre, détenue par Apollo 13","Le plus long séjour sur la Lune, détenu par Apollo 17","La plus longue sortie sur la Lune, détenue par Apollo 17"],a:0,e:"Plus de 406 000 km de la Terre. Apollo 13 détenait ce record depuis 1970."},
   {t:"qcm",k:"lieux",q:"De quel pays venait le quatrième astronaute d'Artemis II, premier non-Américain à voyager jusqu'aux abords de la Lune ?",o:["Japon","Canada","France"],a:1,e:"Jeremy Hansen, de l'Agence spatiale canadienne."},
   {t:"vf",k:"lieux",q:"Au pôle Sud de la Lune, certains cratères ne voient jamais la lumière du Soleil.",a:true,e:"Vrai : ces cratères d'ombre éternelle sont parmi les endroits les plus froids du système solaire."}
  ]}
@@ -704,21 +704,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_bars","p":{"items":[["Chauffage",50,"50 MW"],["Fusion visée",500,"500 MW"]],"hl":1},"k":"L'objectif d'ITER","big":"× 10","v":"En Provence, ITER doit produire dix fois plus d'énergie qu'il n'en reçoit, avec le vrai combustible visé vers 2039."},
   {"y":"scene","sc":"g_time","p":{"items":[["1958","Premier tokamak"],["2022","Record du NIF"],["2025","22 min à WEST"],["2039","ITER"]],"hl":3},"k":"Les étapes","big":"Un long chemin","v":"Du premier tokamak soviétique aux records récents, le chemin est long. ITER est la prochaine grande étape."},
   {"y":"scene","sc":"g_hero","p":{"i":"bulb","tags":["Sans CO₂","Pas pour demain"]},"k":"À retenir","big":"Prometteur, mais lointain","v":"À retenir : une énergie immense et sans CO₂, mais l'électricité de fusion n'est pas pour demain."}],
- keys:["La fusion assemble des noyaux légers ; la fission casse des noyaux lourds.","Il faut un plasma à plus de 100 millions de degrés, confiné par des aimants.","ITER, en Provence, doit produire dix fois plus d'énergie de fusion qu'il n'en reçoit.","L'électricité de fusion n'est pas attendue avant de nombreuses années."],
+ keys:[["2022","Au NIF, la fusion rend plus d'énergie que les lasers n'en apportent."],["100 millions de °C","La chaleur à dépasser pour que les noyaux s'assemblent."],["L'aimant pour paroi","Trop brûlant pour être touché, le plasma flotte."],["À ne pas confondre","ITER : une expérience, sans courant pour le réseau. DEMO, prévu après lui, devra en fournir."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Quelle réaction utilisent les centrales nucléaires actuelles ?",o:["La fusion","La fission","La combustion"],a:1,e:"La fission de noyaux lourds, comme l'uranium."},
-  {t:"qcm",k:"mecanismes",q:"Comment s'appelle la machine en anneau qui confine le plasma ?",o:["Un tokamak","Un cyclotron","Un réacteur à eau"],a:0,e:"Le tokamak, avec ses puissants aimants."},
-  {t:"qcm",k:"lieux",q:"Où se construit ITER ?",o:["En Suisse","En Provence, en France","Au Japon"],a:1,e:"À Saint-Paul-lez-Durance, près de Cadarache."},
+  {t:"qcm",k:"mecanismes",q:"Quelle réaction utilisent les centrales nucléaires actuelles ?",o:["La fusion","L'ionisation","La fission"],a:2,e:"La fission de noyaux lourds, comme l'uranium."},
+  {t:"qcm",k:"mecanismes",q:"Comment s'appelle la machine en anneau qui confine le plasma ?",o:["Un cyclotron","Un tokamak","Un synchrotron"],a:1,e:"Le tokamak, avec ses puissants aimants. Cyclotrons et synchrotrons accélèrent des particules."},
+  {t:"qcm",k:"lieux",q:"Où se construit ITER ?",o:["En Provence, près de Cadarache","En Suisse, près de Genève","En Allemagne, près de Munich"],a:0,e:"À Saint-Paul-lez-Durance, en Provence, près de Cadarache."},
   {t:"vf",k:"mecanismes",q:"La fusion nucléaire émet beaucoup de CO₂.",a:false,e:"Faux : elle n'émet pas de CO₂ en fonctionnement."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Plasma","Gaz ionisé très chaud"],["Tokamak","Anneau magnétique"],["Deutérium","Hydrogène tiré de l'eau de mer"],["Fission","Casser des noyaux lourds"]],e:"Le vocabulaire de base de la fusion."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["Premier tokamak en URSS","Record d'énergie au NIF","Plasma de plus de 22 minutes à Cadarache","Expériences d'ITER avec le vrai combustible"],e:"1958, 2022, 2025, puis vers 2039."},
-  {t:"trous",k:"vocabulaire",q:"Portée à des millions de degrés, la matière devient un ___.",o:["plasma","cristal","gel"],a:0,e:"Le plasma, quatrième état de la matière."},
-  {t:"qcm",k:"mecanismes",q:"Quelle est la température approximative du cœur du Soleil ?",o:["15 millions de degrés","150 degrés","15 milliards de degrés"],a:0,e:"Environ 15 millions de degrés. Sur Terre, il faut aller beaucoup plus haut."}
+  {t:"trous",k:"vocabulaire",q:"Portée à des millions de degrés, la matière devient un ___.",o:["plasma","superfluide","isotope"],a:0,e:"Le plasma, quatrième état de la matière."},
+  {t:"qcm",k:"mecanismes",q:"Quelle est la température approximative du cœur du Soleil ?",o:["1,5 million de degrés","15 millions de degrés","150 millions de degrés"],a:1,e:"Environ 15 millions de degrés. Sur Terre, il faut dépasser les 100 millions."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"À partir de quel élément peut-on fabriquer le tritium nécessaire à la fusion ?",o:["Le lithium","Le carbone","Le silicium"],a:0,e:"Le tritium, rare dans la nature, peut être produit à partir de lithium."},
+  {t:"qcm",k:"mecanismes",q:"À partir de quel élément peut-on fabriquer le tritium nécessaire à la fusion ?",o:["L'uranium","L'hélium","Le lithium"],a:2,e:"Le tritium, rare dans la nature, peut être produit à partir de lithium."},
   {t:"vf",k:"mecanismes",q:"Un réacteur à fusion peut s'emballer en cas de panne, comme une réaction en chaîne.",a:false,e:"Faux : au moindre problème, le plasma se refroidit et la réaction s'arrête d'elle-même."},
-  {t:"qcm",k:"dates",q:"Combien de lasers le NIF a-t-il concentrés sur sa cible lors du record de 2022 ?",o:["12","192","1 920"],a:1,e:"192 lasers, sur une capsule plus petite qu'un grain de poivre."}
+  {t:"qcm",k:"dates",q:"Combien de lasers le NIF a-t-il concentrés sur sa cible lors du record de 2022 ?",o:["96","192","384"],a:1,e:"192 lasers, sur une capsule plus petite qu'un grain de poivre."}
  ]},
 
 {id:"vieillissement",dir:"futur",tags:["societe","eco"],full:true,
@@ -750,21 +750,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_steps","p":{"items":["Moins d'actifs","Plus de retraités","Plus de besoins en soins"]},"k":"Les conséquences","big":"Un équilibre à trouver","v":"Moins d'actifs, plus de retraités, plus de besoins en soins : il faut trouver un nouvel équilibre."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Travail","Natalité","Immigration","Silver économie"],"i":"people"},"k":"Les pistes","big":"Un débat ouvert","v":"Travail, natalité, immigration, silver économie : chaque piste a ses partisans et ses critiques."},
   {"y":"scene","sc":"g_hero","p":{"i":"heart","tags":["Un progrès","Un défi"]},"k":"À retenir","big":"Un progrès et un défi","v":"À retenir : vivre plus longtemps est un immense progrès, mais aussi un défi pour toute la société."}],
- keys:["On vit plus longtemps et on fait moins d'enfants : la population vieillit.","Le seuil de renouvellement est d'environ 2,1 enfants par femme ; la France était à 1,56 en 2025.","En 2025, la France a compté plus de décès que de naissances, une première depuis 1945.","Retraites, santé, travail : le vieillissement ouvre de grands débats."],
+ keys:[["2025","L'année où les décès dépassent les naissances en France."],["1,56","Enfant par femme en France, loin des 2,1 nécessaires."],["Deux moteurs","Des vies plus longues et des naissances plus rares."],["À ne pas confondre","Espérance de vie : toutes les années. Espérance de vie en bonne santé : celles sans incapacité."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Quel est le seuil de renouvellement des générations ?",o:["Environ 1,5 enfant par femme","Environ 2,1 enfants par femme","Environ 3 enfants par femme"],a:1,e:"Environ 2,1."},
-  {t:"qcm",k:"mecanismes",q:"Quelles sont les deux causes du vieillissement ?",o:["Plus d'espérance de vie et moins de naissances","Plus de naissances et plus d'immigration","Moins d'espérance de vie et plus de naissances"],a:0,e:"On vit plus longtemps et la natalité baisse."},
+  {t:"qcm",k:"mecanismes",q:"Quel est le seuil de renouvellement des générations ?",o:["Environ 1,8 enfant par femme","Environ 2,1 enfants par femme","Environ 2,5 enfants par femme"],a:1,e:"Environ 2,1."},
+  {t:"qcm",k:"mecanismes",q:"Quelles sont les deux causes du vieillissement ?",o:["Plus de naissances et plus d'immigration","Moins d'espérance de vie et plus de naissances","Plus d'espérance de vie et moins de naissances"],a:2,e:"On vit plus longtemps et la natalité baisse."},
   {t:"vf",k:"dates",q:"En 2025, la France a compté plus de naissances que de décès.",a:false,e:"Faux : environ 645 000 naissances pour 651 000 décès."},
-  {t:"qcm",k:"vocabulaire",q:"Que désigne la « silver économie » ?",o:["Le marché des métaux précieux","Les activités liées aux besoins des seniors","L'épargne retraite uniquement"],a:1,e:"Services, produits et innovations pour les personnes âgées."},
+  {t:"qcm",k:"vocabulaire",q:"Que désigne la « silver économie » ?",o:["Les activités liées aux besoins des seniors","L'épargne mise de côté pour la retraite","Les emplois occupés par les plus de 60 ans"],a:0,e:"Services, produits et innovations pour les personnes âgées."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Espérance de vie","Durée de vie moyenne"],["Solde naturel","Naissances moins décès"],["Fécondité","Nombre moyen d'enfants par femme"],["Solde migratoire","Arrivées moins départs"]],e:"Le vocabulaire de la démographie."},
   {t:"ordre",k:"ordre",q:"Remets l'évolution de la fécondité en France dans l'ordre (2010, 2024, 2025).",items:["Environ 2 enfants par femme","1,61 enfant par femme","1,56 enfant par femme"],e:"Environ 2 en 2010, 1,61 en 2024, 1,56 en 2025."},
-  {t:"trous",k:"vocabulaire",q:"La différence entre naissances et décès s'appelle le solde ___.",o:["naturel","migratoire","bancaire"],a:0,e:"Le solde naturel."},
-  {t:"qcm",k:"lieux",q:"Dans quel pays près d'un habitant sur trois a-t-il plus de 65 ans ?",o:["Le Japon","Le Nigeria","L'Inde"],a:0,e:"Le Japon, l'un des pays les plus âgés du monde."}
+  {t:"trous",k:"vocabulaire",q:"La différence entre naissances et décès s'appelle le solde ___.",o:["naturel","annuel","migratoire"],a:0,e:"Le solde naturel. Le solde migratoire compare les arrivées et les départs."},
+  {t:"qcm",k:"lieux",q:"Dans quel pays près d'un habitant sur trois a-t-il plus de 65 ans ?",o:["La Chine","Le Japon","Les États-Unis"],a:1,e:"Le Japon, l'un des pays les plus âgés du monde."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Pourquoi le seuil de renouvellement est-il d'environ 2,1 et non de 2 ?",o:["Pour compenser les décès avant l'âge adulte et le fait qu'il naît un peu plus de garçons que de filles","Parce que les statistiques arrondissent toujours vers le haut","Pour tenir compte des naissances de jumeaux"],a:0,e:"Il faut un peu plus de 2 enfants par femme pour qu'une génération en remplace une autre."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi le seuil de renouvellement est-il d'environ 2,1 et non de 2 ?",o:["Pour compenser les départs vers l'étranger","Pour compenser les femmes qui n'ont pas d'enfant","Pour compenser les décès précoces et le surplus de garçons"],a:2,e:"Certains enfants meurent avant l'âge adulte, et il naît un peu plus de garçons que de filles."},
   {t:"vf",k:"mecanismes",q:"Malgré un solde naturel négatif, la population française a continué d'augmenter en 2025.",a:true,e:"Vrai : grâce au solde migratoire positif."},
-  {t:"qcm",k:"dates",q:"Selon les projections de l'ONU, vers quand les plus de 65 ans devraient-ils dépasser les moins de 18 ans dans le monde ?",o:["Vers 2030","Vers la fin des années 2070","Jamais"],a:1,e:"Vers la fin des années 2070."}
+  {t:"qcm",k:"dates",q:"Selon les projections de l'ONU, vers quand les plus de 65 ans devraient-ils dépasser les moins de 18 ans dans le monde ?",o:["Vers la fin des années 2030","Vers la fin des années 2090","Vers la fin des années 2070"],a:2,e:"Vers la fin des années 2070."}
  ]},
 
 {id:"revolution-francaise",dir:"passe",tags:["histoire","politique"],epochs:["renaissance"],full:true,
@@ -796,20 +796,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_time","p":{"items":[["1789","Bastille"],["1792","République"],["1794","Fin de la Terreur"],["1799","Bonaparte"]],"hl":1},"k":"Les dates clés","big":"Dix ans qui changent tout","v":"De la prise de la Bastille au coup d'État de Bonaparte, dix années qui changent tout."},
   {"y":"scene","sc":"g_orbit","p":{"c":"flag","s":"book","t":"Départements, mètre, Marseillaise"},"k":"L'héritage","big":"Partout autour de nous","v":"Les départements, le mètre, La Marseillaise : la Révolution est encore partout autour de nous."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Liberté","Égalité","Fraternité"],"i":"flag"},"k":"À retenir","big":"Un héritage vivant","v":"À retenir : la fin des privilèges, les droits de l'homme et la République. Une devise toujours vivante."}],
- keys:["En 1789, la France est une monarchie absolue en crise, divisée en trois ordres.","Le 14 juillet 1789, la Bastille est prise ; en août, les privilèges sont abolis et les droits de l'homme proclamés.","La monarchie tombe en 1792 et Louis XVI est exécuté en 1793.","Après la Terreur, Bonaparte prend le pouvoir en 1799."],
+ keys:[["14 juillet 1789","La Bastille tombe : le peuple de Paris entre en scène."],["3 ordres","Clergé, noblesse, tiers état : la société que 1789 met à bas."],["Du roi au citoyen","Le pouvoir ne vient plus de Dieu, mais de la nation."],["À ne pas confondre","Girondins : républicains modérés. Montagnards : républicains radicaux, avec Robespierre."]],
  ex:[
-  {t:"qcm",k:"dates",q:"Quelle date marque la prise de la Bastille ?",o:["14 juillet 1789","4 août 1789","21 janvier 1793"],a:0,e:"Le 14 juillet 1789."},
-  {t:"qcm",k:"mecanismes",q:"Comment s'appelle l'immense majorité de la population en 1789 ?",o:["La noblesse","Le clergé","Le tiers état"],a:2,e:"Le tiers état : environ 98 % des Français."},
+  {t:"qcm",k:"dates",q:"Quelle date marque la prise de la Bastille ?",o:["4 août 1789","21 janvier 1793","14 juillet 1789"],a:2,e:"Le 14 juillet 1789. Le 4 août, ce sont les privilèges qui tombent ; le 21 janvier 1793, le roi."},
+  {t:"qcm",k:"mecanismes",q:"Comment s'appelle l'immense majorité de la population en 1789 ?",o:["Le tiers état","La noblesse","Le clergé"],a:0,e:"Le tiers état : environ 98 % des Français."},
   {t:"vf",k:"dates",q:"La République est proclamée dès juillet 1789.",a:false,e:"Faux : en septembre 1792. En 1789, la France reste une monarchie."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre.",items:["Prise de la Bastille","Proclamation de la République","Exécution de Louis XVI","Coup d'État de Bonaparte"],e:"1789, 1792, 1793, puis 1799."},
   {t:"paires",k:"personnages",q:"Associe chaque personnage à ce qui le caractérise.",pairs:[["Louis XVI","Roi guillotiné en 1793"],["Robespierre","Figure de la Terreur"],["Rouget de Lisle","Auteur de la Marseillaise"],["Napoléon Bonaparte","Prend le pouvoir en 1799"]],e:"Quatre figures de la période."},
-  {t:"trous",k:"vocabulaire",q:"Un avantage réservé à certains, comme ne pas payer certains impôts, s'appelle un ___.",o:["privilège","salaire","décret"],a:0,e:"Les privilèges sont abolis dans la nuit du 4 août 1789."},
-  {t:"qcm",k:"lieux",q:"Où le roi est-il arrêté lors de sa fuite en 1791 ?",o:["À Varennes","À Versailles","À Marseille"],a:0,e:"À Varennes, dans l'est de la France."},
-  {t:"qcm",k:"mecanismes",q:"Que proclame l'article 1 de la Déclaration de 1789 ?",o:["Que les hommes naissent libres et égaux en droits","Que le roi est choisi par Dieu","Que l'impôt est supprimé"],a:0,e:"« Les hommes naissent et demeurent libres et égaux en droits. »"}
+  {t:"trous",k:"vocabulaire",q:"Un avantage réservé à certains, comme ne pas payer certains impôts, s'appelle un ___.",o:["mandat","privilège","suffrage"],a:1,e:"Les privilèges sont abolis dans la nuit du 4 août 1789."},
+  {t:"qcm",k:"lieux",q:"Où le roi est-il arrêté lors de sa fuite en 1791 ?",o:["À Varennes","À Valmy","À Metz"],a:0,e:"À Varennes, dans l'est de la France. Valmy est une victoire de 1792."},
+  {t:"qcm",k:"mecanismes",q:"Que proclame l'article 1 de la Déclaration de 1789 ?",o:["Que la France devient une République","Que les hommes naissent libres et égaux en droits","Que la noblesse et le clergé sont supprimés"],a:1,e:"« Les hommes naissent et demeurent libres et égaux en droits. »"}
  ],
  expert:[
-  {t:"qcm",k:"dates",q:"Combien de prisonniers la Bastille comptait-elle le 14 juillet 1789 ?",o:["7","700","7 000"],a:0,e:"Seulement sept : c'était surtout un symbole."},
-  {t:"qcm",k:"lieux",q:"Dans quelle salle les députés prêtent-ils serment le 20 juin 1789 ?",o:["La salle du Jeu de paume","La galerie des Glaces","La salle de l'Opéra"],a:0,e:"La salle du Jeu de paume, à Versailles."},
+  {t:"qcm",k:"dates",q:"Combien de prisonniers la Bastille comptait-elle le 14 juillet 1789 ?",o:["47","132","7"],a:2,e:"Seulement sept : c'était surtout un symbole."},
+  {t:"qcm",k:"lieux",q:"Dans quelle salle les députés prêtent-ils serment le 20 juin 1789 ?",o:["La salle des Menus-Plaisirs","La salle du Jeu de paume","La galerie des Glaces"],a:1,e:"La salle du Jeu de paume, à Versailles : leur salle habituelle, aux Menus-Plaisirs, était fermée."},
   {t:"vf",k:"dates",q:"Le 14 juillet est la fête nationale française depuis 1790.",a:false,e:"Faux : depuis 1880. Il célèbre aussi la fête de la Fédération du 14 juillet 1790."}
  ]},
 
@@ -842,20 +842,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"people","tags":["Ouvriers","Villages","Boulangeries"]},"k":"Les bâtisseurs","big":"Pas des esclaves","v":"Ce sont des milliers d'ouvriers organisés, logés et nourris sur place, qui ont bâti les pyramides."},
   {"y":"scene","sc":"g_dots","p":{"k":1,"total":7,"t":"Merveille du monde antique encore debout"},"k":"Sept Merveilles","big":"1 sur 7","v":"Des sept Merveilles du monde antique, une seule est encore debout : la Grande Pyramide de Gizeh."},
   {"y":"scene","sc":"g_hero","p":{"i":"pyramid","tags":["Champollion","1822"]},"k":"À retenir","big":"Une Merveille intacte","v":"À retenir : des tombeaux royaux, bâtis par des ouvriers organisés, et une pyramide de Khéops toujours debout après plus de 4 500 ans."}],
- keys:["Les pyramides sont des tombeaux pour les pharaons, considérés comme des rois-dieux.","La Grande Pyramide de Khéops, à Gizeh, date d'environ 2560 av. J.-C.","Elle a été bâtie par des milliers d'ouvriers organisés, pas par des esclaves.","Champollion déchiffre les hiéroglyphes en 1822 grâce à la pierre de Rosette."],
+ keys:[["Vers 2560 av. J.-C.","Khéops fait bâtir la Grande Pyramide, à Gizeh."],["146 m","Sa hauteur d'origine, un record pendant près de quatre millénaires."],["Des tombes de rois","Des équipes d'ouvriers y préparent l'éternité du pharaon."],["À ne pas confondre","Mastaba : une tombe basse à toit plat. Pyramide à degrés : comme des mastabas empilés."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"À quoi servaient d'abord les pyramides ?",o:["De tombeaux pour les pharaons","De greniers à blé","D'observatoires"],a:0,e:"Des tombeaux royaux, pour l'éternité."},
-  {t:"qcm",k:"personnages",q:"Pour quel pharaon la Grande Pyramide de Gizeh a-t-elle été construite ?",o:["Toutânkhamon","Khéops","Ramsès II"],a:1,e:"Pour Khéops, vers 2560 av. J.-C."},
+  {t:"qcm",k:"mecanismes",q:"À quoi servaient d'abord les pyramides ?",o:["De temples pour le culte du Soleil","De tombeaux pour les pharaons","D'observatoires pour suivre les astres"],a:1,e:"Des tombeaux royaux, pour l'éternité."},
+  {t:"qcm",k:"personnages",q:"Pour quel pharaon la Grande Pyramide de Gizeh a-t-elle été construite ?",o:["Khéops","Khéphren","Snéfrou"],a:0,e:"Pour Khéops, vers 2560 av. J.-C. Snéfrou est son père, Khéphren l'un de ses fils."},
   {t:"vf",k:"mecanismes",q:"Les pyramides ont été construites par des esclaves.",a:false,e:"Faux : par des milliers d'ouvriers organisés, logés et nourris."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre.",items:["Pyramide à degrés de Djéser","Grande Pyramide de Khéops","Règne de Cléopâtre","Déchiffrement des hiéroglyphes"],e:"Vers −2650, vers −2560, vers −30, puis 1822."},
   {t:"paires",k:"personnages",q:"Associe chaque personnage à son rôle.",pairs:[["Imhotep","Architecte de la première pyramide"],["Champollion","Déchiffre les hiéroglyphes"],["Khéops","Pharaon de la Grande Pyramide"],["Djéser","Pharaon de la pyramide à degrés"]],e:"Quatre noms liés aux pyramides."},
-  {t:"trous",k:"vocabulaire",q:"L'écriture sacrée de l'Égypte ancienne s'appelle les ___.",o:["hiéroglyphes","runes","idéogrammes"],a:0,e:"Les hiéroglyphes, déchiffrés en 1822."},
-  {t:"qcm",k:"lieux",q:"Sur quel site se trouvent les trois grandes pyramides ?",o:["Louxor","Gizeh","Alexandrie"],a:1,e:"À Gizeh, près du Caire."},
-  {t:"qcm",k:"dates",q:"Quelle était la hauteur approximative de la Grande Pyramide à l'origine ?",o:["46 m","146 m","446 m"],a:1,e:"Environ 146 m."}
+  {t:"trous",k:"vocabulaire",q:"L'écriture sacrée de l'Égypte ancienne s'appelle les ___.",o:["cunéiformes","pétroglyphes","hiéroglyphes"],a:2,e:"Les hiéroglyphes, déchiffrés en 1822."},
+  {t:"qcm",k:"lieux",q:"Sur quel site se trouvent les trois grandes pyramides ?",o:["Gizeh","Saqqarah","Louxor"],a:0,e:"À Gizeh, près du Caire. Saqqarah abrite la pyramide à degrés de Djéser."},
+  {t:"qcm",k:"dates",q:"Quelle était la hauteur approximative de la Grande Pyramide à l'origine ?",o:["96 m","206 m","146 m"],a:2,e:"Environ 146 m."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Comment s'appellent les deux autres grandes pyramides de Gizeh, à côté de celle de Khéops ?",o:["Khéphren et Mykérinos","Djéser et Snéfrou","Ramsès et Séthi"],a:0,e:"Khéops, Khéphren et Mykérinos."},
-  {t:"qcm",k:"mecanismes",q:"Grâce à quel objet Champollion a-t-il pu déchiffrer les hiéroglyphes ?",o:["La pierre de Rosette, gravée en trois écritures","Le masque de Toutânkhamon","Le Sphinx de Gizeh"],a:0,e:"La pierre de Rosette porte un même texte en hiéroglyphes, en démotique et en grec."},
+  {t:"qcm",k:"personnages",q:"Comment s'appellent les deux autres grandes pyramides de Gizeh, à côté de celle de Khéops ?",o:["Djéser et Snéfrou","Khéphren et Mykérinos","Ramsès et Séthi"],a:1,e:"Khéops, Khéphren et Mykérinos."},
+  {t:"qcm",k:"mecanismes",q:"Grâce à quel objet Champollion a-t-il pu déchiffrer les hiéroglyphes ?",o:["Le papyrus de Merer, tenu sur un chantier","L'obélisque de Louxor, dressé à Paris","La pierre de Rosette, gravée en trois écritures"],a:2,e:"La pierre de Rosette porte un même texte en hiéroglyphes, en démotique et en grec."},
   {t:"vf",k:"dates",q:"Cléopâtre a vécu plus près de notre époque que de la construction de la Grande Pyramide.",a:true,e:"Vrai : environ 2 500 ans la séparent de la pyramide, et environ 2 050 ans de nous."}
  ]}
 );
@@ -891,21 +891,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_time","p":{"items":[["1959","Sommeil paradoxal"],["1962","Michel Siffre"],["2013","Nettoyage du cerveau"],["2017","Nobel de l'horloge"]],"hl":3},"k":"Une science récente","big":"Percer le mystère","v":"Du sommeil paradoxal nommé en 1959 au prix Nobel de 2017 pour les gènes de l'horloge interne, la science du sommeil est très récente."},
   {"y":"scene","sc":"g_vs","p":{"a":["Obscurité","Mélatonine ↑","moon"],"b":["Écrans","Mélatonine ↓","bulb"],"mid":"≠"},"k":"L'horloge interne","big":"La lumière décide","v":"L'obscurité déclenche la mélatonine, l'hormone du sommeil. La lumière vive des écrans peut la retarder."},
   {"y":"scene","sc":"g_steps","p":{"items":["Des horaires réguliers","Moins d'écrans le soir","De la lumière le matin"]},"k":"À retenir","big":"Un sommeil réparateur","v":"À retenir : des horaires réguliers, moins d'écrans le soir et de la lumière le matin aident à mieux dormir."}],
- keys:["Le sommeil est une activité intense de récupération et de tri des souvenirs.","Une nuit compte plusieurs cycles d'environ 90 minutes.","Le sommeil paradoxal est le temps des rêves vifs ; le cerveau y est très actif.","La lumière règle l'horloge interne ; les écrans peuvent retarder la mélatonine."],
+ keys:[["1959","Michel Jouvet baptise le sommeil des rêves « paradoxal »."],["90 minutes","La durée d'un cycle ; une nuit en enchaîne quatre à six."],["La lumière commande","Du soleil le matin, de la pénombre le soir."],["À ne pas confondre","Cauchemar : un mauvais rêve. Terreur nocturne : une peur en plein sommeil profond."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Combien de temps dure environ un cycle de sommeil ?",o:["20 minutes","90 minutes","4 heures"],a:1,e:"Environ 90 minutes."},
-  {t:"qcm",k:"vocabulaire",q:"Quelle hormone prépare au sommeil quand il fait sombre ?",o:["L'adrénaline","La mélatonine","L'insuline"],a:1,e:"La mélatonine."},
+  {t:"qcm",k:"mecanismes",q:"Combien de temps dure environ un cycle de sommeil ?",o:["45 minutes","150 minutes","90 minutes"],a:2,e:"Environ 90 minutes."},
+  {t:"qcm",k:"vocabulaire",q:"Quelle hormone prépare au sommeil quand il fait sombre ?",o:["La sérotonine","La mélatonine","Le cortisol"],a:1,e:"La mélatonine. Le cortisol, lui, monte plutôt vers le réveil."},
   {t:"vf",k:"mecanismes",q:"Pendant le sommeil paradoxal, le cerveau est presque au repos complet.",a:false,e:"Faux : il est presque aussi actif qu'éveillé. D'où le mot « paradoxal »."},
   {t:"ordre",k:"ordre",q:"Remets les phases d'un cycle dans l'ordre.",items:["Endormissement et sommeil léger","Sommeil profond","Sommeil paradoxal"],e:"Léger, profond, puis paradoxal."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Mélatonine","Hormone du sommeil"],["Rythme circadien","Horloge d'environ 24 h"],["Sommeil paradoxal","Phase des rêves vifs"],["Chronotype","Être du matin ou du soir"]],e:"Le vocabulaire du sommeil."},
-  {t:"trous",k:"vocabulaire",q:"Notre horloge interne d'environ 24 heures s'appelle le rythme ___.",o:["circadien","cardiaque","lunaire"],a:0,e:"Circadien, du latin « circa diem » : environ un jour."},
-  {t:"qcm",k:"mecanismes",q:"Combien d'heures de sommeil recommande-t-on en général à un adulte ?",o:["4 à 5 heures","7 à 9 heures","11 à 12 heures"],a:1,e:"Entre 7 et 9 heures."},
-  {t:"qcm",k:"personnages",q:"Qui a donné son nom au « sommeil paradoxal » ?",o:["Louis Pasteur","Michel Jouvet","Marie Curie"],a:1,e:"Le chercheur lyonnais Michel Jouvet, en 1959."}
+  {t:"trous",k:"vocabulaire",q:"Notre horloge interne d'environ 24 heures s'appelle le rythme ___.",o:["circadien","saisonnier","hormonal"],a:0,e:"Circadien, du latin « circa diem » : environ un jour."},
+  {t:"qcm",k:"mecanismes",q:"Combien d'heures de sommeil recommande-t-on en général à un adulte ?",o:["7 à 9 heures","5 à 6 heures","10 à 11 heures"],a:0,e:"Entre 7 et 9 heures."},
+  {t:"qcm",k:"personnages",q:"Qui a donné son nom au « sommeil paradoxal » ?",o:["Michel Siffre","Michel Jouvet","Jeffrey Hall"],a:1,e:"Le chercheur lyonnais Michel Jouvet, en 1959. Michel Siffre, lui, a vécu deux mois sous terre."}
  ],
  expert:[
-  {t:"qcm",k:"vocabulaire",q:"D'où vient le mot « circadien » ?",o:["Du latin « circa diem », environ un jour","Du grec « kirkos », le cercle des planètes","Du nom d'un médecin, Circadès"],a:0,e:"« Circa diem » : environ un jour."},
+  {t:"qcm",k:"vocabulaire",q:"D'où vient le mot « circadien » ?",o:["Du latin « circus », la forme du cercle","Du grec « kirkos », l'anneau fermé","Du latin « circa diem », environ un jour"],a:2,e:"« Circa diem » : environ un jour."},
   {t:"vf",k:"mecanismes",q:"À l'adolescence, l'horloge interne a tendance à se décaler vers le soir.",a:true,e:"Vrai : c'est en partie pourquoi les ados s'endorment plus tard."},
-  {t:"qcm",k:"dates",q:"Combien de jours Randy Gardner est-il resté éveillé en 1964 ?",o:["3 jours","11 jours","30 jours"],a:1,e:"11 jours. Ce type de record n'est plus homologué."}
+  {t:"qcm",k:"dates",q:"Combien de jours Randy Gardner est-il resté éveillé en 1964 ?",o:["11 jours","8 jours","16 jours"],a:0,e:"11 jours. Ce type de record n'est plus homologué."}
  ]},
 
 {id:"biodiversite",dir:"present",tags:["nature","sciences"],full:true,
@@ -937,21 +937,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_time","p":{"items":[["1930","Loup disparu"],["1992","Retour"],["2022","COP15"],["2030","Objectif 30 %"]],"hl":1},"k":"Le retour du loup","big":"Quand on laisse faire","v":"Disparu de France dans les années 1930, le loup est revenu d'Italie en 1992. Protégé, il s'est étendu."},
   {"y":"scene","sc":"g_gauge","p":{"v":0.3,"l":"0 %","r":"100 %"},"k":"COP15, Montréal 2022","big":"30 % protégés d'ici 2030","v":"En 2022, près de deux cents pays s'engagent à protéger trente pour cent des terres et des mers d'ici 2030."},
   {"y":"scene","sc":"g_hero","p":{"i":"tree","tags":["Restaurer","Protéger"]},"k":"À retenir","big":"Quand on agit, ça marche","v":"À retenir : le vivant recule surtout à cause de nos activités. Mais quand on protège et qu'on restaure, des espèces reviennent."}],
- keys:["La biodiversité, c'est la diversité des espèces, des gènes et des écosystèmes.","Selon l'IPBES (2019), environ un million d'espèces sont menacées d'extinction.","Cinq causes : milieux détruits, surexploitation, climat, pollutions, espèces invasives.","En 2022, près de 200 pays ont visé 30 % de terres et de mers protégées d'ici 2030."],
+ keys:[["2030","L'échéance pour protéger 30 % des terres et des mers."],["1 million","Le nombre d'espèces menacées, selon l'IPBES."],["Trois étages","Le vivant se compte en gènes, en espèces et en milieux."],["À ne pas confondre","Espèce exotique : venue d'ailleurs. Espèce invasive : elle fait en plus des dégâts."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Combien d'espèces sont menacées d'extinction selon l'IPBES (2019) ?",o:["Environ 1 000","Environ 1 million","Environ 1 milliard"],a:1,e:"Environ un million."},
-  {t:"qcm",k:"mecanismes",q:"Laquelle de ces causes fait partie des cinq grandes menaces ?",o:["Les espèces exotiques envahissantes","Les éclipses solaires","Les marées"],a:0,e:"Les espèces invasives, avec les milieux détruits, la surexploitation, le climat et les pollutions."},
+  {t:"qcm",k:"mecanismes",q:"Combien d'espèces sont menacées d'extinction selon l'IPBES (2019) ?",o:["Environ 100 000","Environ 5 millions","Environ 1 million"],a:2,e:"Environ un million."},
+  {t:"qcm",k:"mecanismes",q:"Laquelle de ces causes fait partie des cinq grandes menaces ?",o:["L'activité des volcans","Les espèces exotiques envahissantes","Les cycles naturels du Soleil"],a:1,e:"Les espèces invasives, avec les milieux détruits, la surexploitation, le climat et les pollutions."},
   {t:"vf",k:"mecanismes",q:"La biodiversité ne concerne que les espèces sauvages exotiques.",a:false,e:"Faux : elle inclut les gènes, les écosystèmes et les espèces de chez nous."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Écosystème","Êtres vivants et leur milieu"],["Pollinisateur","Transporte le pollen"],["Espèce invasive","Prolifère hors de chez elle"],["Extinction","Disparition définitive"]],e:"Le vocabulaire de la biodiversité."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre.",items:["Disparition des dinosaures non aviens","Disparition du loup en France","Retour du loup depuis l'Italie","Accord de la COP15 à Montréal"],e:"Il y a 66 millions d'années, années 1930, années 1990, puis 2022."},
-  {t:"trous",k:"vocabulaire",q:"Ce qui ne peut pas être annulé est ___.",o:["irréversible","invisible","imprévisible"],a:0,e:"Irréversible."},
-  {t:"qcm",k:"lieux",q:"Dans quelle ville s'est conclu l'accord de la COP15 sur la biodiversité en 2022 ?",o:["Paris","Montréal","Tokyo"],a:1,e:"À Montréal, sous présidence chinoise."},
-  {t:"qcm",k:"mecanismes",q:"Quelle part des principales cultures dépend en partie des pollinisateurs ?",o:["Environ 1 sur 10","Environ 3 sur 4","Toutes"],a:1,e:"Environ trois quarts."}
+  {t:"trous",k:"vocabulaire",q:"Raser une forêt pour cultiver ou construire, c'est de la ___.",o:["déforestation","désertification","jachère"],a:0,e:"La déforestation, l'une des grandes transformations des terres. La désertification, c'est un sol qui devient aride."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville s'est conclu l'accord de la COP15 sur la biodiversité en 2022 ?",o:["Rio de Janeiro","Nairobi","Montréal"],a:2,e:"À Montréal, sous présidence chinoise. Rio a accueilli le Sommet de la Terre en 1992."},
+  {t:"qcm",k:"mecanismes",q:"Quelle part des principales cultures dépend en partie des pollinisateurs ?",o:["Environ 1 sur 4","Environ 3 sur 4","Environ 9 sur 10"],a:1,e:"Environ trois quarts."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Quelle est, selon l'IPBES, la première cause de perte de biodiversité sur terre ?",o:["Le changement d'usage des terres (déforestation, agriculture, urbanisation)","Les volcans","La chasse sportive"],a:0,e:"La transformation des milieux arrive en tête."},
+  {t:"qcm",k:"mecanismes",q:"Quelle est, selon l'IPBES, la première cause de perte de biodiversité sur terre ?",o:["Le changement d'usage des terres","Le changement climatique","La pollution par les plastiques"],a:0,e:"Déforestation, agriculture intensive, urbanisation : la transformation des milieux arrive en tête."},
   {t:"vf",k:"dates",q:"Les cinq extinctions de masse passées ont toutes été causées par une espèce vivante.",a:false,e:"Faux : elles avaient des causes naturelles (volcanisme, astéroïde, climat). La sixième serait la première causée par une espèce."},
-  {t:"qcm",k:"vocabulaire",q:"Que signifie l'objectif « 30x30 » ?",o:["Protéger 30 % des terres et des mers d'ici 2030","Planter 30 milliards d'arbres en 30 ans","Réduire de 30 % les pesticides en 30 mois"],a:0,e:"30 % de zones protégées d'ici 2030."}
+  {t:"qcm",k:"vocabulaire",q:"Que signifie l'objectif « 30x30 » ?",o:["Réduire de 30 % les pesticides d'ici 2030","Restaurer 30 % des forêts du monde en 30 ans","Protéger 30 % des terres et des mers d'ici 2030"],a:2,e:"30 % de zones protégées d'ici 2030."}
  ]},
 
 {id:"mars",dir:"futur",tags:["espace","sciences"],full:true,
@@ -983,20 +983,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_orbit","p":{"c":"earth","s":"mars","t":"≈ 7 mois de voyage"},"k":"Le voyage","big":"7 mois aller","v":"Il faut environ sept mois pour rejoindre Mars, et les bonnes fenêtres de lancement ne reviennent que tous les vingt-six mois."},
   {"y":"scene","sc":"g_ripple","p":{"label":"3 à 22 min de délai radio","seed":6},"k":"Loin, très loin","big":"Pas de direct","v":"Un message radio met de trois à vingt-deux minutes pour arriver : impossible de piloter en direct."},
   {"y":"scene","sc":"g_steps","p":{"items":["Radiations","Vivres et oxygène","Revenir sur Terre"]},"k":"À retenir","big":"Un défi immense","v":"À retenir : radiations, vivres, retour… Envoyer des humains sur Mars reste un défi immense, pas avant les années 2030."}],
- keys:["Mars est froide, avec une atmosphère très fine composée surtout de CO₂.","Elle a eu de l'eau liquide il y a plus de 3 milliards d'années.","Des rovers l'explorent : Curiosity (2012), Perseverance (2021).","Une mission humaine n'est pas attendue avant les années 2030."],
+ keys:[["1976","Les sondes Viking travaillent durablement au sol."],["24 h 37","La durée d'un jour martien, tout proche du nôtre."],["Jadis humide","Ce désert glacé a eu des rivières : a-t-il connu la vie ?"],["À ne pas confondre","Rover : il roule au sol. Orbiteur : il tourne autour de la planète et l'observe d'en haut."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"D'où vient la couleur rouge de Mars ?",o:["De la lave","De l'oxyde de fer, une sorte de rouille","Du reflet du Soleil"],a:1,e:"De l'oxyde de fer qui couvre son sol."},
-  {t:"qcm",k:"mecanismes",q:"Combien de temps dure une journée sur Mars ?",o:["Environ 10 heures","Environ 24 h 37","Environ 3 jours terrestres"],a:1,e:"Environ 24 h 37 : un « sol »."},
+  {t:"qcm",k:"mecanismes",q:"D'où vient la couleur rouge de Mars ?",o:["De la lave de ses anciens volcans","Du dioxyde de carbone de son air","De l'oxyde de fer, une sorte de rouille"],a:2,e:"De l'oxyde de fer qui couvre son sol."},
+  {t:"qcm",k:"mecanismes",q:"Combien de temps dure une journée sur Mars ?",o:["Environ 24 h 37","Environ 18 h 20","Environ 30 h 10"],a:0,e:"Environ 24 h 37 : un « sol »."},
   {t:"vf",k:"mecanismes",q:"Mars a eu de l'eau liquide à sa surface dans le passé.",a:true,e:"Vrai : des lits de rivières et des deltas en témoignent."},
   {t:"ordre",k:"ordre",q:"Remets ces missions dans l'ordre.",items:["Atterrissage des sondes Viking","Arrivée du rover Curiosity","Arrivée de Perseverance et d'Ingenuity"],e:"1976, 2012, puis 2021."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque nom à ce qu'il désigne.",pairs:[["Olympus Mons","Plus haut volcan connu"],["Ingenuity","Hélicoptère martien"],["Phobos","Une lune de Mars"],["Sol","Une journée martienne"]],e:"Les noms clés de Mars."},
-  {t:"trous",k:"vocabulaire",q:"Un robot à roues qui explore une planète s'appelle un ___.",o:["rover","drone","satellite"],a:0,e:"Un rover."},
-  {t:"qcm",k:"mecanismes",q:"Combien de temps dure environ le voyage vers Mars ?",o:["3 jours","7 mois","5 ans"],a:1,e:"Environ sept mois."},
-  {t:"qcm",k:"mecanismes",q:"Quelle est la gravité sur Mars par rapport à la Terre ?",o:["Environ 38 %","Environ le double","Exactement la même"],a:0,e:"Environ 38 % : tu y pèserais beaucoup moins lourd."}
+  {t:"trous",k:"vocabulaire",q:"Un robot à roues qui explore une planète s'appelle un ___.",o:["orbiteur","rover","atterrisseur"],a:1,e:"Un rover. L'atterrisseur, lui, reste là où il s'est posé."},
+  {t:"qcm",k:"mecanismes",q:"Combien de temps dure environ le voyage vers Mars ?",o:["7 mois","3 mois","18 mois"],a:0,e:"Environ sept mois."},
+  {t:"qcm",k:"mecanismes",q:"Quelle est la gravité sur Mars par rapport à la Terre ?",o:["Environ 17 %","Environ 38 %","Environ 62 %"],a:1,e:"Environ 38 % : tu y pèserais beaucoup moins lourd. Environ 17 %, c'est la gravité de la Lune."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Pourquoi les fenêtres de lancement vers Mars ne reviennent-elles qu'environ tous les 26 mois ?",o:["C'est le temps pour que la Terre et Mars retrouvent une position favorable l'une par rapport à l'autre","C'est la durée d'une saison martienne","C'est le temps pour construire une fusée"],a:0,e:"Il faut attendre le bon alignement des deux planètes autour du Soleil."},
-  {t:"qcm",k:"mecanismes",q:"Combien de temps met un signal radio pour aller de la Terre à Mars ?",o:["Moins d'une seconde","De 3 à 22 minutes, selon la distance","Plusieurs jours"],a:1,e:"Impossible donc de piloter un rover en direct."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi les fenêtres de lancement vers Mars ne reviennent-elles qu'environ tous les 26 mois ?",o:["Mars doit sortir de sa saison des tempêtes","Le Soleil doit traverser une période calme","La Terre et Mars doivent être bien placées"],a:2,e:"Il faut attendre le bon alignement des deux planètes autour du Soleil."},
+  {t:"qcm",k:"mecanismes",q:"Combien de temps met un signal radio pour aller de la Terre à Mars ?",o:["Environ 1 seconde","De 2 à 5 heures","De 3 à 22 minutes"],a:2,e:"De 3 à 22 minutes, selon la distance : impossible de piloter un rover en direct. Environ une seconde, c'est pour la Lune."},
   {t:"vf",k:"mecanismes",q:"Les engins envoyés sur Mars sont stérilisés pour ne pas y apporter de microbes terrestres.",a:true,e:"Vrai : c'est la « protection planétaire »."}
  ]},
 
@@ -1029,21 +1029,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_gauge","p":{"v":0.47,"l":"0 %","r":"100 %"},"k":"Novembre 2026","big":"En tête des ventes","v":"En novembre 2026, pour la première fois, les électriques deviennent la motorisation la plus vendue en France."},
   {"y":"scene","sc":"g_count","p":{"pct":96,"i":"car","t":"des voitures neuves en Norvège, 2025"},"k":"La pionnière","big":"95 %","v":"En Norvège, plus de quatre-vingt-quinze pour cent des voitures neuves vendues en 2025 étaient électriques.","count":95,"suf":" %"},
   {"y":"scene","sc":"g_hero","p":{"i":"eu","tags":["2035 assoupli","Sous conditions"]},"k":"À retenir","big":"Une transition en marche","v":"À retenir : plus propre sur toute sa vie, la voiture électrique s'impose vite, même si l'Europe a assoupli son calendrier."}],
- keys:["Une voiture électrique fonctionne avec une batterie et un moteur électrique.","Elle n'émet rien en roulant ; sur toute sa vie, elle émet nettement moins de CO₂.","Prix, recharge et métaux des batteries restent des défis.","Fin 2025, l'UE a assoupli l'interdiction des voitures thermiques neuves prévue en 2035."],
+ keys:[["1899","Une électrique franchit la première la barre des 100 km/h."],["1 sur 5","La part des électriques dans les ventes neuves de 2025, en France."],["Juger toute la vie","Plus de CO₂ à l'usine, beaucoup moins sur la route."],["À ne pas confondre","Hybride : un moteur thermique aidé par un électrique. Hybride rechargeable : elle se branche."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Qu'est-ce qui alimente le moteur d'une voiture électrique ?",o:["Un réservoir d'essence","Une batterie","Des panneaux solaires sur le toit"],a:1,e:"Une batterie, en général au lithium-ion."},
-  {t:"qcm",k:"mecanismes",q:"À quelle étape la voiture électrique émet-elle le plus de CO₂ ?",o:["En roulant","À la fabrication, surtout de la batterie","À l'arrêt"],a:1,e:"Sa fabrication émet plus de CO₂ qu'une thermique ; elle se rattrape à l'usage."},
+  {t:"qcm",k:"mecanismes",q:"Qu'est-ce qui alimente le moteur d'une voiture électrique ?",o:["Un alternateur relié aux roues","Une batterie rechargeable","Un petit moteur à essence"],a:1,e:"Une batterie, en général au lithium-ion."},
+  {t:"qcm",k:"mecanismes",q:"À quelle étape la voiture électrique émet-elle le plus de CO₂ ?",o:["À la fabrication, surtout de la batterie","En roulant, à cause de l'électricité","Au recyclage, en fin de vie"],a:0,e:"Sa fabrication émet plus de CO₂ qu'une thermique ; elle se rattrape à l'usage."},
   {t:"vf",k:"dates",q:"Les voitures électriques ont été inventées dans les années 2000.",a:false,e:"Faux : elles existaient dès le XIXe siècle."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Autonomie","Distance avec une charge"],["Freinage régénératif","Récupérer l'énergie au freinage"],["Cycle de vie","De la fabrication au recyclage"],["Gigafactory","Grande usine de batteries"]],e:"Le vocabulaire de la voiture électrique."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["« La Jamais Contente » dépasse 100 km/h","L'essence domine l'automobile","Une voiture neuve sur cinq est électrique en France","Objectif 2035 de l'UE"],e:"1899, le XXe siècle, 2025, puis 2035."},
-  {t:"trous",k:"vocabulaire",q:"Passer progressivement d'un état à un autre, c'est une ___.",o:["transition","tradition","transaction"],a:0,e:"Une transition."},
-  {t:"qcm",k:"dates",q:"En 2025 en France, quelle part des voitures neuves vendues était électrique ?",o:["Environ 2 %","Environ 20 %","Environ 80 %"],a:1,e:"Environ une sur cinq."},
-  {t:"qcm",k:"mecanismes",q:"Pourquoi la voiture électrique est-elle particulièrement intéressante en France ?",o:["Parce que l'électricité y est peu carbonée","Parce que l'essence y est interdite","Parce que les routes sont plus courtes"],a:0,e:"L'électricité française vient surtout du nucléaire et des renouvelables."}
+  {t:"trous",k:"vocabulaire",q:"Les voitures qui roulent uniquement à l'essence ou au diesel sont dites ___.",o:["hybrides","atmosphériques","thermiques"],a:2,e:"Thermiques : leur moteur brûle un carburant. Les hybrides combinent deux types de moteurs."},
+  {t:"qcm",k:"dates",q:"En 2025 en France, quelle part des voitures neuves vendues était électrique ?",o:["Environ 20 %","Environ 5 %","Environ 40 %"],a:0,e:"Environ une sur cinq."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi la voiture électrique est-elle particulièrement intéressante pour le climat en France ?",o:["Parce que les batteries y durent plus longtemps","Parce que l'électricité y est peu carbonée","Parce que les trajets y sont plus courts"],a:1,e:"L'électricité française vient surtout du nucléaire et des renouvelables."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Qui pilotait « La Jamais Contente » en 1899 ?",o:["Le Belge Camille Jenatzy","Henry Ford","Louis Renault"],a:0,e:"Camille Jenatzy, surnommé « le Diable rouge »."},
+  {t:"qcm",k:"personnages",q:"Qui pilotait « La Jamais Contente » en 1899 ?",o:["Louis Renault","Gaston de Chasseloup-Laubat","Camille Jenatzy"],a:2,e:"Le Belge Camille Jenatzy, surnommé « le Diable rouge ». Chasseloup-Laubat était son grand rival."},
   {t:"vf",k:"mecanismes",q:"Une voiture électrique a presque toujours une boîte de vitesses à cinq ou six rapports.",a:false,e:"Faux : la plupart n'ont qu'un seul rapport, car le moteur électrique tourne efficacement sur une large plage."},
-  {t:"qcm",k:"lieux",q:"Quel pays domine largement le marché mondial des batteries ?",o:["La Chine","La Norvège","Le Brésil"],a:0,e:"La Chine, loin devant les autres."}
+  {t:"qcm",k:"lieux",q:"Quel pays domine largement le marché mondial des batteries ?",o:["La Corée du Sud","Les États-Unis","La Chine"],a:2,e:"La Chine, loin devant les autres."}
  ]}
 );
 
@@ -1078,21 +1078,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_gauge","p":{"v":0.85,"l":"Novice","r":"Expert"},"k":"Dunning-Kruger","big":"Trop sûr de soi","v":"Avec l'effet Dunning-Kruger, les débutants surestiment souvent leur niveau, faute de savoir ce qu'ils ignorent."},
   {"y":"scene","sc":"g_steps","p":{"items":["Prendre le temps","Chercher l'avis contraire","Et si j'avais tort ?"]},"k":"Se protéger","big":"Trois réflexes","v":"Pour limiter ses biais : prendre le temps, chercher l'avis contraire, et se demander « et si j'avais tort ? »."},
   {"y":"scene","sc":"g_hero","p":{"i":"eye","tags":["Les repérer","Mieux décider"]},"k":"À retenir","big":"Connaître, c'est repérer","v":"À retenir : on ne supprime pas ses biais, mais les connaître aide à mieux les repérer, chez soi comme chez les autres."}],
- keys:["Les biais cognitifs sont des raccourcis de pensée qui nous trompent de façon prévisible.","Kahneman distingue un système 1 rapide et un système 2 réfléchi.","Confirmation, ancrage, effet de halo : trois biais très courants.","Prendre le temps et chercher des avis contraires aide à les limiter."],
+ keys:[["1974","Une roue truquée révèle le pouvoir du premier chiffre vu."],["Plus de 100","Le nombre de biais décrits ; personne n'y est immunisé."],["Ralentir","Douter exprès laisse le temps à la réflexion d'arriver."],["À ne pas confondre","Biais : une erreur involontaire. Sophisme : un raisonnement faux qui a l'air logique."]],
  ex:[
   {t:"qcm",k:"vocabulaire",q:"Comment s'appelle la tendance à retenir surtout ce qui confirme nos idées ?",o:["Le biais de confirmation","L'effet de halo","Le biais d'ancrage"],a:0,e:"Le biais de confirmation."},
-  {t:"qcm",k:"mecanismes",q:"Un prix barré à 200 € fait paraître 120 € raisonnable. Quel biais est utilisé ?",o:["Le biais d'ancrage","Le biais de confirmation","L'effet Dunning-Kruger"],a:0,e:"Le premier chiffre sert d'ancre."},
+  {t:"qcm",k:"mecanismes",q:"Un prix barré à 200 € fait paraître 120 € raisonnable. Quel biais est utilisé ?",o:["Le biais de confirmation","Le biais d'ancrage","L'effet Dunning-Kruger"],a:1,e:"Le premier chiffre sert d'ancre."},
   {t:"vf",k:"mecanismes",q:"Avec un peu d'entraînement, on peut supprimer totalement ses biais cognitifs.",a:false,e:"Faux : on peut les limiter, pas les supprimer."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque biais à sa description.",pairs:[["Confirmation","Retenir ce qui nous donne raison"],["Ancrage","Être influencé par le premier chiffre"],["Effet de halo","Une qualité colore tout le jugement"]],e:"Trois biais très courants."},
-  {t:"qcm",k:"personnages",q:"Quel psychologue a reçu le prix Nobel d'économie en 2002 ?",o:["Sigmund Freud","Daniel Kahneman","Jean Piaget"],a:1,e:"Daniel Kahneman, pour ses travaux avec Amos Tversky."},
+  {t:"qcm",k:"personnages",q:"Quel psychologue a reçu le prix Nobel d'économie en 2002 ?",o:["Amos Tversky","Edward Thorndike","Daniel Kahneman"],a:2,e:"Daniel Kahneman, pour ses travaux avec Amos Tversky, mort en 1996."},
   {t:"ordre",k:"ordre",q:"Remets ces étapes dans l'ordre.",items:["Expérience de la roue truquée","Description de l'effet Dunning-Kruger","Prix Nobel de Kahneman"],e:"1974, 1999, puis 2002."},
-  {t:"trous",k:"vocabulaire",q:"Une erreur de jugement due à un raccourci de pensée s'appelle un biais ___.",o:["cognitif","cosmique","comique"],a:0,e:"Un biais cognitif."},
-  {t:"qcm",k:"mecanismes",q:"Quel réflexe aide à limiter ses biais ?",o:["Décider le plus vite possible","Chercher volontairement des avis contraires","N'écouter que ses proches"],a:1,e:"Confronter son idée à des avis contraires."}
+  {t:"trous",k:"vocabulaire",q:"Une erreur de jugement due à un raccourci de pensée s'appelle un biais ___.",o:["statistique","affectif","cognitif"],a:2,e:"Un biais cognitif."},
+  {t:"qcm",k:"mecanismes",q:"Quel réflexe aide à limiter ses biais ?",o:["Se fier à sa première impression","Chercher volontairement des avis contraires","Interroger ceux qui pensent comme nous"],a:1,e:"Confronter son idée à des avis contraires."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Qui a donné son nom à l'« effet de halo », en 1920 ?",o:["Edward Thorndike","Ivan Pavlov","Carl Jung"],a:0,e:"Le psychologue américain Edward Thorndike."},
+  {t:"qcm",k:"personnages",q:"Qui a décrit l'« effet de halo » en 1920 ?",o:["Edward Thorndike","Solomon Asch","David Dunning"],a:0,e:"Le psychologue américain Edward Thorndike. David Dunning a donné son nom à l'effet Dunning-Kruger."},
   {t:"vf",k:"mecanismes",q:"Selon Kahneman, le « système 2 » est rapide, automatique et intuitif.",a:false,e:"Faux : c'est le système 1. Le système 2 est lent et réfléchi."},
-  {t:"qcm",k:"mecanismes",q:"Que décrit l'effet Dunning-Kruger ?",o:["Les débutants tendent à surestimer leur niveau","On mémorise mieux le début d'une liste","On imite les choix de la majorité"],a:0,e:"Faute de savoir ce qu'ils ignorent, les débutants se surestiment."}
+  {t:"qcm",k:"mecanismes",q:"Que décrit l'effet Dunning-Kruger ?",o:["On mémorise mieux le début d'une liste","On imite volontiers les choix de la majorité","Les débutants surestiment souvent leur niveau"],a:2,e:"Faute de savoir ce qu'ils ignorent, les débutants se surestiment."}
  ]},
 
 {id:"justice",dir:"present",tags:["droit","politique"],full:true,
@@ -1124,20 +1124,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_count","p":{"pct":100,"i":"scale","t":"abolition de la peine de mort en France"},"k":"Robert Badinter","big":"1981","v":"En 1981, sous l'impulsion du ministre Robert Badinter, la France abolit la peine de mort.","count":1981},
   {"y":"scene","sc":"g_time","p":{"items":[["1789","Droits de l'homme"],["1977","Dernière exécution"],["1981","Abolition"],["2007","Constitution"]],"hl":2},"k":"Une histoire","big":"De 1789 à 2007","v":"De la Déclaration de 1789 à l'abolition inscrite dans la Constitution en 2007."},
   {"y":"scene","sc":"g_hero","p":{"i":"scale","tags":["Équitable","Pour tous"]},"k":"À retenir","big":"Un procès équitable","v":"À retenir : des tribunaux selon la gravité, le droit d'être défendu, la présomption d'innocence et le droit de faire appel."}],
- keys:["Contraventions, délits et crimes sont jugés par des tribunaux différents.","Le procureur accuse, l'avocat défend, le juge tranche.","Aux assises, des citoyens tirés au sort jugent avec les magistrats.","On peut faire appel ; la Cour de cassation vérifie l'application de la loi."],
+ keys:[["1981","La France abolit la peine de mort, avec Robert Badinter."],["6 ou 9 jurés","Six au premier procès d'assises, neuf en appel."],["Trois gravités","Contravention, délit, crime : à chacun son tribunal."],["À ne pas confondre","Civil : on répare un litige entre personnes. Pénal : on punit une infraction."]],
  ex:[
-  {t:"qcm",k:"mecanismes",q:"Quel tribunal juge les délits, comme un vol ?",o:["Le tribunal de police","Le tribunal correctionnel","La cour d'assises"],a:1,e:"Le tribunal correctionnel."},
-  {t:"qcm",k:"personnages",q:"Qui représente la société et demande une peine ?",o:["L'avocat","Le procureur","Le greffier"],a:1,e:"Le procureur, ou ministère public."},
+  {t:"qcm",k:"mecanismes",q:"Quel tribunal juge les délits, comme un vol ?",o:["Le tribunal correctionnel","Le tribunal de police","La cour d'assises"],a:0,e:"Le tribunal correctionnel."},
+  {t:"qcm",k:"personnages",q:"Qui représente la société et demande une peine ?",o:["Le juge d'instruction","L'avocat de la victime","Le procureur"],a:2,e:"Le procureur, ou ministère public."},
   {t:"vf",k:"mecanismes",q:"La Cour de cassation rejuge entièrement les faits d'une affaire.",a:false,e:"Faux : elle vérifie seulement que la loi a été bien appliquée."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque infraction à son tribunal.",pairs:[["Contravention","Tribunal de police"],["Délit","Tribunal correctionnel"],["Crime","Cour d'assises"]],e:"Plus l'infraction est grave, plus la juridiction est solennelle."},
   {t:"ordre",k:"ordre",q:"Remets ces dates dans l'ordre.",items:["Déclaration des droits de l'homme","Dernière exécution en France","Abolition de la peine de mort","Abolition inscrite dans la Constitution"],e:"1789, 1977, 1981, puis 2007."},
-  {t:"trous",k:"vocabulaire",q:"Une victime qui participe au procès est la partie ___.",o:["civile","civique","pénale"],a:0,e:"La partie civile."},
-  {t:"qcm",k:"personnages",q:"Quel ministre a porté l'abolition de la peine de mort en 1981 ?",o:["Robert Badinter","Simone Veil","Charles de Gaulle"],a:0,e:"Robert Badinter, garde des Sceaux."},
-  {t:"qcm",k:"mecanismes",q:"Comment sont choisis les jurés de cour d'assises ?",o:["Par concours","Tirés au sort sur les listes électorales","Désignés par le maire"],a:1,e:"Par tirage au sort."}
+  {t:"trous",k:"vocabulaire",q:"Une victime qui participe au procès est la partie ___.",o:["civique","civile","pénale"],a:1,e:"La partie civile."},
+  {t:"qcm",k:"personnages",q:"Quel ministre a porté l'abolition de la peine de mort en 1981 ?",o:["Robert Badinter","Gaston Defferre","Jack Lang"],a:0,e:"Robert Badinter, garde des Sceaux. Defferre était à l'Intérieur, Lang à la Culture."},
+  {t:"qcm",k:"mecanismes",q:"Comment sont choisis les jurés de cour d'assises ?",o:["Élus par les habitants du département","Tirés au sort sur les listes électorales","Désignés par le président du tribunal"],a:1,e:"Par tirage au sort."}
  ],
  expert:[
-  {t:"qcm",k:"mecanismes",q:"Quelle juridiction est au sommet de la justice administrative ?",o:["Le Conseil d'État","Le Conseil constitutionnel","La Cour des comptes"],a:0,e:"Le Conseil d'État."},
-  {t:"qcm",k:"mecanismes",q:"Combien de jurés siègent en appel à la cour d'assises ?",o:["6","9","12"],a:1,e:"Neuf en appel, six en première instance."},
+  {t:"qcm",k:"mecanismes",q:"Quelle juridiction est au sommet de la justice administrative ?",o:["Le Conseil constitutionnel","La Cour des comptes","Le Conseil d'État"],a:2,e:"Le Conseil d'État."},
+  {t:"qcm",k:"mecanismes",q:"Combien de jurés siègent en appel à la cour d'assises ?",o:["6","12","9"],a:2,e:"Neuf en appel, six en première instance."},
   {t:"vf",k:"mecanismes",q:"Les cours criminelles départementales, généralisées en 2023, jugent sans jurés populaires.",a:true,e:"Vrai : elles sont composées uniquement de magistrats."}
  ]},
 
@@ -1170,20 +1170,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"flag","tags":["Ubisoft","Rayman"]},"k":"La France joue aussi","big":"Des studios français","v":"Ubisoft, Rayman, Assassin's Creed : la France compte des studios connus dans le monde entier."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Code","Graphisme","Scénario","Musique"],"i":"pad"},"k":"Un art","big":"Des dizaines de métiers","v":"Programmeurs, graphistes, scénaristes, musiciens : un jeu réunit des dizaines de métiers."},
   {"y":"scene","sc":"g_hero","p":{"i":"pad","tags":["Un art","Une culture"]},"k":"À retenir","big":"Un art à part entière","v":"À retenir : né dans les laboratoires, le jeu vidéo est devenu une industrie géante et un art à part entière."}],
- keys:["Le jeu vidéo naît en laboratoire : « Tennis for Two » (1958), « Spacewar! » (1962).","1972 : première console de salon et succès de « Pong ».","Nintendo puis Sony font du jeu vidéo une immense industrie.","Il pèse aujourd'hui plus que le cinéma et la musique réunis."],
+ keys:[["1972","« Pong » et la première console lancent le jeu grand public."],["3 milliards","Le nombre de joueurs dans le monde, tous âges confondus."],["Du labo au salon","Un passe-temps de chercheurs devenu une culture mondiale."],["À ne pas confondre","Développeur : il crée le jeu. Éditeur : il le finance, le publie et le vend."]],
  ex:[
-  {t:"qcm",k:"dates",q:"En quelle année sort « Pong » ?",o:["1962","1972","1985"],a:1,e:"En 1972, chez Atari."},
-  {t:"qcm",k:"personnages",q:"Quelle entreprise relance le marché en 1985 avec « Super Mario Bros. » ?",o:["Sony","Nintendo","Atari"],a:1,e:"Nintendo, avec la NES."},
+  {t:"qcm",k:"dates",q:"En quelle année sort « Pong » ?",o:["1972","1962","1978"],a:0,e:"En 1972, chez Atari. 1962, c'est « Spacewar! » ; 1978, « Space Invaders »."},
+  {t:"qcm",k:"personnages",q:"Quelle entreprise relance le marché en 1985 avec « Super Mario Bros. » ?",o:["Sega","Nintendo","Atari"],a:1,e:"Nintendo, avec la NES."},
   {t:"vf",k:"dates",q:"Les premiers jeux vidéo sont nés dans des laboratoires scientifiques.",a:true,e:"Vrai : « Tennis for Two » en 1958, « Spacewar! » au MIT en 1962."},
   {t:"ordre",k:"ordre",q:"Remets ces consoles dans l'ordre de sortie.",items:["Magnavox Odyssey","NES","Game Boy","PlayStation"],e:"1972, 1983 (au Japon, sous le nom de Famicom), 1989, puis 1994."},
   {t:"paires",k:"personnages",q:"Associe chaque jeu à son année.",pairs:[["Space Invaders","1978"],["Pac-Man","1980"],["Minecraft","2011"]],e:"Trois jeux qui ont marqué leur époque."},
-  {t:"trous",k:"vocabulaire",q:"Une borne de jeu payante installée dans un café s'appelle une borne d'___.",o:["arcade","arène","archive"],a:0,e:"Une borne d'arcade."},
-  {t:"qcm",k:"lieux",q:"De quel pays vient le studio Ubisoft ?",o:["Japon","France","Canada"],a:1,e:"De France, fondé en 1986 par les frères Guillemot."},
-  {t:"qcm",k:"mecanismes",q:"Quel est le jeu le plus vendu de l'histoire ?",o:["Tetris","Minecraft","Pac-Man"],a:1,e:"Minecraft, avec plus de 300 millions d'exemplaires."}
+  {t:"trous",k:"vocabulaire",q:"Une borne de jeu payante installée dans un café s'appelle une borne d'___.",o:["appel","accueil","arcade"],a:2,e:"Une borne d'arcade."},
+  {t:"qcm",k:"lieux",q:"De quel pays vient le studio Ubisoft ?",o:["Japon","Canada","France"],a:2,e:"De France, fondé en 1986 par les frères Guillemot."},
+  {t:"qcm",k:"mecanismes",q:"Quel est le jeu le plus vendu de l'histoire ?",o:["GTA V","Minecraft","Wii Sports"],a:1,e:"Minecraft, avec plus de 300 millions d'exemplaires."}
  ],
  expert:[
   {t:"qcm",k:"personnages",q:"Qui a conçu la Magnavox Odyssey, souvent surnommé « le père du jeu vidéo » ?",o:["Ralph Baer","Nolan Bushnell","Shigeru Miyamoto"],a:0,e:"Ralph Baer. Nolan Bushnell, lui, a fondé Atari."},
-  {t:"qcm",k:"vocabulaire",q:"D'où vient le nom « Pac-Man » ?",o:["De l'onomatopée japonaise « paku paku », une bouche qui s'ouvre et se ferme","Du mot anglais « package »","Du nom de son créateur"],a:0,e:"« Paku paku » évoque le fait de manger goulûment."},
+  {t:"qcm",k:"vocabulaire",q:"D'où vient le nom « Pac-Man » ?",o:["De « pack », le paquet de pastilles à avaler","Du surnom d'enfance de son créateur, Toru Iwatani","De « paku paku », une bouche qui s'ouvre et se ferme"],a:2,e:"« Paku paku » évoque le fait de manger goulûment."},
   {t:"vf",k:"dates",q:"La crise du jeu vidéo de 1983 a surtout frappé le marché nord-américain.",a:true,e:"Vrai : le marché américain s'est effondré, avant la relance par Nintendo."}
  ]},
 
@@ -1216,21 +1216,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"network","tags":["Lecture latérale","Recherche inversée"]},"k":"Comme les pros","big":"Ouvrir d'autres onglets","v":"Comme les pros, ouvre d'autres onglets pour vérifier la source, et retrouve l'origine d'une image par une recherche inversée."},
   {"y":"scene","sc":"g_hero","p":{"i":"chip","tags":["Deepfakes","IA"]},"k":"Nouveau défi","big":"Les hypertrucages","v":"L'intelligence artificielle sait désormais imiter des voix et des visages. Raison de plus pour vérifier avant de croire."},
   {"y":"scene","sc":"g_orbit","p":{"c":"eye","s":"news","t":"Vérifier, puis partager"},"k":"À retenir","big":"Vérifier avant de partager","v":"À retenir : une minute de vérification avant de partager, c'est le meilleur réflexe contre la désinformation."}],
- keys:["Une infox est une fausse information, parfois fabriquée pour tromper.","Elle circule vite parce qu'elle surprend et fait réagir.","Avant de partager : qui parle, quelle source, quelle date, d'autres médias ?","Les hypertrucages créés par IA rendent la vérification encore plus importante."],
+ keys:[["2018","« Infox » devient le mot français recommandé."],["+70 %","Les chances de partage d'une fausse nouvelle, face à une vraie."],["Le doute d'abord","Plus l'émotion monte, plus la vérification s'impose."],["À ne pas confondre","Mésinformation : une erreur partagée de bonne foi. Désinformation : une tromperie voulue."]],
  ex:[
-  {t:"qcm",k:"vocabulaire",q:"Quel est le terme français recommandé pour « fake news » ?",o:["Infox","Intox","Bobard"],a:0,e:"« Infox », recommandé depuis 2018."},
-  {t:"qcm",k:"mecanismes",q:"Pourquoi les fausses nouvelles circulent-elles si vite ?",o:["Elles sont plus courtes","Elles surprennent et font réagir","Elles sont sponsorisées"],a:1,e:"Surprise et émotion poussent à partager sans vérifier."},
+  {t:"qcm",k:"vocabulaire",q:"Quel est le terme français recommandé pour « fake news » ?",o:["Intox","Bobard","Infox"],a:2,e:"« Infox », recommandé depuis 2018."},
+  {t:"qcm",k:"mecanismes",q:"Pourquoi les fausses nouvelles circulent-elles si vite ?",o:["Elles surprennent et font réagir","Elles sont plus courtes à lire","Des robots les partagent en masse"],a:0,e:"Surprise et émotion poussent à partager sans vérifier. Ce sont surtout des humains qui les relaient."},
   {t:"vf",k:"mecanismes",q:"Une vraie photo peut servir à tromper si elle est sortie de son contexte.",a:true,e:"Vrai : une vieille photo présentée comme récente, par exemple."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Infox","Fausse information"],["Fact-checking","Vérification des faits"],["Hypertrucage","Vidéo truquée par IA"]],e:"Le vocabulaire de la vérification."},
-  {t:"qcm",k:"mecanismes",q:"Qu'est-ce que la « lecture latérale » ?",o:["Lire un article en diagonale","Ouvrir d'autres sources pour vérifier celle qu'on lit","Lire les commentaires sous l'article"],a:1,e:"On sort de la page pour voir ce qu'on dit de la source."},
+  {t:"qcm",k:"mecanismes",q:"Qu'est-ce que la « lecture latérale » ?",o:["Lire un article en diagonale","Ouvrir d'autres pages pour vérifier","Lire les commentaires sous l'article"],a:1,e:"On sort de la page pour voir ce qu'on dit de la source."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre.",items:["Étude de Science sur les fausses nouvelles","« Infox » recommandé en France","Création du service Viginum"],e:"Mars 2018, octobre 2018, puis 2021."},
-  {t:"trous",k:"vocabulaire",q:"Une personne qui croit tout sans vérifier est ___.",o:["crédule","crédible","créative"],a:0,e:"Crédule."},
-  {t:"qcm",k:"mecanismes",q:"Lequel de ces éléments est un signal d'alerte ?",o:["Un auteur identifié","Une date de publication","Un titre en majuscules qui provoque la colère"],a:2,e:"Une forte émotion doit pousser à vérifier."}
+  {t:"trous",k:"vocabulaire",q:"Pour retrouver l'origine d'une photo, on fait une recherche d'image ___.",o:["latérale","croisée","inversée"],a:2,e:"Inversée : on part de l'image pour remonter à sa source. La lecture latérale, elle, sert à juger un site."},
+  {t:"qcm",k:"mecanismes",q:"Lequel de ces éléments est un signal d'alerte ?",o:["Un titre en majuscules qui met en colère","Un lien vers le rapport cité","Une correction signalée en bas de page"],a:0,e:"Une forte émotion doit pousser à vérifier."}
  ],
  expert:[
-  {t:"qcm",k:"lieux",q:"Dans quelle revue scientifique a été publiée l'étude de 2018 sur la diffusion des fausses nouvelles ?",o:["Science","Nature","The Lancet"],a:0,e:"Dans Science, par des chercheurs du MIT."},
+  {t:"qcm",k:"lieux",q:"Dans quelle revue scientifique a été publiée l'étude de 2018 sur la diffusion des fausses nouvelles ?",o:["Nature","Science","The Lancet"],a:1,e:"Dans Science, par des chercheurs du MIT."},
   {t:"vf",k:"mecanismes",q:"Selon cette étude, ce sont surtout des robots qui propageaient les fausses nouvelles.",a:false,e:"Faux : les humains en étaient les principaux responsables."},
-  {t:"qcm",k:"mecanismes",q:"Quel est le rôle de Viginum, créé en 2021 ?",o:["Lutter contre les ingérences numériques étrangères","Délivrer les cartes de presse","Classer les films par âge"],a:0,e:"C'est le service de vigilance contre les ingérences numériques étrangères."}
+  {t:"qcm",k:"mecanismes",q:"Quel est le rôle de Viginum, créé en 2021 ?",o:["Retirer les infox des réseaux sociaux","Décerner un label aux médias fiables","Repérer les ingérences numériques étrangères"],a:2,e:"C'est le service de vigilance contre les ingérences numériques étrangères."}
  ]}
 );
 
@@ -1265,20 +1265,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_steps","p":{"items":["Avril 2019 : l'incendie","Cinq ans de chantier","Déc. 2024 : réouverture"]},"k":"Notre-Dame aujourd'hui","big":"Le retour","v":"Après l'incendie de 2019, la cathédrale a rouvert en décembre 2024, et le roman est redevenu un succès."},
   {"y":"scene","sc":"g_count","p":{"pct":100,"i":"people","t":"de personnes à ses funérailles"},"k":"1885","big":"2 millions","v":"À sa mort, environ deux millions de personnes suivent son cercueil dans Paris.","count":2,"suf":" millions"},
   {"y":"scene","sc":"g_hero","p":{"i":"book","tags":["Écrire","S'engager"]},"k":"À retenir","big":"La plume et le combat","v":"À retenir : un immense écrivain qui a mis sa plume au service de ses combats, jusqu'au Panthéon."}],
- keys:["Victor Hugo (1802-1885) est une grande figure du romantisme.","Il combat la peine de mort et défend l'école et la liberté de la presse.","Opposé à Napoléon III, il vit près de vingt ans en exil, surtout à Guernesey.","Les Misérables (1862) racontent la rédemption de Jean Valjean."],
+ keys:[["1862","« Les Misérables » paraît, achevé en exil."],["2 millions","La foule de ses obsèques, en 1885."],["La plume pour arme","Contre la peine de mort, pour l'école et la liberté."],["À ne pas confondre","Napoléon Ier : le vainqueur d'Austerlitz. Napoléon III : son neveu, l'adversaire de Hugo."]],
  ex:[
-  {t:"qcm",k:"dates",q:"En quelle année paraissent Les Misérables ?",o:["1831","1862","1885"],a:1,e:"En 1862, pendant l'exil de Hugo."},
-  {t:"qcm",k:"personnages",q:"Pourquoi Jean Valjean a-t-il été envoyé au bagne ?",o:["Pour avoir volé du pain","Pour avoir trahi le roi","Pour un duel"],a:0,e:"Pour un pain volé, puis sa peine s'est allongée après ses tentatives d'évasion."},
+  {t:"qcm",k:"dates",q:"En quelle année paraissent Les Misérables ?",o:["1862","1831","1885"],a:0,e:"En 1862, pendant l'exil de Hugo."},
+  {t:"qcm",k:"personnages",q:"Pourquoi Jean Valjean a-t-il été envoyé au bagne ?",o:["Pour avoir participé à une émeute","Pour avoir volé du pain","Pour avoir frappé un gendarme"],a:1,e:"Pour un pain volé, puis sa peine s'est allongée après ses tentatives d'évasion."},
   {t:"vf",k:"mecanismes",q:"Victor Hugo était favorable à la peine de mort.",a:false,e:"Faux : il l'a combattue toute sa vie."},
-  {t:"qcm",k:"lieux",q:"Sur quelle île Hugo a-t-il passé l'essentiel de son exil ?",o:["La Corse","Guernesey","Sainte-Hélène"],a:1,e:"Guernesey, une île anglo-normande."},
+  {t:"qcm",k:"lieux",q:"Sur quelle île Hugo a-t-il passé l'essentiel de son exil ?",o:["Jersey","Sainte-Hélène","Guernesey"],a:2,e:"Guernesey, de 1855 à 1870. Il avait d'abord passé trois ans à Jersey."},
   {t:"ordre",k:"ordre",q:"Remets dans l'ordre.",items:["Naissance de Victor Hugo","Notre-Dame de Paris","Coup d'État de Louis-Napoléon","Les Misérables"],e:"1802, 1831, 1851, puis 1862."},
   {t:"paires",k:"personnages",q:"Associe chaque personnage à son rôle.",pairs:[["Jean Valjean","L'ancien forçat"],["Javert","L'inspecteur qui le poursuit"],["Gavroche","Le gamin de Paris"]],e:"Trois personnages clés du roman."},
-  {t:"trous",k:"vocabulaire",q:"Le mouvement artistique qui exalte les émotions au XIXe siècle s'appelle le ___.",o:["romantisme","réalisme","surréalisme"],a:0,e:"Le romantisme."},
-  {t:"qcm",k:"lieux",q:"Où Victor Hugo est-il inhumé ?",o:["Au Panthéon","Aux Invalides","À Guernesey"],a:0,e:"Au Panthéon, à Paris."}
+  {t:"trous",k:"vocabulaire",q:"Le mouvement artistique qui exalte les émotions au XIXe siècle s'appelle le ___.",o:["réalisme","surréalisme","romantisme"],a:2,e:"Le romantisme."},
+  {t:"qcm",k:"lieux",q:"Où Victor Hugo est-il inhumé ?",o:["Aux Invalides","Au Panthéon","Au Père-Lachaise"],a:1,e:"Au Panthéon, à Paris."}
  ],
  expert:[
   {t:"qcm",k:"dates",q:"Lors de quelle insurrection parisienne meurt Gavroche ?",o:["Juin 1832","Juillet 1830","La Commune de 1871"],a:0,e:"L'insurrection républicaine de juin 1832."},
-  {t:"qcm",k:"personnages",q:"Comment Hugo surnomme-t-il Louis-Napoléon Bonaparte dans un pamphlet ?",o:["Napoléon le Petit","Le Roi-Soleil","Le Petit Caporal"],a:0,e:"« Napoléon le Petit », publié en 1852."},
+  {t:"qcm",k:"personnages",q:"Comment Hugo surnomme-t-il Louis-Napoléon Bonaparte dans un pamphlet ?",o:["Napoléon le Petit","Le Petit Caporal","L'Aiglon"],a:0,e:"« Napoléon le Petit », publié en 1852. « L'Aiglon » est le surnom du fils de Napoléon Ier."},
   {t:"vf",k:"dates",q:"Victor Hugo est rentré en France en 1870, après la chute du Second Empire.",a:true,e:"Vrai : il revient en septembre 1870."}
  ]},
 
@@ -1311,20 +1311,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"chart","tags":["N° 1 du streaming","En France"]},"k":"Aujourd'hui","big":"Le plus écouté","v":"En France, le rap est aujourd'hui le genre le plus écouté en streaming."},
   {"y":"scene","sc":"g_quote","p":{"t":"Prix Pulitzer de musique 2018","who":"Kendrick Lamar, une première"},"k":"Une consécration","big":"Reconnu comme un art","v":"En 2018, Kendrick Lamar reçoit le prix Pulitzer de musique, une première pour un rappeur."},
   {"y":"scene","sc":"g_hero","p":{"i":"note","tags":["Raconter","S'exprimer"]},"k":"À retenir","big":"Une voix pour les quartiers","v":"À retenir : né dans le Bronx, le rap est devenu une culture mondiale et un art reconnu."}],
- keys:["Le rap naît dans les années 1970 dans le Bronx, à New York.","Le hip-hop a quatre piliers : rap, DJing, breakdance et graffiti.","En France, il s'impose dans les années 1990 avec IAM, NTM, MC Solaar.","C'est aujourd'hui le genre le plus écouté en streaming en France."],
+ keys:[["1973","Une fête de DJ Kool Herc, dans le Bronx, donne le départ."],["4 piliers","Rap, DJing, breakdance, graffiti."],["La langue en rythme","Rimes, images, jeux de sons : le texte fait la musique."],["À ne pas confondre","Rappeur : il écrit et interprète. Beatmaker : il compose la musique."]],
  ex:[
-  {t:"qcm",k:"lieux",q:"Dans quel quartier de New York le hip-hop est-il né ?",o:["Manhattan","Le Bronx","Brooklyn"],a:1,e:"Dans le Bronx, dans les années 1970."},
-  {t:"qcm",k:"mecanismes",q:"Lequel de ces éléments n'est pas un pilier du hip-hop ?",o:["Le graffiti","Le breakdance","L'opéra"],a:2,e:"Les quatre piliers : rap, DJing, breakdance et graffiti."},
-  {t:"vf",k:"dates",q:"Le premier grand tube du rap, « Rapper's Delight », date de 1979.",a:true,e:"Vrai, par le Sugarhill Gang."},
+  {t:"qcm",k:"lieux",q:"Dans quel quartier de New York le hip-hop est-il né ?",o:["Le Bronx","Harlem","Brooklyn"],a:0,e:"Dans le Bronx, dans les années 1970."},
+  {t:"qcm",k:"mecanismes",q:"Lequel de ces éléments n'est pas un pilier du hip-hop ?",o:["Le graffiti","Le slam","Le breakdance"],a:1,e:"Les quatre piliers : rap, DJing, breakdance et graffiti. Le slam est une scène de poésie, née à Chicago."},
+  {t:"vf",k:"dates",q:"Le premier grand tube du rap, « Rapper's Delight », date de 1979.",a:true,e:"Vrai : c'est un titre du Sugarhill Gang."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["MC","Celui qui rappe au micro"],["Sample","Extrait d'un ancien morceau"],["Flow","La façon de placer les mots sur le rythme"]],e:"Le vocabulaire du rap."},
   {t:"ordre",k:"ordre",q:"Remets dans l'ordre.",items:["Fêtes de quartier dans le Bronx","Rapper's Delight","Émission H.I.P. H.O.P. sur TF1","Breaking aux Jeux de Paris"],e:"1973, 1979, 1984, puis 2024."},
-  {t:"qcm",k:"personnages",q:"Lequel de ces groupes a marqué le rap français des années 1990 ?",o:["IAM","Daft Punk","Indochine"],a:0,e:"IAM, groupe marseillais, avec NTM et MC Solaar."},
-  {t:"trous",k:"vocabulaire",q:"Un artiste qui défend des idées dans ses textes est ___.",o:["engagé","engourdi","égaré"],a:0,e:"Engagé."},
+  {t:"qcm",k:"personnages",q:"Lequel de ces groupes a marqué le rap français des années 1990 ?",o:["Daft Punk","Mano Negra","IAM"],a:2,e:"IAM, groupe marseillais, avec NTM et MC Solaar."},
+  {t:"trous",k:"vocabulaire",q:"Un rappeur qui improvise ses paroles sur un beat fait un ___.",o:["sample","featuring","freestyle"],a:2,e:"Un freestyle : des paroles improvisées. Le sample, lui, est un extrait d'un ancien morceau."},
   {t:"qcm",k:"dates",q:"À quels Jeux olympiques le breaking a-t-il fait son entrée ?",o:["Tokyo 2021","Paris 2024","Los Angeles 2028"],a:1,e:"À Paris, en 2024."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Quel DJ est souvent considéré comme le père du hip-hop ?",o:["DJ Kool Herc","DJ Snake","David Guetta"],a:0,e:"DJ Kool Herc, avec ses fêtes de 1973 dans le Bronx."},
-  {t:"qcm",k:"personnages",q:"Qui présentait l'émission « H.I.P. H.O.P. » sur TF1 en 1984 ?",o:["Sidney","Michel Drucker","Jean-Pierre Foucault"],a:0,e:"Sidney, premier animateur noir d'une émission nationale en France."},
+  {t:"qcm",k:"personnages",q:"Quel DJ est souvent considéré comme le père du hip-hop ?",o:["DJ Kool Herc","Grandmaster Flash","DJ Premier"],a:0,e:"DJ Kool Herc, avec ses fêtes de 1973 dans le Bronx. Grandmaster Flash perfectionne ensuite l'art des platines."},
+  {t:"qcm",k:"personnages",q:"Qui présentait l'émission « H.I.P. H.O.P. » sur TF1 en 1984 ?",o:["Dee Nasty","Sidney","Olivier Cachin"],a:1,e:"Sidney, premier animateur noir d'une émission nationale en France. Olivier Cachin présentera plus tard « Rapline » sur M6."},
   {t:"vf",k:"mecanismes",q:"Avant Kendrick Lamar, le Pulitzer de musique n'avait jamais été attribué en dehors du classique et du jazz.",a:true,e:"Vrai : c'était une première en 2018."}
  ]},
 
@@ -1357,21 +1357,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_quote","p":{"t":"Les spectateurs auraient fui devant le train…","who":"Une légende jamais prouvée"},"k":"La Ciotat","big":"Une légende tenace","v":"On dit que le public aurait fui devant l'arrivée d'un train. C'est une légende, mais le choc était bien réel."},
   {"y":"scene","sc":"g_hero","p":{"i":"moon","tags":["Méliès","1902"]},"k":"La magie","big":"Le Voyage dans la Lune","v":"Ancien magicien, Georges Méliès invente les trucages et plante une fusée dans l'œil de la Lune."},
   {"y":"scene","sc":"g_hero","p":{"i":"film","tags":["Illusion","Spectacle"]},"k":"À retenir","big":"L'écriture du mouvement","v":"À retenir : le cinéma est une illusion devenue un art, né à Paris en 1895 grâce aux frères Lumière."}],
- keys:["Le cinéma repose sur l'illusion du mouvement : des images fixes qui défilent vite.","Les frères Lumière inventent le cinématographe en 1895.","Première séance publique payante : 28 décembre 1895, au Grand Café de Paris.","Méliès invente les effets spéciaux ; le parlant arrive en 1927."],
+ keys:[["28 décembre 1895","Première séance payante, au Grand Café, à Paris."],["24 images/seconde","Assez vite pour que le cerveau relie les photos."],["Du procédé à l'art","Méliès y met du rêve, des trucages et des histoires."],["À ne pas confondre","Travelling : la caméra se déplace. Zoom : elle reste en place, l'image grossit."]],
  ex:[
-  {t:"qcm",k:"personnages",q:"Qui a inventé le cinématographe ?",o:["Thomas Edison","Les frères Lumière","Georges Méliès"],a:1,e:"Auguste et Louis Lumière, en 1895."},
-  {t:"qcm",k:"dates",q:"Quand a eu lieu la première séance de cinéma publique et payante ?",o:["28 décembre 1895","14 juillet 1889","1er janvier 1900"],a:0,e:"Le 28 décembre 1895, à Paris."},
+  {t:"qcm",k:"personnages",q:"Qui a inventé le cinématographe ?",o:["Les frères Lumière","Thomas Edison","Georges Méliès"],a:0,e:"Auguste et Louis Lumière, en 1895."},
+  {t:"qcm",k:"dates",q:"Quand a eu lieu la première séance de cinéma publique et payante ?",o:["28 décembre 1885","28 décembre 1895","28 décembre 1905"],a:1,e:"Le 28 décembre 1895, à Paris."},
   {t:"vf",k:"mecanismes",q:"Les premiers films étaient parlants.",a:false,e:"Faux : ils étaient muets, souvent accompagnés par un pianiste."},
   {t:"paires",k:"personnages",q:"Associe chaque nom à son apport.",pairs:[["Lumière","Le cinématographe"],["Méliès","Les effets spéciaux"],["Edison","Le kinétoscope"]],e:"Trois pionniers du cinéma."},
   {t:"ordre",k:"ordre",q:"Remets dans l'ordre.",items:["Première séance des Lumière","Le Voyage dans la Lune","Le Chanteur de jazz, film parlant","Premier Festival de Cannes"],e:"1895, 1902, 1927, puis 1946."},
-  {t:"trous",k:"vocabulaire",q:"Des images fixes qui semblent bouger : c'est une ___.",o:["illusion","allusion","alliance"],a:0,e:"Une illusion."},
-  {t:"qcm",k:"lieux",q:"Dans quelle ville les frères Lumière travaillaient-ils ?",o:["Lyon","Marseille","Lille"],a:0,e:"À Lyon."},
-  {t:"qcm",k:"vocabulaire",q:"Que signifie littéralement « cinématographe » ?",o:["L'écriture du mouvement","La salle obscure","L'image en couleurs"],a:0,e:"Du grec « kinêma », mouvement, et « graphein », écrire."}
+  {t:"trous",k:"vocabulaire",q:"Les effets qui font disparaître un acteur à l'écran s'appellent des ___.",o:["cadrages","génériques","trucages"],a:2,e:"Des trucages, la spécialité de Méliès. Le cadrage, c'est ce que la caméra choisit de montrer."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville les frères Lumière travaillaient-ils ?",o:["Lyon","La Ciotat","Besançon"],a:0,e:"À Lyon. Ils sont nés à Besançon et ont filmé leur fameux train à La Ciotat."},
+  {t:"qcm",k:"vocabulaire",q:"Que signifie littéralement « cinématographe » ?",o:["L'écriture de la lumière","L'écriture du mouvement","Le théâtre des images"],a:1,e:"Du grec « kinêma », mouvement, et « graphein », écrire. Écrire avec la lumière, c'est la photographie."}
  ],
  expert:[
-  {t:"qcm",k:"lieux",q:"Sur quel boulevard parisien se trouvait le Grand Café de la première séance ?",o:["Le boulevard des Capucines","Le boulevard Saint-Germain","Le boulevard Haussmann"],a:0,e:"Boulevard des Capucines, dans le Salon indien du Grand Café."},
+  {t:"qcm",k:"lieux",q:"Sur quel boulevard parisien se trouvait le Grand Café de la première séance ?",o:["Le boulevard Saint-Germain","Le boulevard Haussmann","Le boulevard des Capucines"],a:2,e:"Boulevard des Capucines, dans le Salon indien du Grand Café."},
   {t:"vf",k:"mecanismes",q:"La panique des spectateurs face au train de La Ciotat est un fait historique bien documenté.",a:false,e:"Faux : c'est surtout une légende, largement exagérée."},
-  {t:"qcm",k:"personnages",q:"Quel métier exerçait Georges Méliès avant le cinéma ?",o:["Illusionniste","Photographe de guerre","Peintre"],a:0,e:"Il dirigeait le théâtre Robert-Houdin, consacré à la magie."}
+  {t:"qcm",k:"personnages",q:"Quel métier exerçait Georges Méliès avant le cinéma ?",o:["Photographe","Chimiste","Illusionniste"],a:2,e:"Il dirigeait le théâtre Robert-Houdin, consacré à la magie."}
  ]},
 
 {id:"socrate",dir:"passe",tags:["philo","histoire"],epochs:["antiquite"],full:true,
@@ -1403,19 +1403,19 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"scale","tags":["La ciguë","Respect des lois"]},"k":"Ses derniers instants","big":"Il refuse de fuir","v":"Il refuse de s'enfuir, par respect pour les lois d'Athènes, et boit la ciguë, un poison."},
   {"y":"scene","sc":"g_time","p":{"items":[["−470","Socrate"],["−387","Académie de Platon"],["−343","Aristote et Alexandre"]],"hl":0},"k":"Une chaîne de maîtres","big":"Trois générations","v":"Socrate forme Platon, qui fonde l'Académie. Platon forme Aristote, futur précepteur d'Alexandre le Grand."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Questionner","Douter","Penser par soi-même"],"i":"column"},"k":"À retenir","big":"L'art de questionner","v":"À retenir : questionner, douter, penser par soi-même. L'héritage de Socrate tient en ces trois gestes."}],
- keys:["Socrate (vers 470-399 av. J.-C.) philosophe à Athènes, sur l'agora.","Il n'a rien écrit : on le connaît surtout par Platon.","Sa méthode, la maïeutique, fait découvrir la vérité par des questions.","Condamné à mort en 399 av. J.-C., il boit la ciguë."],
+ keys:[["399 av. J.-C.","Athènes condamne Socrate, qui accepte la sentence."],["0 livre","Sans Platon, on ne saurait presque rien de lui."],["Questionner","Interroger l'autre jusqu'à ce qu'il pense par lui-même."],["À ne pas confondre","Dialectique : discuter pour chercher le vrai. Rhétorique : parler pour convaincre."]],
  ex:[
-  {t:"qcm",k:"personnages",q:"Grâce à qui connaît-on surtout Socrate ?",o:["Aristote","Platon","Homère"],a:1,e:"Son élève Platon, qui le met en scène dans ses dialogues."},
-  {t:"qcm",k:"vocabulaire",q:"Comment s'appelle la méthode de Socrate ?",o:["La maïeutique","La dialectique de Hegel","La rhétorique"],a:0,e:"La maïeutique, l'art de faire accoucher les esprits."},
+  {t:"qcm",k:"personnages",q:"Grâce à qui connaît-on surtout Socrate ?",o:["Platon","Aristote","Héraclite"],a:0,e:"Son élève Platon, qui le met en scène dans ses dialogues."},
+  {t:"qcm",k:"vocabulaire",q:"Comment s'appelle la méthode de Socrate ?",o:["La rhétorique","La scolastique","La maïeutique"],a:2,e:"La maïeutique, l'art de faire accoucher les esprits. La rhétorique, c'est l'art de convaincre."},
   {t:"vf",k:"mecanismes",q:"Socrate a écrit de nombreux livres de philosophie.",a:false,e:"Faux : il n'a rien écrit."},
-  {t:"qcm",k:"mecanismes",q:"Comment Socrate est-il mort ?",o:["Au combat","En buvant la ciguë","De vieillesse en exil"],a:1,e:"Condamné à mort, il boit la ciguë, un poison."},
+  {t:"qcm",k:"mecanismes",q:"Comment Socrate est-il mort ?",o:["Tué lors d'une bataille","En buvant un poison, la ciguë","De vieillesse, en exil"],a:1,e:"Condamné à mort, il boit la ciguë, un poison."},
   {t:"paires",k:"vocabulaire",q:"Associe chaque mot à sa définition.",pairs:[["Agora","Place publique"],["Maïeutique","Faire trouver par des questions"],["Philosophie","Amour de la sagesse"]],e:"Le vocabulaire grec de base."},
   {t:"ordre",k:"ordre",q:"Remets ces penseurs dans l'ordre chronologique.",items:["Socrate","Platon, son élève","Aristote, élève de Platon"],e:"Le maître, l'élève, puis l'élève de l'élève."},
-  {t:"trous",k:"vocabulaire",q:"« Philosophie » signifie « amour de la ___ ».",o:["sagesse","science","solitude"],a:0,e:"La sagesse."},
-  {t:"qcm",k:"lieux",q:"Dans quelle cité Socrate a-t-il vécu ?",o:["Sparte","Athènes","Rome"],a:1,e:"À Athènes."}
+  {t:"trous",k:"vocabulaire",q:"Feindre l'ignorance pour pousser l'autre à réfléchir, c'est l'___ socratique.",o:["ironie","éloquence","apologie"],a:0,e:"L'ironie socratique : faire semblant de ne rien savoir. L'éloquence était la spécialité des sophistes."},
+  {t:"qcm",k:"lieux",q:"Dans quelle cité Socrate a-t-il vécu ?",o:["Sparte","Athènes","Corinthe"],a:1,e:"À Athènes."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Quel était le métier de la mère de Socrate, qui inspire le nom de sa méthode ?",o:["Sage-femme","Tisserande","Prêtresse"],a:0,e:"Phénarète était sage-femme."},
+  {t:"qcm",k:"personnages",q:"Quel était le métier de la mère de Socrate, qui inspire le nom de sa méthode ?",o:["Tisserande","Prêtresse","Sage-femme"],a:2,e:"Phénarète était sage-femme."},
   {t:"qcm",k:"vocabulaire",q:"Comment appelle-t-on les philosophes grecs qui ont précédé Socrate ?",o:["Les présocratiques","Les sophistes","Les stoïciens"],a:0,e:"Les présocratiques, comme Thalès ou Héraclite."},
   {t:"vf",k:"mecanismes",q:"Les sophistes, contrairement à Socrate, faisaient payer leur enseignement.",a:true,e:"Vrai : ils enseignaient l'art de convaincre contre rémunération."}
  ]},
@@ -1449,21 +1449,21 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_time","p":{"items":[["−776","Premiers Jeux"],["393","Fin des Jeux"],["1896","Jeux modernes"],["2024","Jeux de Paris"]],"hl":0},"k":"À Olympie","big":"Des jeux pour Zeus","v":"Les Jeux olympiques naissent à Olympie en l'honneur de Zeus, en 776 avant notre ère selon la tradition. Coubertin les fait renaître en 1896."},
   {"y":"scene","sc":"g_cycle","p":{"items":["Talon d'Achille","Boîte de Pandore","Médusé","Panique"],"i":"book"},"k":"Dans notre langue","big":"Des expressions partout","v":"Talon d'Achille, boîte de Pandore, être médusé, la panique : ces mythes vivent encore dans nos mots."},
   {"y":"scene","sc":"g_hero","p":{"i":"bolt","tags":["Mythes","Langue"]},"k":"À retenir","big":"Une mythologie vivante","v":"À retenir : des dieux puissants et très humains, des héros, et des récits qui expliquent le monde, jusque dans notre vocabulaire."}],
- keys:["Douze grands dieux grecs vivaient sur le mont Olympe, avec Zeus pour roi.","Les Romains les ont repris sous d'autres noms : Jupiter, Vénus, Mars…","Héros et épopées : Ulysse, Héraclès, Achille, racontés par Homère.","Beaucoup d'expressions en viennent : talon d'Achille, boîte de Pandore, médusé."],
+ keys:[["776 av. J.-C.","Les premiers Jeux, à Olympie, selon la tradition."],["12 dieux","Une famille puissante et querelleuse, menée par Zeus."],["Des mythes en mots","Panique, médusé, narcissique : on parle grec sans le savoir."],["À ne pas confondre","Mythe : un récit sacré qui explique le monde. Légende : un récit embelli, au fond parfois vrai."]],
  ex:[
-  {t:"qcm",k:"personnages",q:"Qui est le roi des dieux de l'Olympe ?",o:["Poséidon","Zeus","Apollon"],a:1,e:"Zeus, maître du ciel et de la foudre."},
+  {t:"qcm",k:"personnages",q:"Qui est le roi des dieux de l'Olympe ?",o:["Zeus","Poséidon","Cronos"],a:0,e:"Zeus, maître du ciel et de la foudre. Cronos est son père, le Titan qu'il a renversé."},
   {t:"paires",k:"personnages",q:"Associe chaque dieu grec à son nom romain.",pairs:[["Zeus","Jupiter"],["Aphrodite","Vénus"],["Arès","Mars"],["Poséidon","Neptune"]],e:"Les Romains ont adopté les dieux grecs."},
   {t:"vf",k:"lieux",q:"Les Jeux olympiques antiques avaient lieu au sommet du mont Olympe.",a:false,e:"Faux : à Olympie, un sanctuaire de Zeus, loin du mont Olympe."},
-  {t:"qcm",k:"vocabulaire",q:"Que désigne le « talon d'Achille » ?",o:["Un point faible","Une course rapide","Une blessure de guerre"],a:0,e:"Achille était invincible, sauf au talon."},
-  {t:"qcm",k:"personnages",q:"Qui a volé le feu aux dieux pour le donner aux humains ?",o:["Prométhée","Hermès","Ulysse"],a:0,e:"Prométhée, puni par Zeus."},
+  {t:"qcm",k:"vocabulaire",q:"Que désigne le « talon d'Achille » ?",o:["Une force cachée","Un point faible","Une blessure ancienne"],a:1,e:"Achille était invincible, sauf au talon."},
+  {t:"qcm",k:"personnages",q:"Qui a volé le feu aux dieux pour le donner aux humains ?",o:["Hermès","Atlas","Prométhée"],a:2,e:"Prométhée, puni par Zeus."},
   {t:"ordre",k:"ordre",q:"Remets l'histoire d'Ulysse dans l'ordre.",items:["La guerre de Troie","Le cheval de Troie","Le long voyage de retour","Le retour à Ithaque"],e:"La guerre, la ruse du cheval, dix ans d'errance, puis le retour."},
-  {t:"trous",k:"vocabulaire",q:"Figé par la surprise, on est ___.",o:["médusé","méfiant","musclé"],a:0,e:"Médusé, comme face au regard de Méduse."},
-  {t:"qcm",k:"personnages",q:"À quel poète attribue-t-on l'Iliade et l'Odyssée ?",o:["Homère","Virgile","Sophocle"],a:0,e:"À Homère."}
+  {t:"trous",k:"vocabulaire",q:"Le long poème qui raconte le retour d'Ulysse s'appelle l'___.",o:["Odyssée","Iliade","Énéide"],a:0,e:"L'Odyssée. L'Iliade se passe pendant la guerre de Troie, et l'Énéide est romaine."},
+  {t:"qcm",k:"personnages",q:"À quel poète attribue-t-on l'Iliade et l'Odyssée ?",o:["Virgile","Homère","Sophocle"],a:1,e:"À Homère. Virgile est un poète romain, Sophocle un auteur de tragédies."}
  ],
  expert:[
-  {t:"qcm",k:"vocabulaire",q:"D'où vient le mot « atlas » pour un recueil de cartes ?",o:["Du Titan Atlas, condamné à porter le ciel","D'une ville grecque","D'un cartographe nommé Atlas"],a:0,e:"Le Titan Atlas porte la voûte céleste sur ses épaules."},
+  {t:"qcm",k:"vocabulaire",q:"D'où vient le mot « atlas » pour un recueil de cartes ?",o:["Des monts Atlas, au nord de l'Afrique","De l'Atlantide, l'île engloutie","Du Titan Atlas, condamné à porter le ciel"],a:2,e:"Le Titan Atlas porte la voûte céleste sur ses épaules."},
   {t:"qcm",k:"mecanismes",q:"Qu'est-il resté au fond de la jarre de Pandore ?",o:["L'espérance","La sagesse","Le feu"],a:0,e:"L'espérance, selon le poète Hésiode."},
-  {t:"vf",k:"dates",q:"Ulysse met dix ans à rentrer chez lui, après une guerre de Troie qui a elle-même duré dix ans.",a:true,e:"Vrai, selon les récits homériques."}
+  {t:"vf",k:"dates",q:"Ulysse met dix ans à rentrer chez lui, après une guerre de Troie qui a elle-même duré dix ans.",a:true,e:"Vrai : c'est ce que racontent les récits attribués à Homère."}
  ]}
 );
 
