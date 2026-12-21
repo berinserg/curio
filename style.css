@@ -993,7 +993,7 @@ details.fx-cl>:not(summary){animation:fxHide .17s ease forwards}
 .lsn,.sheet.cardview{overscroll-behavior-y:contain}
 /* Appuis : les boutons s'enfoncent un peu puis reviennent en douceur */
 :where(button,summary){transition:scale .22s var(--fx-e),background-color .2s,color .2s,border-color .2s,opacity .2s}
-:where(button:not(:disabled),summary):not(.fab,.add button,.chip,.tabs button,.nav button,.x,.qc,.seg button,.pbtn,.fromb,.opt,.optc,.ccard,.cslot,.tbtn,.pt,.merow,.avb,.tile,.dirc,.qc2,.accb):active{scale:.97;transition-duration:.08s}
+:where(button:not(:disabled),summary):not(.fab,.add button,.chip,.tabs button,.nav button,.x,.qc,.seg button,.pbtn,.fromb,.opt,.optc,.ccard,.cslot,.tbtn,.pt,.merow,.avb,.tile,.dirc,.qc2,.accb,.go,.tz):active{scale:.97;transition-duration:.08s}
 @media (prefers-reduced-motion:reduce){html body .sheet,html body .cel,html body .sheet>.card,.enter,details.fx-op[open]>:not(summary){animation:none!important}html body .fx-out{animation:fxFadeOut .12s linear forwards!important}}
 /* Voile du haut : rien de l'app ne se voit sous l'heure.
    Sur iPhone, la zone de l'heure est peinte par iOS avec la couleur de fond de .veil :
