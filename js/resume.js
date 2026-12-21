@@ -6,7 +6,7 @@ function explainCardHTML(l){const s=S.summaries[l.id];
 function openExplain(l,after){
  const el=document.createElement("div");el.className="lsn";el.style.zIndex=45;el.setAttribute("style",dirStyle(l.dir)+";z-index:45");el.classList.add("dcol");document.body.appendChild(el);
  const prev=S.summaries[l.id]||{};let P=(prev.p||["","",""]).slice(),cmp=false;const hint=[0,0,0];
- const HINT=[l.hook,(l.tell||[])[0]||"",(l.keys||[])[0]||""];
+ const HINT=[l.hook,(l.tell||[])[0]||"",keyText((l.keys||[])[0]||"")];
  const wc=s=>s.trim().split(/\s+/).filter(Boolean).length,clean=s=>{s=s.trim().replace(/^[,\s]+/,"");return s?s+(/[.!?…]$/.test(s)?"":"."):""};
  const full=()=>STARTS.map((s,i)=>clean(P[i])?s[0]+" "+clean(P[i]):"").filter(Boolean).join(" ");
  const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");

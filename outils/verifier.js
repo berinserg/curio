@@ -45,7 +45,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
  if(isStr(l.hook)&&l.hook.length>110)warn(id,"accroche longue ("+l.hook.length+" caractères, idéal ≤ 90)");
  if(!arr(l.read,5)||l.read.length>6)err(id,"read : 5 ou 6 parties [titre, texte]");else if(l.read.length<6)warn(id,"NIVEAU : 6 parties de lecture attendues (référence Gutenberg)");else l.read.forEach((r,i)=>{if(!arr(r,2)||!isStr(r[0])||!isStr(r[1]))err(id,"read["+i+"] doit être [\"Titre\",\"Texte\"]");else if(r[1].length<200)warn(id,"read["+i+"] court ("+r[1].length+" caractères)")});
  {const rd=(l.read||[]).reduce((a,r)=>a+((r&&r[1])||"").length,0);if(rd&&rd<1900)warn(id,"NIVEAU : lecture courte ("+rd+" caractères, environ 2 200 attendus)")}
- if(!arr(l.keys,4))err(id,"keys : 4 points clés");
+ if(!arr(l.keys,4))err(id,"keys : 4 points clés");else if(l.keys.some(Array.isArray)){if(l.keys.length!==4||!l.keys.every(k=>Array.isArray(k)&&k.length===2&&isStr(k[0])&&isStr(k[1])))err(id,"keys : fiche mémo = 4 lignes [\"repère\",\"texte\"]");else{if(l.keys[3][0]!=="À ne pas confondre")err(id,"keys : la 4e ligne doit être « À ne pas confondre »");l.keys.forEach(k=>{if(k[0].length>20)warn(id,"keys : repère long « "+k[0]+" » (≤ 20)");if(k[1].length>95)warn(id,"keys : texte long « "+k[1].slice(0,30)+"… » (≤ 95)")})}}else warn(id,"keys : ancien format, à convertir en fiche mémo");
  if(!arr(l.words,3))err(id,"words : 3 mots [\"Mot\",\"Définition\"]");else l.words.forEach((w,i)=>{if(!arr(w,2))err(id,"words["+i+"] doit être [\"Mot\",\"Définition\"]")});
  /* Mots expliqués : gloss:[["forme exacte dans le texte","Définition simple.","Ce que ça veut dire dans la leçon."]] (2 à 5) */
  {const G=l.gloss||vm.runInContext("typeof GLOSS==='undefined'?{}:GLOSS",ctx)[id];

@@ -9,6 +9,20 @@ function pickExercises(l,n,excl){
  const es=shuffle(easy);return [...es.slice(0,2),...shuffle(hard),...es.slice(2)];
 }
 function trackSkill(k,ok){S.skills[k]=S.skills[k]||[0,0];S.skills[k][1]++;if(ok)S.skills[k][0]++}
+/* Verdict adapté au degré réel de réussite : « Presque » seulement quand il ne manque qu'un rien */
+function fbHead(x,st){
+ if(x.t==="paires"){const n=st.errs||0;return !n?"Bravo, sans erreur !":n===1?"Bien joué, une seule erreur.":n===2?"Presque : une erreur de trop.":"À revoir : "+n+" erreurs."}
+ if(st.ok)return "Bonne réponse.";
+ if(x.t==="ordre"){const t=x.items.length,n=st.sel.filter((it,i)=>x.items[i]===it).length;return n===t-2?"Presque : deux éléments inversés.":n?n+" sur "+t+(n>1?" bien placés.":" bien placé."):"Ce n'est pas le bon ordre."}
+ return "Ce n'est pas ça."}
+/* Rappel de la bonne réponse, sauf si l'explication la donne déjà */
+function fbGood(x,st){if(st.ok||!["qcm","trous","vf"].includes(x.t))return "";
+ const g=x.t==="vf"?(x.a?"vrai":"faux"):x.o[x.a],n=s=>s.toLowerCase().replace(/[«»"]/g,"").trim();
+ return n(x.e).includes(n(g))?"":"La bonne réponse : « "+g+" ». "}
+/* À retenir : fiche mémo [["repère","texte court"],…], la dernière ligne « À ne pas confondre ».
+   Les leçons pas encore converties gardent leurs 4 phrases. */
+const keyText=k=>Array.isArray(k)?k[0]+" : "+k[1]:k;
+function keysHTML(l,sm){return Array.isArray(l.keys[0])?'<div class="memo'+(sm?" sm":"")+'">'+l.keys.map((k,i)=>'<div class="'+(i===l.keys.length-1?"mx":"mk")+'"><b>'+esc(k[0])+'</b><span>'+esc(k[1])+'</span></div>').join("")+'</div>':'<ul class="keys"'+(sm?' style="margin-top:6px"':'')+'>'+l.keys.map(k=>'<li'+(sm?' style="font-size:15px"':'')+'>'+esc(k)+'</li>').join("")+'</ul>'}
 /* Un exercice : rendu + correction. cb(ok) à la validation */
 function exHTML(x,st){
  let h='<div class="eyb">'+({qcm:"Question",vf:"Vrai ou faux ?",ordre:"Remets dans l'ordre",paires:"Associe",trous:"Complète la phrase"}[x.t])+'</div>';
@@ -25,7 +39,7 @@ function exHTML(x,st){
    return '<button class="pt'+(mt?" m":"")+(sel?" sel":"")+(bad?" bad":"")+(hit?" hit":"")+'" data-p'+side+'="'+esc(v)+'"'+(mt?" disabled":"")+'>'+esc(v)+(mt?'<span class="pk">'+ic("check",14)+'</span>':'')+'</button>'};
   if(done)h+='<div class="pdone">'+x.pairs.map(p=>'<div class="pd"><span>'+esc(p[0])+'</span>'+ic("right",16)+'<span>'+esc(p[1])+'</span></div>').join("")+'</div>';
   else h+='<div class="ld">Touche un élément de chaque colonne pour les relier.</div><div class="pairs2"><div class="pc">'+st.lefts.map(v=>tile("l",v)).join("")+'</div><div class="pc">'+st.rights.map(v=>tile("r",v)).join("")+'</div></div><div class="pprog">'+dL.length+' / '+x.pairs.length+' paires reliées'+(st.errs?' · '+st.errs+' erreur'+(st.errs>1?"s":""):"")+'</div>'}
- if(done)h+='<div class="fb"><b class="'+(st.ok?"ok":"bad")+'">'+(x.t==="paires"?(!st.errs?"Bravo, sans erreur !":st.ok?"Bien joué, une seule erreur.":"Terminé, avec "+st.errs+" erreurs."):st.ok?"Bonne réponse.":"Pas tout à fait.")+'</b> '+esc(x.e)+'</div>';
+ if(done)h+='<div class="fb"><b class="'+(st.ok?"ok":"bad")+'">'+esc(fbHead(x,st))+'</b> '+esc(fbGood(x,st)+x.e)+'</div>';
  return h;
 }
 function exState(x){return x.t==="ordre"?{items:shuffle(x.items),sel:[]}:x.t==="paires"?{lefts:shuffle(x.pairs.map(p=>p[0])),rights:shuffle(x.pairs.map(p=>p[1])),m:{},errs:0}:{}}
@@ -81,7 +95,7 @@ function openLesson(l,mode){
    (l.today?'<div class="card box"><h2>Et aujourd\'hui ?</h2><p>'+gt(l.today)+'</p></div>':'')+
    (S.profile.level!=="decouverte"&&l.more?'<div class="card box"><h2>Pour aller plus loin</h2><p>'+gt(l.more)+'</p></div>':'')+'<button class="pbtn" id="nx">'+ic("play",18)+'Voir la vidéo</button>'}
   if(k==="video"){h='<div class="eyb">Vidéo · '+l.story.length+' plans</div><div class="story" id="st" style="background:radial-gradient(90% 70% at 15% 5%,var(--dbg2),transparent 70%),radial-gradient(80% 60% at 95% 95%,var(--dbg1),transparent 70%),#0b0b0d"><i class="bgb a"></i><i class="bgb b"></i><div class="bars">'+l.story.map(()=>'<i><b></b></i>').join("")+'</div><div id="pl"></div><button class="tz l" id="pv" aria-label="Plan précédent"></button><button class="tz r" id="fw" aria-label="Plan suivant"></button><div class="ctl"><button id="pp">'+ic("pause",16)+'Pause</button><button id="vo">'+ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence")+'</button></div>'+(vid.started?"":'<button class="go" id="gv"><i>'+ic("play",30)+'</i>Lancer la vidéo</button>')+'</div><div class="mut" style="text-align:center;margin-top:10px">Touche à droite pour avancer, à gauche pour revenir.</div><button class="pbtn" id="nx">L\'essentiel à retenir</button>'}
-  if(k==="keys")h='<div class="eyb">À retenir</div><h1 class="ltitle">'+esc(l.title)+'</h1><div class="card" style="margin-top:12px"><ul class="keys">'+l.keys.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div><button class="pbtn" id="nx">'+(l.word?ic("book",18)+'Le mot du jour':ic("pen",18)+'Faire les '+xs.length+' exercices')+'</button>';
+  if(k==="keys")h='<div class="eyb">À retenir</div><h1 class="ltitle">'+esc(l.title)+'</h1><div class="card" style="margin-top:12px">'+keysHTML(l)+'</div><button class="pbtn" id="nx">'+(l.word?ic("book",18)+'Le mot du jour':ic("pen",18)+'Faire les '+xs.length+' exercices')+'</button>';
   if(k==="word"){const w=l.word;h='<div class="eyb">Le mot du jour</div><div class="card wcard"><div class="ww" style="font-size:'+Math.min(40,Math.floor(500/Math.max(8,w.w.length)))+'px">'+esc(w.w)+'</div><div class="mut">'+esc(w.nat)+'</div><p class="wd">'+esc(w.def)+'</p><div class="wx">« '+esc(w.ex)+' »</div><div class="chips" style="gap:6px;margin-top:14px"><span class="mut" style="align-self:center">Synonymes :</span>'+w.syn.map(x=>'<span class="tag" style="text-transform:none;letter-spacing:0;font-size:13px;font-weight:600">'+esc(x)+'</span>').join("")+'</div></div><p class="mut" style="font-size:14px;text-align:center">Il rejoint ton carnet de mots, et tu vas l\'employer dans un exercice.</p><button class="pbtn" id="nx">'+ic("pen",18)+'Faire les '+xs.length+' exercices</button>'}
   if(k==="ex"){const x=xs[xi];h='<div class="eyb">Exercice '+(xi+1)+' sur '+xs.length+(x.word?' · le mot du jour':'')+'</div><div class="bar" style="margin:4px 0 16px"><i style="width:'+(xi/xs.length*100)+'%"></i></div><div id="exb">'+exHTML(x,xst)+'</div>'+(xst.done?'<button class="pbtn" id="nx">'+(xi<xs.length-1?"Exercice suivant":"Voir mon résultat")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,xst)?"":" disabled")+'>Valider</button>':'')}
   if(k==="lang")h=langView(LG);
@@ -90,7 +104,7 @@ function openLesson(l,mode){
     if(mode==="daily"){if(ok){const rv=S.path[S.pos]!==l.id,pr=S.results[l.id];S.results[l.id]=rv&&pr?Object.assign({},pr,{date:today(),score:Math.max(pr.score,sc),total:tot,ok:true}):{date:today(),score:sc,total:tot,ok:true};S.week.days.push(rv?{id:l.id,date:today(),rev:true}:{id:l.id,date:today()});logDay();if(!rv)S.pos++;save();checkBadges(true);
       msg=days().length>=6?"6 séances d'affilée ! Ton grand test et ton bilan t'attendent "+(S.settings.demo?"maintenant.":"demain, "+dayLong(addD(today(),1))+"."):"Séance "+days().length+" sur 6 validée. À demain pour la suite."}
      else msg="Il faut au moins "+need+" bonnes réponses sur "+tot+" pour valider la journée. Revois l'essentiel et réessaie : ta série n'est pas perdue."}
-    else if(mode==="review"){if(ok){S.review=S.review.filter(i=>i!==l.id);if(S.results[l.id])S.results[l.id].perfect=true;save();msg="Leçon consolidée : elle sort de ta liste « À revoir »."}else msg="Presque ! Il faut un sans-faute pour valider une révision."}
+    else if(mode==="review"){if(ok){S.review=S.review.filter(i=>i!==l.id);if(S.results[l.id])S.results[l.id].perfect=true;save();msg="Leçon consolidée : elle sort de ta liste « À revoir »."}else msg=(tot-sc===1?"Presque : une seule erreur. ":"Pas encore acquis. ")+"Il faut un sans-faute pour valider une révision."}
     else msg="Séance de révision terminée (elle ne compte pas dans ta série).";
     let xp=0;if(mode==="daily"&&ok){xp=10+sc*2;addDomXP(l,xp)}else if(mode!=="daily")xp=sc;addXP(xp);
     if(ok){snd("done");if(mode==="daily")setTimeout(confetti,150)}
