@@ -54,7 +54,7 @@ function renderOb(){
   S.onboarded=true;ob=null;save();tab="today";shell();toast(edit?"Parcours mis à jour":"Bienvenue dans Curio")};
 }
 /* ---------- Accueil : 3 écrans plus explicites ---------- */
-const TEMPS={"5":["2 min","option","2 min","1 min"],"10":["3 min","2 min","3 min","2 min"],"15":["4 min","3 min","5 min","3 min"]};
+const TEMPS={"5":["option","2 min","2 min","1 min"],"10":["2 min","3 min","3 min","2 min"],"15":["3 min","4 min","5 min","3 min"]};
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-imin]");if(!b||!ob)return;ob.p.minutes=b.dataset.imin;const t=TEMPS[ob.p.minutes];document.querySelectorAll("[data-imin]").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".ia2n").forEach((n,i)=>{n.textContent=t[i];n.classList.remove("pop");void n.offsetWidth;n.classList.add("pop")});snd("tap")});
 DIRI.passe="temple";
 DIRI.present="globe2";

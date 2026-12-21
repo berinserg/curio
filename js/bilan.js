@@ -1,18 +1,28 @@
 /* Curio · Jour 7 : grand test et bilan */
+/* Test en pause : gardé à part de curio-v1, repris à la même question */
+const BILK="curio-v1-bilan";
+const bilKey=()=>S.week.n+"|"+days().map(d=>d.id+d.date).join();
+function bilGet(){try{const r=JSON.parse(localStorage.getItem(BILK));return r&&r.k===bilKey()&&r.xs&&r.xs.length&&r.xs.every(x=>L[x.lid])?r:null}catch(e){return null}}
+function bilClear(){try{localStorage.removeItem(BILK)}catch(e){}}
 function openBilan(){COMBO=0;
  const ids=days().map(d=>d.id),wds=Object.entries(S.words).sort((a,b)=>(b[1].ko-b[1].ok)-(a[1].ko-a[1].ok)).slice(0,2),per=wds.length?[3,2,2,2,2,2]:[3,3,3,2,2,2];
  const wx=wds.map(([w,d])=>{const l0=L[d.lid];if(l0&&l0.word&&l0.word.w===w)return Object.assign({lid:d.lid},wordEx(l0));return null}).filter(Boolean);
- const xs=shuffle(ids.flatMap((id,i)=>pickExercises(L[id],Math.min(per[i],L[id].ex.length)).map(e=>Object.assign({lid:id},e))).concat(wx));
+ const RS=bilGet(),uid=[...new Set(ids)],all=RS?[]:ids.flatMap((id,i)=>pickExercises(L[id],Math.min(per[i],L[id].ex.length)).map(e=>Object.assign({lid:id},e))).concat(wx).filter((x,i,a)=>a.findIndex(y=>y.lid===x.lid&&y.q===x.q)===i);
+ /* Leçon par leçon, dans l'ordre de la semaine ; les mots d'une autre semaine passent en dernier */
+ const xs=RS?RS.xs:uid.flatMap(id=>all.filter(x=>x.lid===id)).concat(all.filter(x=>!uid.includes(x.lid)));
+ const grp=x=>uid.includes(x.lid)?x.lid:"mots",G=[...new Set(xs.map(grp))];
+ const segs=()=>'<div class="stepper bseg">'+G.map(g=>{const a=xs.map((x,i)=>i).filter(i=>grp(xs[i])===g),n=a.filter(i=>i<xi||i===xi&&xst.done).length;return '<i class="'+(g===grp(xs[xi])?"cur":"")+'" style="'+(L[g]?dirStyle(L[g].dir):"")+'"><b style="width:'+n/a.length*100+'%"></b></i>'}).join("")+'</div>';
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
- let xi=0,xst=exState(xs[0]);const res=[];
+ let xi=RS?RS.xi:0,xst=RS?RS.xst:exState(xs[0]);const res=RS?RS.res:[];if(RS)COMBO=RS.combo||0;
+ const keep=()=>{try{localStorage.setItem(BILK,JSON.stringify({k:bilKey(),xs,xi,xst,res,combo:COMBO}))}catch(e){}};
  const close=()=>{el.remove();render()},wxH=()=>{const x=S.xweek;return x&&x.n===S.week.n?'<div class="xmeta"><span>Défi relevé : '+x.sc+' / '+x.tot+'</span></div>':'<button class="fromb" id="wxp">Relever le défi</button>'},
   /* Rattrapage : une seule carte au choix parmi les défis ratés de la semaine */
   rtH=()=>{const r=S.xretry,hd='<div class="xpert">Rattrapage</div>';if(r&&r.n===S.week.n&&L[r.id])return hd+'<h2 style="margin-top:8px">'+esc(L[r.id].title)+'</h2><p class="mut" style="font-size:14.5px;margin:6px 0 0">'+(r.sc>=r.tot?"Sans-faute : ta carte est maintenant "+RAR[rarityOf(r.id)].n+".":"Ta carte garde son rang : "+RAR[Math.max(0,rarityOf(r.id))].n+".")+'</p><div class="xmeta"><span>Rattrapage : '+r.sc+' / '+r.tot+'</span></div>';
    const c=[...new Set(ids)].filter(canRetry);return c.length?hd+'<h2 style="margin-top:8px">'+(c.length>1?"Sauve une de tes cartes":"Sauve ta carte")+'</h2><p class="mut" style="font-size:14.5px;margin:6px 0 4px">'+(c.length>1?"Choisis un seul défi raté cette semaine. ":"Une dernière chance pour ton défi raté. ")+'Réponds juste aux 3 questions et la carte devient Épique.</p><div class="rtl">'+c.map(id=>'<button data-rt="'+id+'">'+holoCard(L[id],rarityOf(id),"xs")+'<span><b>'+esc(L[id].title)+'</b><small>Défi : '+S.expert[id].sc+' / '+S.expert[id].tot+'</small></span>'+ic("right",16)+'</button>').join("")+'</div><div class="xmeta"><span>Un seul rattrapage par semaine</span><span>Sans points</span></div>':""};
  function draw(){
-  let h;
+  let h;keep();
   if(xi<xs.length){const x=xs[xi];
-   h='<div class="lh"><button class="x" id="cl" aria-label="Fermer">'+ic("x",18)+'</button><div class="stepper"><i class="on" style="flex:'+(xi+.01)+'"></i><i style="flex:'+(xs.length-xi)+'"></i></div></div><div class="eyb">Grand test · '+(xi+1)+' sur '+xs.length+' · '+esc(L[x.lid].title)+'</div><div id="exb">'+exHTML(x,xst)+'</div>'+(xst.done?'<button class="pbtn" id="nx">'+(xi<xs.length-1?"Suivant":"Voir mon bilan")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,xst)?"":" disabled")+'>Valider</button>':'');
+   h='<div class="lh"><button class="x" id="cl" aria-label="Fermer">'+ic("x",18)+'</button>'+segs()+'</div><div class="eyb">'+(L[grp(x)]?'Leçon '+(G.indexOf(grp(x))+1)+' sur '+uid.length:'Ton carnet de mots')+' · question '+(xi+1)+' sur '+xs.length+'</div><div class="bttl">'+esc(L[x.lid].title)+'</div><div id="exb">'+exHTML(x,xst)+'</div>'+(xst.done?'<button class="pbtn" id="nx">'+(xi<xs.length-1?"Suivant":"Voir mon bilan")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,xst)?"":" disabled")+'>Valider</button>':'');
   } else {
    const pl={},pk={};xs.forEach((x,i)=>{pl[x.lid]=pl[x.lid]||[0,0];pl[x.lid][1]++;if(res[i])pl[x.lid][0]++;pk[x.k]=pk[x.k]||[0,0];pk[x.k][1]++;if(res[i])pk[x.k][0]++});
    const sc=res.filter(Boolean).length,r=sc/xs.length;
@@ -33,14 +43,14 @@ function openBilan(){COMBO=0;
    const wxp=el.querySelector("#wxp");if(wxp)wxp.onclick=()=>openExpert(shuffle(ids.flatMap(id=>L[id].expert||[])).slice(0,5),"Défi expert de la semaine",null,()=>{if(S.xweek&&S.xweek.n===S.week.n)el.querySelector("#wxb").innerHTML=wxH()});
    const rtBind=()=>el.querySelectorAll("[data-rt]").forEach(b=>b.onclick=()=>openExpert(L[b.dataset.rt].expert,"Rattrapage",b.dataset.rt,()=>{el.querySelector("#rtb").innerHTML=rtH();rtBind()},true));rtBind();
    el.querySelector("#fin").onclick=()=>{S.bilans.push({week:S.week.n,date:today(),score:sc,total:xs.length});logDay();S.review=[...new Set([...S.review,...weak])];
-    S.boost={};weakK.forEach(k=>S.boost[k]=1.5);S.week={n:S.week.n+1,days:[]};addXP(30+sc*2);save();close();snd("done");confetti();toast("Semaine "+S.week.n+" : c'est parti !")};
+    S.boost={};weakK.forEach(k=>S.boost[k]=1.5);S.week={n:S.week.n+1,days:[]};addXP(30+sc*2);save();bilClear();close();snd("done");confetti();toast("Semaine "+S.week.n+" : c'est parti !")};
    return}
   el.innerHTML='<div class="lw"><div class="enter">'+h+'</div></div>';
-  el.querySelector("#cl").onclick=()=>ask("Quitter le grand test ?","Tu pourras le recommencer depuis le début.","Quitter").then(y=>{if(y)close()});
+  el.querySelector("#cl").onclick=()=>ask("Quitter le grand test ?","Ton test est gardé : tu reprendras à cette question.","Quitter").then(y=>{if(y)close()});
   const x=xs[xi];const fin=()=>{scoreEx(x,xst,res);const y=el.scrollTop;draw();el.scrollTop=y};
   exBind(el.querySelector("#exb"),x,xst,auto=>{if(auto&&!xst.done&&exReady(x,xst))fin();else{const y=el.scrollTop;draw();el.scrollTop=y}});
   const v=el.querySelector("#val");if(v)v.onclick=fin;
-  const nx=el.querySelector("#nx");if(nx)nx.onclick=()=>{xi++;if(xi<xs.length)xst=exState(xs[xi]);draw();el.scrollTop=0};
+  const nx=el.querySelector("#nx");if(nx)nx.onclick=()=>{xi++;if(xi<xs.length)xst=exState(xs[xi]);draw();el.scrollTop=0;hold(el)};
  }
  draw();
 }

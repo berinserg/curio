@@ -8,19 +8,27 @@ function planHTML(p){
  if(p.y==="timeline")return k+'<div class="tl">'+p.items.map((it,i)=>'<div class="te2 ap" style="animation-delay:'+(i*.5)+'s"><b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span></div>').join("")+'</div>';
  return k+'<div class="hg ap"'+(p.y==="number"&&/^\d+$/.test(p.big)?' data-count="'+p.big+'"':'')+'>'+esc(p.big)+'</div><div class="cp ap" style="animation-delay:.25s">'+esc(p.cap||"")+'</div>';
 }
+/* Durée d'un plan, et de la vidéo entière (minutes) */
+const planMs=p=>Math.max(9000,(p.v||"").split(/\s+/).length*560+4200),vidMin=l=>Math.max(1,Math.round(l.story.reduce((a,p)=>a+planMs(p),0)/60000));
+/* « À ton avis ? » : ask:["Question",["A","B","C"],bonne] sur une scène ; la question passe avant, la scène donne la réponse. Sans points. */
+function askHTML(a){return '<div class="kk">À ton avis ?</div><div class="askq">'+esc(a[0])+'</div>'+a[1].map((o,i)=>'<button class="asko" data-ask="'+i+'">'+esc(o)+'</button>').join("")+'<div class="askr" aria-live="polite">Devine, la suite te répond.</div>'}
 function subHTML(t){let pos=0;return '<div class="sub">'+String(t||"").split(/(\s+)/).map(w=>{const st=pos;pos+=w.length;return /\S/.test(w)?'<span data-c="'+st+'">'+esc(w)+'</span>':w}).join("")+'</div>'}
 function video(el,l,vid){
  const bars=[...el.querySelectorAll(".story .bars b")],pl=el.querySelector("#pl");
- let ticker=0;
+ let ticker=0;const st=el.querySelector(".story");vid.asked=vid.asked||{};
  const show=()=>{clearTimeout(vid.t);clearInterval(ticker);setScc(l.dir);const p=l.story[vid.i];
   pl.querySelectorAll(".pl").forEach(o=>{o.classList.remove("in");o.classList.add("out");setTimeout(()=>o.remove(),460)});
-  const n=document.createElement("div");n.className="pl in"+(p.y==="scene"?" scn":"");n.innerHTML=planHTML(p);pl.appendChild(n);
-  bars.forEach((b,j)=>{b.style.transition="none";b.style.width=j<vid.i?"100%":"0%"});
+  const n=document.createElement("div"),q=vid.started&&p.ask&&!vid.asked[vid.i];n.className="pl in"+(q?" ask":p.y==="scene"?" scn":"");n.innerHTML=q?askHTML(p.ask):planHTML(p);pl.appendChild(n);
+  bars.forEach((b,j)=>{b.style.transition="none";b.style.width=j<vid.i?"100%":"0%"});st.classList.toggle("asking",!!q);
+  if(q){n.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{if(vid.asked[vid.i])return;const ok=+b.dataset.ask===p.ask[2],i=vid.i;vid.asked[i]=true;
+    n.querySelectorAll("[data-ask]").forEach((o,j)=>{o.disabled=true;if(j===p.ask[2])o.classList.add("okk");else if(o===b)o.classList.add("ko")});
+    n.querySelector(".askr").textContent=ok?"Bien vu ! Voyons pourquoi.":"Eh non ! Voyons pourquoi.";snd(ok?"ok":"tap");
+    vid.t=setTimeout(()=>{if(vid.i===i&&el.isConnected&&n.isConnected){if(!vid.on){vid.on=true;musicStart(l.dir)}show();upd()}},1500)});return}
   const c=n.querySelector("[data-count]");if(c){const to=+c.dataset.count,t0=performance.now(),fmt=v=>v.toLocaleString("fr-FR");const f=t=>{const r=Math.min(1,(t-t0)/1400);c.textContent=(c.dataset.pre||"")+fmt(Math.round(to*(1-Math.pow(1-r,3))))+(c.dataset.suf||"");if(r<1&&c.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
   const words=[...n.querySelectorAll(".sub span")];
   const light=i=>words.forEach((w,j)=>w.classList.toggle("on",j<=i));
   if(!vid.on){light(words.length);return}
-  const dur=Math.max(9000,(p.v||"").split(/\s+/).length*560+4200);
+  const dur=planMs(p);
   const b=bars[vid.i];void b.offsetWidth;b.style.transition="width "+dur+"ms linear";b.style.width="100%";
   const t0=performance.now();
   if(words.length)ticker=setInterval(()=>light(Math.floor((performance.now()-t0-700)/(dur-4200)*words.length)),110);
@@ -32,7 +40,7 @@ function video(el,l,vid){
  const g=el.querySelector("#gv");if(g)g.onclick=start;
  el.querySelector("#fw").onclick=()=>{if(!vid.started)return start();if(vid.i<l.story.length-1){vid.i++;show()}};
  el.querySelector("#pv").onclick=()=>{if(!vid.started)return start();if(vid.i>0){vid.i--;show()}};
- el.querySelector("#pp").onclick=()=>{if(!vid.started)return start();if(vid.on){stopAll();bars[vid.i].style.transition="none"}else{if(vid.i>=l.story.length-1&&bars[vid.i].style.width==="100%")vid.i=0;vid.on=true;musicStart(l.dir);show()}upd()};
+ el.querySelector("#pp").onclick=()=>{if(!vid.started)return start();if(vid.on){stopAll();bars[vid.i].style.transition="none"}else{if(vid.i>=l.story.length-1&&bars[vid.i].style.width==="100%"){vid.i=0;vid.asked={}}vid.on=true;musicStart(l.dir);show()}upd()};
  el.querySelector("#vo").onclick=()=>{S.settings.music=!S.settings.music;save();const vo=el.querySelector("#vo");vo.innerHTML=ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence");if(S.settings.music&&vid.on)musicStart(l.dir);else musicStop()};
  show();upd();
 }

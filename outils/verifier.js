@@ -68,6 +68,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
    ["k","big","v"].forEach(k=>{if(!isStr(s[k]))err(id,at+"."+k+" manquant")});
    if(isStr(s.big)&&s.big.length>30)warn(id,at+".big long ("+s.big.length+" caractères, idéal ≤ 24)");
    if(isStr(s.v)&&s.v.length>330)warn(id,at+".v long pour la voix ("+s.v.length+" caractères)");
+   if(s.ask!==undefined){const a=s.ask;if(i===0||!arr(a,3)||!isStr(a[0])||!arr(a[1],3)||a[1].length!==3||!a[1].every(isStr)||!(a[2]>=0&&a[2]<3))err(id,at+".ask : [\"Question\",[3 choix],index], jamais sur la 1re scène");else if(a[1].some(o=>o.length>28))warn(id,at+".ask : choix longs (≤ 28)")}
    const p=s.p||{};const ico=x=>{if(x&&!ICO.includes(x))warn(id,at+" : icône « "+x+" » inconnue, l'app mettra une ampoule")};
    if(s.sc==="g_hero"){ico(p.i);if(!arr(p.tags,1))err(id,at+" g_hero : p.tags (1 ou 2 étiquettes)")}
    if(s.sc==="g_vs"){if(!arr(p.a,3)||!arr(p.b,3))err(id,at+" g_vs : p.a et p.b = [\"Titre\",\"Sous-titre\",\"icône\"]");else{ico(p.a[2]);ico(p.b[2])}}
@@ -82,6 +83,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
    if(s.sc==="g_ripple"&&!isStr(p.label))err(id,at+" g_ripple : p.label");
    if(s.sc==="g_quote"&&(!isStr(p.t)||!isStr(p.who)))err(id,at+" g_quote : p.t (citation) et p.who (auteur)");
   });
+  if(!l.story.some(s=>s.ask))warn(id,"NIVEAU : une question « À ton avis ? » attendue dans la vidéo (ask)");
   const kinds=new Set(l.story.map(s=>s.sc));if(kinds.size<7)warn(id,"NIVEAU : vidéo peu variée, "+kinds.size+" types de scènes (7 attendus)");
  }
  /* Exercices */

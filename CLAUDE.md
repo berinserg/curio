@@ -87,3 +87,5 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Contenu des leçons : voir `contenu/LISEZ-MOI.md` (un id publié ne change jamais).
 - Correction (`fbHead`, `fbGood` dans `seance.js`) : « Presque » seulement quand il ne manque qu'un rien (une inversion, une erreur de trop, la faute repérée mais mal corrigée). Une réponse fausse = « Ce n'est pas ça. » et le rappel de la bonne réponse.
 - À retenir (`keysHTML`) : fiche mémo `keys:[["repère","texte"],…]`, 4 lignes, la dernière « À ne pas confondre ». Les leçons non converties gardent leurs 4 phrases ; toujours lire une clé avec `keyText`.
+- Leçon : vidéo, lecture, à retenir, mot du jour, exercices. Une scène peut porter `ask:["Question",[3 choix],index]` : la question s'affiche avant la scène, qui donne la réponse (sans points, `video.js`). La vidéo doit apporter des exemples absents de la lecture.
+- Grand test (`bilan.js`) : questions groupées par leçon, une barre par leçon, reprise via `curio-v1-bilan` (à part de `curio-v1`, effacé à la fin du bilan).
