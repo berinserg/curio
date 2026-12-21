@@ -35,20 +35,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_hero","p":{"i":"note","tags":["Louis Armstrong","Hot Five","1925"]},"k":"Un grand soliste","big":"Louis Armstrong","v":"Né à La Nouvelle-Orléans, Louis Armstrong devient dans les années 1920 l'un des plus grands solistes du jazz."},
   {"y":"scene","sc":"g_orbit","p":{"c":"globe","s":"note","t":"30 avril : Journée du jazz"},"k":"Aujourd'hui","big":"Un langage mondial","v":"Depuis 2011, l'UNESCO célèbre chaque 30 avril la Journée internationale du jazz, partout dans le monde."},
   {"y":"scene","sc":"g_hero","p":{"i":"note","tags":["Improvisation","Métissage"]},"k":"À retenir","big":"Un métissage libre","v":"À retenir : né à La Nouvelle-Orléans vers 1900 d'un mélange de cultures, le jazz doit tout à l'improvisation, et son premier disque date de 1917."}],
- keys:["Le jazz naît à La Nouvelle-Orléans vers 1900, d'un métissage de rythmes africains, de fanfares, de ragtime et de blues.","Buddy Bolden, cornettiste légendaire, n'a laissé aucun enregistrement.","Le premier disque de jazz du commerce est enregistré en 1917 par l'Original Dixieland Jass Band.","Chaque 30 avril, l'UNESCO célèbre la Journée internationale du jazz."],
+ keys:[["1917","Le premier disque de jazz est gravé à New York."],["1 million","Les ventes attribuées à ce disque pionnier."],["Inventer en jouant","L'improvisation fait du musicien un auteur en direct."],["À ne pas confondre","Ragtime : une musique écrite, surtout pour piano. Jazz : la place est à l'improvisation."]],
  ex:[
-  {t:"qcm",k:"lieux",q:"Dans quelle ville est né le jazz ?",o:["Chicago","La Nouvelle-Orléans","New York"],a:1,e:"À La Nouvelle-Orléans, port du Sud des États-Unis."},
+  {t:"qcm",k:"lieux",q:"Dans quelle ville est né le jazz ?",o:["Chicago","New York","La Nouvelle-Orléans"],a:2,e:"À La Nouvelle-Orléans, port du Sud des États-Unis."},
   {t:"vf",k:"personnages",q:"Buddy Bolden a laissé de nombreux disques.",a:false,e:"Faux : il n'a laissé aucun enregistrement, ce qui entretient sa légende."},
-  {t:"qcm",k:"dates",q:"En quelle année est enregistré le premier disque de jazz du commerce ?",o:["1895","1936","1917"],a:2,e:"Le 26 février 1917, à New York."},
+  {t:"qcm",k:"dates",q:"En quelle année est enregistré le premier disque de jazz du commerce ?",o:["1895","1917","1925"],a:1,e:"Le 26 février 1917, à New York. 1925, ce sont les Hot Five de Louis Armstrong."},
   {t:"ordre",k:"ordre",q:"Remets ces événements dans l'ordre chronologique.",items:["Rassemblements de Congo Square","Orchestre de Buddy Bolden (1895)","Premier disque de jazz (1917)","Journée internationale du jazz (2011)"],e:"Congo Square, puis Bolden vers 1895, le disque de 1917 et la Journée de l'UNESCO en 2011."},
   {t:"paires",k:"personnages",q:"Associe chaque élément à sa description.",pairs:[["Congo Square","Danses et tambours du dimanche"],["Buddy Bolden","Cornettiste légendaire, sans disque"],["Livery Stable Blues","Premier disque de jazz"],["Louis Armstrong","Grand soliste né à La Nouvelle-Orléans"]],e:"Quatre repères de l'histoire du jazz."},
-  {t:"trous",k:"vocabulaire",q:"Inventer la musique au moment où on la joue, c'est ___.",o:["improviser","imprimer","imiter"],a:0,e:"Improviser : c'est le signe distinctif du jazz."},
-  {t:"qcm",k:"mecanismes",q:"Quels ingrédients se mêlent dans les premiers jazz ?",o:["Opéra et valse uniquement","Rock et électro","Blues, ragtime et fanfares"],a:2,e:"Blues, ragtime, fanfares et rythmes africains."},
-  {t:"qcm",k:"personnages",q:"Quel grand soliste est né à La Nouvelle-Orléans ?",o:["Duke Ellington","Miles Davis","Louis Armstrong"],a:2,e:"Louis Armstrong, né à La Nouvelle-Orléans."}
+  {t:"trous",k:"vocabulaire",q:"Inventer la musique au moment où on la joue, c'est ___.",o:["improviser","arranger","interpréter"],a:0,e:"Improviser : c'est le signe distinctif du jazz. Interpréter, c'est jouer une œuvre déjà écrite."},
+  {t:"qcm",k:"mecanismes",q:"Quels ingrédients se mêlent dans les premiers jazz ?",o:["Blues, ragtime et fanfares","Opérette, valse et polka","Soul, funk et rock"],a:0,e:"Blues, ragtime, fanfares et rythmes africains."},
+  {t:"qcm",k:"personnages",q:"Quel grand soliste est né à La Nouvelle-Orléans ?",o:["Duke Ellington","Louis Armstrong","Miles Davis"],a:1,e:"Louis Armstrong, né à La Nouvelle-Orléans."}
  ],
  expert:[
-  {t:"qcm",k:"personnages",q:"Pourquoi le titre de « premier homme du jazz » donné à Bolden reste-t-il difficile à vérifier ?",o:["Il n'a laissé aucun enregistrement","Il était trop jeune pour jouer","Il jouait de la guitare"],a:0,e:"Sans disque, on ne connaît Bolden que par les souvenirs de ses contemporains."},
-  {t:"qcm",k:"lieux",q:"Que préservaient surtout les rassemblements de Congo Square ?",o:["Des opéras français","Des danses et des rythmes africains","Des marches militaires"],a:1,e:"On y dansait au son des tambours, ce qui préservait des éléments de musiques africaines."},
+  {t:"qcm",k:"personnages",q:"Pourquoi le titre de « premier homme du jazz » donné à Bolden reste-t-il difficile à vérifier ?",o:["Ses disques ont tous été détruits","Il jouait sous plusieurs faux noms","Il n'a laissé aucun enregistrement"],a:2,e:"Sans disque, on ne connaît Bolden que par les souvenirs de ses contemporains."},
+  {t:"qcm",k:"lieux",q:"Que préservaient surtout les rassemblements de Congo Square ?",o:["Des airs d'opéra français","Des marches de fanfare militaire","Des danses et des rythmes africains"],a:2,e:"On y dansait au son des tambours, ce qui préservait des éléments de musiques africaines."},
   {t:"qcm",k:"vocabulaire",q:"Comment s'écrivait « jazz » sur le premier disque de 1917 ?",o:["Jaz","Jass","Djazz"],a:1,e:"Le groupe s'appelait Original Dixieland Jass Band."}
  ]},
 /* Sources : https://www.untourism.int/50-years-of-tourism-1975-2025, https://www.untourism.int/news/international-tourism-recovers-pre-pandemic-levels-in-2024, https://fr.euronews.com/2026/02/26/vacances-en-europe-en-2026-tous-les-nouveaux-impots-touristiques-expliques, https://www.which.co.uk/news/article/tourist-tax-pay-enter-spain-portugal-greece-aesjR8e5mNUq, https://en.wikipedia.org/wiki/Thomas_Cook, https://hospitality-on.com/fr/thematiques-touristiques/surtourisme-quand-les-destinations-jouent-la-juste-taxe */
@@ -86,20 +86,20 @@ FULL_LESSONS.push(
   {"y":"scene","sc":"g_gauge","p":{"v":0.7,"l":"Ressource","r":"Saturation"},"k":"Un équilibre","big":"Un débat délicat","v":"Le tourisme fait vivre beaucoup d'habitants, mais une fréquentation trop forte les pèse. Les villes cherchent le bon équilibre."},
   {"y":"scene","sc":"g_orbit","p":{"c":"people","s":"globe","t":"Mieux répartir les visiteurs"},"k":"Une piste","big":"Voyager autrement","v":"Choisir des périodes plus calmes et des destinations moins connues aide à répartir les visiteurs."},
   {"y":"scene","sc":"g_hero","p":{"i":"earth","tags":["Taxes","Réservation","Équilibre"]},"k":"À retenir","big":"Voyager, mais comment ?","v":"À retenir : de 222 millions de voyageurs en 1975 à 1,4 milliard en 2024, le tourisme a explosé, et les villes testent des taxes et des limites pour garder l'équilibre."}],
- keys:["Les arrivées internationales sont passées de 222 millions en 1975 à 1,4 milliard en 2024.","Le voyage organisé naît avec Thomas Cook en 1841, puis les congés payés élargissent les départs.","Certaines villes, comme Amsterdam, reçoivent des dizaines de fois plus de visiteurs que d'habitants.","Venise fait payer l'entrée aux visiteurs d'un jour : 60 jours en 2026."],
+ keys:[["1841","Thomas Cook emmène un groupe en train : le voyage s'organise."],["1,4 milliard","Les arrivées internationales en 2024."],["Trouver l'équilibre","Accueillir les visiteurs sans faire fuir les habitants."],["À ne pas confondre","Touriste : il dort sur place. Excursionniste : il repart le jour même."]],
  ex:[
-  {t:"qcm",k:"dates",q:"Combien d'arrivées internationales a-t-on compté en 2024 ?",o:["140 millions","1,4 milliard","14 milliards"],a:1,e:"Environ 1,4 milliard, selon UN Tourism."},
+  {t:"qcm",k:"dates",q:"Combien d'arrivées internationales a-t-on compté en 2024 ?",o:["1,4 milliard","747 millions","2,8 milliards"],a:0,e:"Environ 1,4 milliard, selon UN Tourism. 747 millions, c'est l'Europe seule."},
   {t:"vf",k:"mecanismes",q:"Venise fait payer un droit d'entrée à certains visiteurs d'un jour.",a:true,e:"Vrai : 5 euros, et 10 euros si l'on réserve trop tard."},
-  {t:"qcm",k:"mecanismes",q:"Quel est le droit d'entrée de base à Venise ?",o:["25 euros","5 euros","50 euros"],a:1,e:"5 euros, porté à 10 euros pour une réservation tardive."},
+  {t:"qcm",k:"mecanismes",q:"Quel est le droit d'entrée de base à Venise ?",o:["2 euros","5 euros","15 euros"],a:1,e:"5 euros, porté à 10 euros pour une réservation tardive."},
   {t:"ordre",k:"ordre",q:"Remets ces repères dans l'ordre chronologique.",items:["Excursion de Thomas Cook (1841)","Congés payés en France (1936)","222 millions d'arrivées (1975)","1,4 milliard d'arrivées (2024)"],e:"1841, 1936, 1975, puis 2024."},
   {t:"paires",k:"lieux",q:"Associe chaque ville ou personnage à son repère.",pairs:[["Venise","Droit d'entrée pour la journée"],["Barcelone","Taxe de séjour doublée en 2026"],["Amsterdam","TVA hôtelière passée à 21 %"],["Thomas Cook","Pionnier du voyage organisé"]],e:"Quatre repères du tourisme de masse."},
-  {t:"trous",k:"vocabulaire",q:"Les jours d'___, les rues de Venise sont bondées.",o:["affluence","influence","absence"],a:0,e:"Affluence : arrivée d'une grande foule."},
-  {t:"qcm",k:"lieux",q:"Quelle région du monde reçoit le plus d'arrivées internationales ?",o:["Amériques","Europe","Moyen-Orient"],a:1,e:"L'Europe, avec 747 millions d'arrivées en 2024."},
-  {t:"qcm",k:"dates",q:"Environ combien de visiteurs Amsterdam a-t-elle reçus en 2024 ?",o:["2 millions","200 millions","20 millions"],a:2,e:"Environ 20 millions, près de 25 fois sa population."}
+  {t:"trous",k:"vocabulaire",q:"La somme payée pour chaque nuit passée dans une ville touristique est la taxe de ___.",o:["passage","résidence","séjour"],a:2,e:"La taxe de séjour, que Barcelone a doublée en 2026."},
+  {t:"qcm",k:"lieux",q:"Quelle région du monde reçoit le plus d'arrivées internationales ?",o:["Amériques","Moyen-Orient","Europe"],a:2,e:"L'Europe, avec 747 millions d'arrivées en 2024."},
+  {t:"qcm",k:"dates",q:"Environ combien de visiteurs Amsterdam a-t-elle reçus en 2024 ?",o:["8 millions","20 millions","45 millions"],a:1,e:"Environ 20 millions, près de 25 fois sa population."}
  ],
  expert:[
-  {t:"qcm",k:"dates",q:"Combien de jours Venise applique-t-elle son droit d'entrée en 2026 ?",o:["30","60","120"],a:1,e:"60 jours en 2026, contre 54 en 2025."},
-  {t:"qcm",k:"dates",q:"Combien d'arrivées internationales UN Tourism compte-t-il en 1975 ?",o:["22 millions","2,2 milliards","222 millions"],a:2,e:"222 millions en 1975, contre environ 1,5 milliard en 2025."},
+  {t:"qcm",k:"dates",q:"Combien de jours Venise applique-t-elle son droit d'entrée en 2026 ?",o:["60","54","90"],a:0,e:"60 jours en 2026, contre 54 en 2025."},
+  {t:"qcm",k:"dates",q:"Combien d'arrivées internationales UN Tourism compte-t-il en 1975 ?",o:["222 millions","122 millions","522 millions"],a:0,e:"222 millions en 1975, contre environ 1,5 milliard en 2025."},
   {t:"vf",k:"mecanismes",q:"Les taxes touristiques font l'unanimité parmi les acteurs du tourisme.",a:false,e:"Faux : leur utilité et leur bien-fondé sont débattus."}
  ]}
 );
