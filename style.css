@@ -1063,7 +1063,7 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 @keyframes sqOn{0%{transform:translateX(0);width:27px}45%{transform:translateX(6px);width:36px}100%{transform:translateX(20px);width:27px}}
 @keyframes sqOff{0%{transform:translateX(20px);width:27px}45%{transform:translateX(5px);width:36px}100%{transform:translateX(0);width:27px}}
 /* Bonne réponse : une petite pulsation */
-.opt.win,.asko.win{animation:winP .42s var(--ios)}
+.opt.win,.asko.win,.pbtn.win{animation:winP .42s var(--ios)}
 @keyframes winP{0%{transform:scale(1)}40%{transform:scale(1.03);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 26%,transparent)}100%{transform:scale(1)}}
 /* Icône qui change en fondu */
 .icx svg{animation:icIn .26s var(--ios)}
@@ -1073,4 +1073,12 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .hdb::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
 .hdb.go::before{transform:scaleX(1);transition:transform 1.2s linear}
 .hdh{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--mut)}
-@media (prefers-reduced-motion:reduce){.sw.sq::after,.opt.win,.asko.win,.icx svg{animation:none!important}.tabs .tpill{transition:none}}
+@media (prefers-reduced-motion:reduce){.sw.sq::after,.opt.win,.asko.win,.pbtn.win,.icx svg{animation:none!important}.tabs .tpill{transition:none}}
+/* Leçon : balayer vers la droite pour revenir (feuille qui glisse sur l'écran précédent) */
+.lsn{touch-action:pan-y}.lsn:not(.swg){overflow-x:hidden}
+.lsn.swg{overflow:visible;z-index:41;animation:none!important;pointer-events:none;box-shadow:-10px 0 34px rgba(0,0,0,.16);will-change:translate}
+.lsn.swg::after{content:"";position:absolute;top:0;bottom:0;right:100%;width:100vw;background:#000;opacity:var(--sd,0)}
+.swi{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto}
+.vhint{text-align:center;margin-top:10px;text-wrap:balance}
+.vhint.nud{animation:nud .4s var(--ios)}
+@keyframes nud{30%{transform:scale(1.04);color:var(--ink,inherit)}}

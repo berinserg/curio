@@ -66,20 +66,27 @@ function scoreEx(x,st,results,noXP){st.done=true;st.ok=exCheck(x,st);results.pus
 function digDeeper(id){if(S.results[id]&&S.results[id].ok){toast("Tu as déjà fait cette leçon");return}const i=S.path.indexOf(id);if(i<0)return;S.path.splice(i,1);S.path.splice(S.pos,0,id);save();toast("Prochaine séance : "+L[id].title)}
 /* Séance du jour en pause : gardée à part de curio-v1, reprise là où on s'est arrêté (même le lendemain) */
 const RESK="curio-v1-seance";
-function resGet(id){try{const r=JSON.parse(localStorage.getItem(RESK));return r&&r.id===id&&!(S.results[id]&&S.results[id].date>r.date)&&r.xs&&r.xs.length&&r.step<r.n&&(r.step>0||r.y>200)?r:null}catch(e){return null}}
+function resGet(id){try{const r=JSON.parse(localStorage.getItem(RESK));return r&&r.id===id&&!(S.results[id]&&S.results[id].date>r.date)&&r.xs&&r.xs.length&&r.step<r.n&&(r.step>0||r.y>200||r.results.length||r.v)?r:null}catch(e){return null}}
 function resSet(r){try{localStorage.setItem(RESK,JSON.stringify(r))}catch(e){}}
 function resClear(){try{localStorage.removeItem(RESK)}catch(e){}}
+/* Vidéos déjà vues en entier : à part de curio-v1. Une leçon déjà faite compte comme vue. */
+const VUK="curio-v1-vues";
+function vidSeen(id){if(S.results[id])return true;try{return (JSON.parse(localStorage.getItem(VUK))||[]).includes(id)}catch(e){return false}}
+function vidMark(id){if(vidSeen(id))return;let a=[];try{a=JSON.parse(localStorage.getItem(VUK))||[]}catch(e){}a.push(id);try{localStorage.setItem(VUK,JSON.stringify(a))}catch(e){}}
+function vidForget(){try{localStorage.removeItem(VUK)}catch(e){}}
 function openLesson(l,mode){
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  COMBO=0;setScc(l.dir);el.setAttribute("style",dirStyle(l.dir));el.classList.add("dcol");const n=exCount(l),excl=(S.qod&&S.qod.date===today()&&S.qod.id===l.id)?qodEx(l):null,mk=()=>l.word?[...pickExercises(l,n-1,excl),wordEx(l)]:pickExercises(l,n,excl);
  const LG={items:mode==="review"?[]:Array.from({length:LANGN()},(_,j)=>nextLang(j)).filter((x,j,a)=>x&&a.indexOf(x)===j),k:0,it:null,f:{step:0,found:false,tap:-1},xi:0,st:null,res:[],d:{txt:"",done:false,ok:false,peek:false}};if(LG.items.length)langLoad(LG,0);
  const xs=mk();let step=0,xi=0,xst=exState(xs[0]),results=[],resDone=null,atTell=false;
  const STEPS=["video","read","keys"].concat(l.word?["word"]:[],["ex"],LG.it?["lang"]:[],["res"]),KEYS=STEPS.indexOf("keys");
- const vid={i:0,t:0,on:false,started:false};
+ const vid={i:0,max:0,t:0,on:false,started:false,seen:vidSeen(l.id)};
+ let sts={};const ys={};
  const RS=mode==="daily"?resGet(l.id):null;
- if(RS){xs.splice(0,xs.length,...RS.xs);xi=RS.xi;xst=RS.xst;results=RS.results;COMBO=RS.combo||0;if(RS.LG)Object.assign(LG,RS.LG);STEPS.splice(0,STEPS.length,...RS.steps);step=RS.step}
+ if(RS){xs.splice(0,xs.length,...RS.xs);xi=RS.xi;xst=RS.xst;results=RS.results;COMBO=RS.combo||0;sts=RS.sts||{};if(RS.v)Object.assign(vid,RS.v);if(RS.LG)Object.assign(LG,RS.LG);STEPS.splice(0,STEPS.length,...RS.steps);step=RS.step}
+ sts[xi]=xst;
  function keep(){if(mode!=="daily"||!el.isConnected)return;if(STEPS[step]==="res"||atTell){resClear();return}
-  resSet({id:l.id,date:today(),step,n:STEPS.length-1,steps:STEPS,xs,xi,xst,results,combo:COMBO,LG,y:el.scrollTop})}
+  resSet({id:l.id,date:today(),step,n:STEPS.length-1,steps:STEPS,xs,xi,xst,sts,results,combo:COMBO,LG,v:vid.max&&!vid.seen?{i:vid.i,max:vid.max,asked:vid.asked}:null,y:el.scrollTop})}
  let kt=0;el.addEventListener("scroll",()=>{clearTimeout(kt);kt=setTimeout(keep,300)},{passive:true});
  const close=()=>{keep();if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);el.remove();render()};
  function head(){return '<div class="lh"><button class="x" id="cl" aria-label="Fermer">'+ic("x",18)+'</button><div class="stepper">'+STEPS.slice(0,-1).map((_,i)=>'<i class="'+(i<=step?"on":"")+'"></i>').join("")+'</div></div>'}
@@ -96,7 +103,7 @@ function openLesson(l,mode){
    (l.know?'<div class="card box"><h2>Le saviez-tu ?</h2><p>'+gt(l.know)+'</p></div>':'')+
    (l.today?'<div class="card box"><h2>Et aujourd\'hui ?</h2><p>'+gt(l.today)+'</p></div>':'')+
    (S.profile.level!=="decouverte"&&l.more?'<div class="card box"><h2>Pour aller plus loin</h2><p>'+gt(l.more)+'</p></div>':'')+'<button class="pbtn" id="nx">'+nxl+'</button>'}
-  if(k==="video"){h='<div class="eyb">'+esc(meta(l))+'</div><div class="story" id="st" style="background:radial-gradient(90% 70% at 15% 5%,var(--dbg2),transparent 70%),radial-gradient(80% 60% at 95% 95%,var(--dbg1),transparent 70%),#0b0b0d"><i class="bgb a"></i><i class="bgb b"></i><div class="bars">'+l.story.map(()=>'<i><b></b></i>').join("")+'</div><div id="pl"></div><button class="tz l" id="pv" aria-label="Plan précédent"></button><button class="tz r" id="fw" aria-label="Plan suivant"></button><div class="ctl"><button id="pp">'+ic("pause",16)+'Pause</button><button id="vo">'+ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence")+'</button></div>'+(vid.started?"":'<button class="go" id="gv"><b>'+esc(l.title)+'</b><span>'+esc(l.hook)+'</span><i>'+ic("play",30)+'</i>Lancer la vidéo<small>'+vidMin(l)+' min'+(l.story.some(p=>p.ask)?' · une question à deviner':'')+'</small></button>')+'</div><div class="mut" style="text-align:center;margin-top:10px">Touche à droite pour avancer, à gauche pour revenir.</div><button class="pbtn" id="nx">'+nxl+'</button>'}
+  if(k==="video"){h='<div class="eyb">'+esc(meta(l))+'</div><div class="story" id="st" style="background:radial-gradient(90% 70% at 15% 5%,var(--dbg2),transparent 70%),radial-gradient(80% 60% at 95% 95%,var(--dbg1),transparent 70%),#0b0b0d"><i class="bgb a"></i><i class="bgb b"></i><div class="bars">'+l.story.map(()=>'<i><b></b></i>').join("")+'</div><div id="pl"></div><button class="tz l" id="pv" aria-label="Plan précédent"></button><button class="tz r" id="fw" aria-label="Plan suivant"></button><div class="ctl"><button id="pp">'+ic("pause",16)+'Pause</button><button id="vo">'+ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence")+'</button></div>'+(vid.started?"":'<button class="go" id="gv"><b>'+esc(l.title)+'</b><span>'+esc(l.hook)+'</span><i>'+ic("play",30)+'</i>'+(vid.max?'Reprendre':'Lancer')+' la vidéo<small>'+(vid.max?'Reprise là où tu en étais':vidMin(l)+' min'+(l.story.some(p=>p.ask)?' · une question à deviner':''))+'</small></button>')+'</div><div class="mut vhint" id="vh">'+(vid.seen?VHINT[1]:VHINT[0])+'</div><button class="pbtn" id="nx"'+(vid.seen?"":" disabled")+'>'+nxl+'</button>'}
   if(k==="keys")h='<div class="eyb">À retenir</div><h1 class="ltitle">'+esc(l.title)+'</h1><div class="card" style="margin-top:12px">'+keysHTML(l)+'</div><button class="pbtn" id="nx">'+(l.word?ic("book",18)+'Le mot du jour':ic("pen",18)+'Faire les '+xs.length+' exercices')+'</button>';
   if(k==="word"){const w=l.word;h='<div class="eyb">Le mot du jour</div><div class="card wcard"><div class="ww" style="font-size:'+Math.min(40,Math.floor(500/Math.max(8,w.w.length)))+'px">'+esc(w.w)+'</div><div class="mut">'+esc(w.nat)+'</div><p class="wd">'+esc(w.def)+'</p><div class="wx">« '+esc(w.ex)+' »</div><div class="chips" style="gap:6px;margin-top:14px"><span class="mut" style="align-self:center">Synonymes :</span>'+w.syn.map(x=>'<span class="tag" style="text-transform:none;letter-spacing:0;font-size:13px;font-weight:600">'+esc(x)+'</span>').join("")+'</div></div><p class="mut" style="font-size:14px;text-align:center">Il rejoint ton carnet de mots, et tu vas l\'employer dans un exercice.</p><button class="pbtn" id="nx">'+ic("pen",18)+'Faire les '+xs.length+' exercices</button>'}
   if(k==="ex"){const x=xs[xi];h='<div class="eyb">Exercice '+(xi+1)+' sur '+xs.length+(x.word?' · le mot du jour':'')+'</div><div class="bar" style="margin:4px 0 16px"><i style="width:'+Math.max(6,xi/xs.length*100)+'%"></i></div><div id="exb">'+exHTML(x,xst)+'</div>'+(xst.done?'<button class="pbtn" id="nx">'+(xi<xs.length-1?"Exercice suivant":"Voir mon résultat")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,xst)?"":" disabled")+'>Valider</button>':'')}
@@ -125,18 +132,27 @@ function openLesson(l,mode){
   if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l)}
   if(k==="lang")langBind(el,LG,()=>{const y=el.scrollTop;draw();el.scrollTop=y},()=>{step++;draw()});
   const c=el.querySelector("#cl");if(c)c.onclick=()=>{close()};
-  const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=exState(xs[xi])}else step++}else step++;draw();hold(el)};
+  const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{ys[scrK()]=el.scrollTop;if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=sts[xi]=sts[xi]||exState(xs[xi])}else step++}else step++;draw();if(k==="ex")el.scrollTop=0;hold(el)};
   const dn=el.querySelector("#dn");if(dn)dn.onclick=()=>{if(k==="res"&&resDone&&(resDone.ok||mode==="reread"||mode==="preview")&&l.tell&&l.tell.length){atTell=true;draw()}else close()};
   const xp=el.querySelector("#xp");if(xp)xp.onclick=()=>openExplain(l,()=>draw());
   const xpb=el.querySelector("#xpb");if(xpb)xpb.onclick=()=>openExpert(l.expert,"Défi expert",l.id,()=>{const y=el.scrollTop;draw();el.scrollTop=y});
   el.querySelectorAll("[data-dig]").forEach(b=>b.onclick=()=>{digDeeper(b.dataset.dig);b.disabled=true;b.innerHTML=ic("check",16)+"Ajouté pour ta prochaine séance"});
-  const rt=el.querySelector("#rt");if(rt)rt.onclick=()=>{step=KEYS;xi=0;results=[];resDone=null;xs.splice(0,xs.length,...mk());xst=exState(xs[0]);draw()};
+  const rt=el.querySelector("#rt");if(rt)rt.onclick=()=>{step=KEYS;xi=0;results=[];resDone=null;xs.splice(0,xs.length,...mk());xst=exState(xs[0]);sts={0:xst};draw()};
   if(k==="ex"){const x=xs[xi];const redraw=(auto)=>{if(auto&&!xst.done&&exReady(x,xst))scoreEx(x,xst,results);const y=el.scrollTop;draw();el.scrollTop=y};
    exBind(el.querySelector("#exb"),x,xst,redraw);
    const v=el.querySelector("#val");if(v)v.onclick=()=>{scoreEx(x,xst,results);const y=el.scrollTop;draw();el.scrollTop=y}}
   if(k==="video")video(el,l,vid);
   keep();
  }
+ /* Retour à l'écran précédent : les réponses validées restent affichées, figées. Une fois le résultat donné, on ne revient plus. */
+ const scrK=()=>STEPS[step]+xi,isV=()=>STEPS[step]==="video";
+ const can=()=>atTell||STEPS[step]!=="res"&&(STEPS[step]==="ex"&&xi>0?!!sts[xi-1]:step>0||STEPS[step]==="lang"&&!!(LG.hist||[]).length);
+ let was=null;
+ function back(){was={step,xi,xst,atTell,lg:langSnap(LG),h:(LG.hist||[]).slice(),f:(LG.fwd||[]).slice()};
+  if(atTell)atTell=false;else if(STEPS[step]==="ex"&&xi>0){xi--;xst=sts[xi]}else if(!(STEPS[step]==="lang"&&langBack(LG)))step--;
+  draw();el.scrollTop=ys[scrK()]||0}
+ function undo(){if(vid.stop)vid.stop();step=was.step;xi=was.xi;xst=was.xst;atTell=was.atTell;langSet(LG,was.lg);LG.hist=was.h;LG.fwd=was.f;if(isV())draw();else keep()}
+ swipeBack(el,{can,back,undo,vid:()=>isV()&&vid.started?{pl:el.querySelector("#pl .pl.in"),prev:vid.i>0?vid.prev:null}:null});
  const y0=RS?RS.y:0;draw();if(y0)el.scrollTop=y0;
 }
 /* Explique-le avec tes mots : résumé libre, comparé à un modèle */

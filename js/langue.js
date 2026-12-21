@@ -48,9 +48,15 @@ function langView(LG){const it=LG.it,tot=LG.items.length;
  if(it.rule)h+='<div class="card rule"><p class="wd" style="margin:0 0 6px;font-size:16.5px">'+esc(it.rule)+'</p>'+(it.tip?'<div class="wx">'+esc(it.tip)+'</div>':'')+'</div>';
  const x=it.ex[LG.xi];h+='<div id="exb">'+exHTML(x,LG.st)+'</div>'+(LG.st.done?'<button class="pbtn" id="nx">'+(LG.xi<it.ex.length-1?"Suite":LG.k<tot-1?"Point suivant":"Voir mon résultat")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,LG.st)?"":" disabled")+'>Valider</button>':'');
  return h}
-function langLoad(LG,i){LG.k=i;LG.it=LG.items[i];LG.xi=0;LG.f={step:0,found:false,tap:-1};LG.st=LG.it.ex?exState(LG.it.ex[0]):null;LG.r0=LG.res.length}
+/* Retour en arrière : points déjà faits gardés tels quels (hist), et ceux à refaire défiler ensuite (fwd) */
+const langSnap=LG=>({k:LG.k,xi:LG.xi,f:LG.f,st:LG.st});
+function langSet(LG,s){LG.k=s.k;LG.xi=s.xi;LG.f=s.f;LG.st=s.st;LG.it=LG.items[s.k]||LG.it}
+function langKeep(LG){(LG.hist=LG.hist||[]).push(langSnap(LG))}
+function langBack(LG){if(!(LG.hist||[]).length)return false;(LG.fwd=LG.fwd||[]).push(langSnap(LG));langSet(LG,LG.hist.pop());return true}
+function langLoad(LG,i){if(LG.it)langKeep(LG);LG.k=i;LG.it=LG.items[i];LG.xi=0;LG.f={step:0,found:false,tap:-1};LG.st=LG.it.ex?exState(LG.it.ex[0]):null;LG.r0=LG.res.length}
 function langBind(el,LG,redraw,finish){const it=LG.it,nx=el.querySelector("#nx");
- const nextItem=()=>{S.langIdx=(S.langIdx||0)+1;if(!S.lcards)S.lcards={};const r=LG.res.slice(LG.r0||0),go=()=>{if(LG.k<LG.items.length-1){langLoad(LG,LG.k+1);redraw();el.scrollTop=0}else finish()};
+ const again=()=>{if(!(LG.fwd||[]).length)return false;langKeep(LG);langSet(LG,LG.fwd.pop());redraw();el.scrollTop=0;return true};
+ const nextItem=()=>{if(again())return;S.langIdx=(S.langIdx||0)+1;if(!S.lcards)S.lcards={};const r=LG.res.slice(LG.r0||0),go=()=>{if(LG.k<LG.items.length-1){langLoad(LG,LG.k+1);redraw();el.scrollTop=0}else finish()};
   if(r.length&&r.every(Boolean)){const b=lRar(it.id);S.lcards[it.id]=(S.lcards[it.id]||0)+1;const a=lRar(it.id);save();if(a>b){revealLang(it,a,b,go);return}}save();go()};
  if(it.type==="faute"){const f=LG.f;
   el.querySelectorAll("[data-fw]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fw,w=it.text.split(" ")[i].replace(/[.,;:!?]$/,"");if(w===it.bad){f.found=f.tap<0;f.step=1;snd("ok")}else{if(f.tap>=0){f.found=false;f.step=1;snd("ko")}else{f.tap=i;snd("ko")}}redraw()});
@@ -59,5 +65,5 @@ function langBind(el,LG,redraw,finish){const it=LG.it,nx=el.querySelector("#nx")
  const x=it.ex[LG.xi],st=LG.st;
  exBind(el.querySelector("#exb"),x,st,auto=>{if(auto&&!st.done&&exReady(x,st)){st.done=true;st.ok=exCheck(x,st);langScore(LG,st.ok)}redraw()});
  const v=el.querySelector("#val");if(v)v.onclick=()=>{st.done=true;st.ok=exCheck(x,st);langScore(LG,st.ok);redraw()};
- if(nx)nx.onclick=()=>{if(LG.xi<it.ex.length-1){LG.xi++;LG.st=exState(it.ex[LG.xi]);redraw()}else nextItem()};
+ if(nx)nx.onclick=()=>{if(again())return;if(LG.xi<it.ex.length-1){langKeep(LG);LG.xi++;LG.st=exState(it.ex[LG.xi]);redraw()}else nextItem()};
 }

@@ -53,6 +53,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | actions.js | Actions des boutons (bind) |
 | voix.js | Voix de lecture (synthèse vocale) |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
+| retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) |
 | seance.js | Séance : lecture, exercices, correction, mots, leçon |
 | video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |
@@ -89,5 +90,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Correction (`fbHead`, `fbGood` dans `seance.js`) : « Presque » seulement quand il ne manque qu'un rien (une inversion, une erreur de trop, la faute repérée mais mal corrigée). Une réponse fausse = « Ce n'est pas ça. » et le rappel de la bonne réponse.
 - À retenir (`keysHTML`) : fiche mémo `keys:[["repère","texte"],…]`, 4 lignes, la dernière « À ne pas confondre ». Les leçons non converties gardent leurs 4 phrases ; toujours lire une clé avec `keyText`.
 - Leçon : vidéo, lecture, à retenir, mot du jour, exercices. Une scène peut porter `ask:["Question",[3 choix],index]` : la question s'affiche avant la scène, qui donne la réponse (sans points, `video.js`). La vidéo doit apporter des exemples absents de la lecture.
+- Vidéo obligatoire la première fois : bouton bloqué et pas d'avance au-delà de `vid.max` tant qu'elle n'est pas finie. Vues gardées dans `curio-v1-vues` ; une leçon déjà faite compte comme vue (`vidSeen`).
+- Retour en arrière (`can`, `back`, `undo` dans `openLesson`) : réponses validées figées (`sts`, `LG.hist`/`LG.fwd`), jamais de retour après le résultat, ni dans le défi expert.
 - Grand test (`bilan.js`) : questions groupées par leçon, une barre par leçon, reprise via `curio-v1-bilan` (à part de `curio-v1`, effacé à la fin du bilan).
 - Petits gestes : `ask(…,"hold")` pour un effacement définitif (doigt appuyé 1,2 s), `swapIn(bouton,html)` pour une icône qui change, classe `win` pour la pulsation d'une bonne réponse. La pastille des onglets (`.tpill`) suit les proportions 1 / 2,4 des boutons : changer les deux ensemble.
