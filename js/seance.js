@@ -132,7 +132,7 @@ function openLesson(l,mode){
   if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l)}
   if(k==="lang")langBind(el,LG,()=>{const y=el.scrollTop;draw();el.scrollTop=y},()=>{step++;draw()});
   const c=el.querySelector("#cl");if(c)c.onclick=()=>{close()};
-  const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{ys[scrK()]=el.scrollTop;if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=sts[xi]=sts[xi]||exState(xs[xi])}else step++}else step++;draw();if(k==="ex")el.scrollTop=0;hold(el)};
+  const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{ys[scrK()]=el.scrollTop;if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=sts[xi]=sts[xi]||exState(xs[xi])}else step++}else step++;pushNext(el,()=>{draw();if(k==="ex")el.scrollTop=0});hold(el)};
   const dn=el.querySelector("#dn");if(dn)dn.onclick=()=>{if(k==="res"&&resDone&&(resDone.ok||mode==="reread"||mode==="preview")&&l.tell&&l.tell.length){atTell=true;draw()}else close()};
   const xp=el.querySelector("#xp");if(xp)xp.onclick=()=>openExplain(l,()=>draw());
   const xpb=el.querySelector("#xpb");if(xpb)xpb.onclick=()=>openExpert(l.expert,"Défi expert",l.id,()=>{const y=el.scrollTop;draw();el.scrollTop=y});

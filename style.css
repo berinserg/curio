@@ -169,7 +169,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .story .tl{position:relative;padding-left:22px}.story .tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.22);border-radius:2px}
 .story .te2{position:relative;margin:12px 0}.story .te2::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:#bec3f0}
 .story .te2 b{display:block;font-size:14px;opacity:.7}.story .te2 span{font-size:17px;line-height:1.35}
-.story .ap{opacity:0;animation:apIn .5s var(--ios) forwards}
+.story .ap{opacity:0;animation:apIn .7s cubic-bezier(.32,.72,0,1) forwards}
 @keyframes apIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .story .tz{position:absolute;top:0;bottom:56px;z-index:3;border:0;background:transparent}.story .tz.l{left:0;width:35%}.story .tz.r{right:0;width:65%}
 .story .ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;gap:8px;justify-content:space-between}
@@ -178,39 +178,41 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .story .go i{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center}
 
 /* Motion design des vidéos */
-.story .bgb{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(30px);opacity:.55;pointer-events:none}
+.story .bgb{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(44px);opacity:.6;pointer-events:none}
 .story .bgb.a{left:-20%;top:-10%;background:#2b2e5a;animation:bgA 14s ease-in-out infinite alternate}
 .story .bgb.b{right:-25%;bottom:-5%;background:#3a3f7a;animation:bgB 17s ease-in-out infinite alternate}
 @keyframes bgA{to{transform:translate(30%,25%) scale(1.2)}}
 @keyframes bgB{to{transform:translate(-30%,-20%) scale(1.15)}}
-.story .pl.in{animation:plIn .55s var(--ios) both}
-.story .pl.out{animation:plOut .45s ease forwards;pointer-events:none}
-@keyframes plIn{from{opacity:0;transform:translateX(26px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes plOut{to{opacity:0;transform:translateX(-26px) scale(.98)}}
+.story .pl.in{animation:plIn .7s cubic-bezier(.32,.72,0,1) both}
+.story .pl.out{animation:plOut .5s cubic-bezier(.32,.72,0,1) forwards;pointer-events:none}
+.story .pl.bk{--px:-1}
+@keyframes plIn{from{opacity:0;transform:translateX(calc(34px*var(--px,1)))}to{opacity:1;transform:none}}
+@keyframes plOut{to{opacity:0;transform:translateX(calc(-34px*var(--px,1)))}}
 .story .pl.scn{justify-content:flex-start;padding-top:40px}
 .story .sc{width:100%;height:auto;max-height:42%;display:block;margin:6px 0 12px;overflow:visible;animation:kb 10s ease-out both}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.05)}}
 .story .h2v{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-bottom:10px;text-wrap:balance}
 .story .sub{font-size:16.5px;line-height:1.45;font-weight:500}
-.story .sub span{opacity:.32;transition:opacity .25s}
+.story .sub span{opacity:.32;transition:opacity .5s ease-out}
+.sc path,.sc rect{stroke-linejoin:round}
 .story .sub span.on{opacity:1}
-.sc .rise{transform-box:fill-box;transform-origin:50% 100%;animation:scRise .9s var(--ios) both}
-.sc .pop{transform-box:fill-box;transform-origin:center;animation:scPop .5s var(--ios) both}
+.sc .rise{transform-box:fill-box;transform-origin:50% 100%;animation:scRise 1.1s cubic-bezier(.32,.72,0,1) both}
+.sc .pop{transform-box:fill-box;transform-origin:center;animation:scPop .75s cubic-bezier(.32,.72,0,1) both}
 .sc .glow{opacity:0;animation:scFade .6s ease forwards}
 .sc .late{opacity:0;animation:scFade .7s ease 2.2s forwards}
 .sc .dim{animation:scFade .5s ease both}
-.sc .draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:scDraw 2s ease forwards}
+.sc .draw{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:scDraw 2s cubic-bezier(.45,.05,.25,1) forwards}
 .sc .tw{animation:scTw 2.4s ease-in-out infinite}
-.sc .press{animation:scPress .84s ease-in-out infinite}
-.sc .quill{animation:scQuill 16s linear forwards}
-.sc .bob{animation:scBob 2.2s ease-in-out infinite}
-.sc .slide{animation:scSlide .9s var(--ios) both}
+.sc .press{animation:scPress 1.5s ease-in-out infinite}
+.sc .quill{animation:scQuill 14s linear forwards}
+.sc .bob{animation:scBob 3.4s ease-in-out infinite}
+.sc .slide{animation:scSlide 1.1s cubic-bezier(.32,.72,0,1) both}
 .sc .drop{transform-box:fill-box;animation:scDrop 1.4s var(--ios) 1.3s both}
 .sc .ring{transform-box:fill-box;transform-origin:center;animation:scRing 2.4s ease-out infinite}
-.sc .beat{transform-box:fill-box;transform-origin:center;animation:scBeat 1.6s ease-in-out infinite}
+.sc .beat{transform-box:fill-box;transform-origin:center;animation:scBeat 2.6s ease-in-out infinite}
 .sc .fly{animation:scFly 2.4s ease-in infinite}
-@keyframes scRise{from{transform:scaleY(0);opacity:0}to{transform:none;opacity:1}}
-@keyframes scPop{from{transform:scale(0);opacity:0}70%{transform:scale(1.08)}to{transform:none;opacity:1}}
+@keyframes scRise{from{transform:scaleY(.55);opacity:0}to{transform:none;opacity:1}}
+@keyframes scPop{from{transform:scale(.72);opacity:0}to{transform:none;opacity:1}}
 @keyframes scFade{from{opacity:0}to{opacity:1}}
 @keyframes scDraw{to{stroke-dashoffset:0}}
 @keyframes scTw{50%{opacity:.25}}
@@ -220,7 +222,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 @keyframes scSlide{from{transform:translate(var(--dx),var(--dy)) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes scDrop{0%{transform:translateY(-40px);opacity:0}45%{transform:translateY(18px);opacity:1}60%{transform:translateY(18px)}100%{transform:translateY(-30px);opacity:.25}}
 @keyframes scRing{from{transform:scale(.15);opacity:.8}to{transform:scale(1);opacity:0}}
-@keyframes scBeat{50%{transform:scale(1.15)}}
+@keyframes scBeat{50%{transform:scale(1.08)}}
 @keyframes scFly{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(.55) rotate(18deg);opacity:0}}
 .vlist .mrow .ck{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--mut);display:flex;align-items:center;justify-content:center}
 .vlist .mrow.on .ck{background:var(--btn);border-color:transparent;color:var(--onpri)}
@@ -982,7 +984,7 @@ html body .fx-out *{animation-delay:-99s!important;animation-iteration-count:1!i
 html body .fx-out.sheet:not(.cardview)>*{animation:fxDown .22s var(--fx-e) forwards!important}
 html body .fx-out.lsn{animation:fxDrop .26s var(--fx-e) forwards!important}
 /* Onglets : fondu glissé dans le sens de l'onglet */
-.enter{animation-duration:.34s}
+.enter{animation-duration:.46s;animation-timing-function:cubic-bezier(.32,.72,0,1)}
 .enter.r{animation-name:fxTr}
 .enter.l{animation-name:fxTl}
 /* Sections qui s'ouvrent et se ferment */
@@ -1076,8 +1078,10 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 @media (prefers-reduced-motion:reduce){.sw.sq::after,.opt.win,.asko.win,.pbtn.win,.icx svg{animation:none!important}.tabs .tpill{transition:none}}
 /* Leçon : balayer vers la droite pour revenir (feuille qui glisse sur l'écran précédent) */
 .lsn{touch-action:pan-y}.lsn:not(.swg){overflow-x:hidden}
-.lsn.swg{overflow:visible;z-index:41;animation:none!important;pointer-events:none;box-shadow:-10px 0 34px rgba(0,0,0,.16);will-change:translate}
-.lsn.swg::after{content:"";position:absolute;top:0;bottom:0;right:100%;width:100vw;background:#000;opacity:var(--sd,0)}
+.lsn.swg{overflow:visible;z-index:41;animation:none!important;pointer-events:none;box-shadow:0 0 44px rgba(0,0,0,.1),0 0 0 100vw rgba(0,0,0,var(--sd,0));will-change:translate}
+.lsn.swg,.lsn.swg::before,.lsn.swg>.swi,.lsn.swp,.lsn.swp::before{border-radius:36px}
+.lsn.swu{z-index:39;overflow:hidden;animation:none!important;pointer-events:none}
+.lsn.swp{overflow-x:hidden;animation:none;box-shadow:0 0 44px rgba(0,0,0,.12);will-change:translate}
 .swi{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto}
 .vhint{text-align:center;margin-top:10px;text-wrap:balance}
 .vhint.nud{animation:nud .4s var(--ios)}

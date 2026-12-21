@@ -53,7 +53,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | actions.js | Actions des boutons (bind) |
 | voix.js | Voix de lecture (synthèse vocale) |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
-| retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) |
+| retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) et passage à l'écran suivant (`pushNext`, courbe `IOSC`) |
 | seance.js | Séance : lecture, exercices, correction, mots, leçon |
 | video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |

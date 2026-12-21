@@ -11,7 +11,7 @@ function planHTML(p){
 /* Vidéo obligatoire la première fois : pas d'avance au-delà de ce qui a été vu, la suite s'ouvre à la fin */
 const VHINT=["La leçon s'ouvre à la fin de la vidéo. Balaie vers la droite pour revoir une scène.","Touche à droite pour avancer, balaie vers la droite pour revenir."];
 /* Durée d'un plan, et de la vidéo entière (minutes) */
-const planMs=p=>Math.max(9000,(p.v||"").split(/\s+/).length*560+4200),vidMin=l=>Math.max(1,Math.round(l.story.reduce((a,p)=>a+planMs(p),0)/60000));
+const planMs=p=>Math.max(7800,(p.v||"").split(/\s+/).length*487+3650),vidMin=l=>Math.max(1,Math.round(l.story.reduce((a,p)=>a+planMs(p),0)/60000));
 /* « À ton avis ? » : ask:["Question",["A","B","C"],bonne] sur une scène ; la question passe avant, la scène donne la réponse. Sans points. */
 function askHTML(a){return '<div class="kk">À ton avis ?</div><div class="askq">'+esc(a[0])+'</div>'+a[1].map((o,i)=>'<button class="asko" data-ask="'+i+'">'+esc(o)+'</button>').join("")+'<div class="askr" aria-live="polite">Devine, la suite te répond.</div>'}
 function subHTML(t){let pos=0;return '<div class="sub">'+String(t||"").split(/(\s+)/).map(w=>{const st=pos;pos+=w.length;return /\S/.test(w)?'<span data-c="'+st+'">'+esc(w)+'</span>':w}).join("")+'</div>'}
@@ -19,8 +19,8 @@ function video(el,l,vid){
  const bars=[...el.querySelectorAll(".story .bars b")],pl=el.querySelector("#pl");
  let ticker=0;const st=el.querySelector(".story");vid.asked=vid.asked||{};
  const show=()=>{clearTimeout(vid.t);clearInterval(ticker);setScc(l.dir);const p=l.story[vid.i];vid.max=Math.max(vid.max||0,vid.i);if(vid.on)vid.end=false;
-  pl.querySelectorAll(".pl").forEach(o=>{o.classList.remove("in");o.classList.add("out");setTimeout(()=>o.remove(),460)});
-  const n=document.createElement("div"),q=vid.started&&p.ask&&!vid.asked[vid.i];n.className="pl in"+(q?" ask":p.y==="scene"?" scn":"");n.innerHTML=q?askHTML(p.ask):planHTML(p);pl.appendChild(n);
+  pl.querySelectorAll(".pl").forEach(o=>{o.classList.remove("in");o.classList.toggle("bk",!!vid.bk);o.classList.add("out");setTimeout(()=>o.remove(),520)});
+  const n=document.createElement("div"),q=vid.started&&p.ask&&!vid.asked[vid.i];n.className="pl in"+(vid.bk?" bk":"")+(q?" ask":p.y==="scene"?" scn":"");n.innerHTML=q?askHTML(p.ask):planHTML(p);pl.appendChild(n);vid.bk=false;
   bars.forEach((b,j)=>{b.style.transition="none";b.style.width=j<vid.i||vid.end&&j===vid.i?"100%":"0%"});st.classList.toggle("asking",!!q);
   if(q){n.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{if(vid.asked[vid.i])return;const ok=+b.dataset.ask===p.ask[2],i=vid.i;vid.asked[i]=true;
     n.querySelectorAll("[data-ask]").forEach((o,j)=>{o.disabled=true;if(j===p.ask[2])o.classList.add("okk",ok?"win":"see");else if(o===b)o.classList.add("ko")});
@@ -33,11 +33,11 @@ function video(el,l,vid){
   const dur=planMs(p);
   const b=bars[vid.i];void b.offsetWidth;b.style.transition="width "+dur+"ms linear";b.style.width="100%";
   const t0=performance.now();
-  if(words.length)ticker=setInterval(()=>light(Math.floor((performance.now()-t0-700)/(dur-4200)*words.length)),110);
+  if(words.length)ticker=setInterval(()=>light(Math.floor((performance.now()-t0-600)/(dur-3650)*words.length)),110);
   vid.t=setTimeout(()=>{clearInterval(ticker);light(words.length);if(!vid.on)return;if(vid.i<l.story.length-1){vid.i++;show()}else{vid.on=false;vid.end=true;musicStop();upd();done()}},dur)};
  const upd=()=>{const pp=el.querySelector("#pp");swapIn(pp,vid.on?ic("pause",16)+"Pause":ic("play",16)+(vid.end?"Revoir":"Lecture"))};
  const done=()=>{if(vid.seen)return;vid.seen=true;vidMark(l.id);const nx=el.querySelector("#nx"),vh=el.querySelector("#vh");if(nx){nx.disabled=false;nx.classList.add("win")}if(vh)vh.textContent="Vidéo terminée : la leçon est ouverte.";snd("ok")};
- vid.prev=()=>{if(vid.i>0){vid.i--;vid.end=false;show();upd()}};
+ vid.prev=()=>{if(vid.i>0){vid.i--;vid.end=false;vid.bk=true;show();upd()}};
  const start=()=>{vid.started=true;vid.on=true;const g=el.querySelector("#gv");if(g)g.remove();musicStart(l.dir);show();upd()};
  const stopAll=()=>{vid.on=false;clearTimeout(vid.t);clearInterval(ticker);musicStop()};
  vid.stop=stopAll;
