@@ -41,8 +41,8 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .tabs button.on{flex:2.4 1 0;color:var(--onpri)}
 .tabs button .tl{display:block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .32s var(--ios),opacity .25s}
 .tabs button.on .tl{max-width:110px;opacity:1}
-.tabs button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:999px;background:var(--btn);box-shadow:0 4px 14px var(--glow),inset 0 1px 0 rgba(255,255,255,.35);opacity:0;transform:scale(.94);transition:opacity .22s,transform .3s var(--ios)}
-.tabs button.on::before{opacity:1;transform:none}
+/* La pastille glisse d'un onglet à l'autre : mêmes proportions que les boutons (1 et 2,4) */
+.tabs .tpill{--u:calc((100% - 20px)/5.4);position:absolute;top:4px;bottom:4px;left:calc(4px + var(--ti,0)*(var(--u) + 4px));width:calc(2.4*var(--u));border-radius:999px;background:var(--btn);box-shadow:0 4px 14px var(--glow),inset 0 1px 0 rgba(255,255,255,.35);transition:left .32s var(--ios)}
 .tabs button:active{transform:scale(.96);transition-duration:.1s}
 
 /* ===== Socle : cartes, lignes, boutons ===== */
@@ -1056,3 +1056,21 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .hold .enter{pointer-events:none}
 .story:has(.go) #pl,.story:has(.go) .ctl,.story:has(.go) .vguide{visibility:hidden}
 @media (max-height:700px),(max-width:360px){.story{max-height:none;aspect-ratio:auto;height:460px}.story .pl.ask{padding:38px 18px 62px}.story .askq{font-size:18px;margin-bottom:11px}.story .asko{min-height:44px;padding:8px 14px;margin-bottom:7px;font-size:15px}.story .askr{font-size:13.5px}}
+
+/* Interrupteur : s'écrase sous le doigt et pendant le glissé */
+.sw:active::after{width:33px}.sw.on:active::after{transform:translateX(14px)}
+.sw.sq.on::after{animation:sqOn .34s var(--ios)}.sw.sq:not(.on)::after{animation:sqOff .34s var(--ios)}
+@keyframes sqOn{0%{transform:translateX(0);width:27px}45%{transform:translateX(6px);width:36px}100%{transform:translateX(20px);width:27px}}
+@keyframes sqOff{0%{transform:translateX(20px);width:27px}45%{transform:translateX(5px);width:36px}100%{transform:translateX(0);width:27px}}
+/* Bonne réponse : une petite pulsation */
+.opt.win,.asko.win{animation:winP .42s var(--ios)}
+@keyframes winP{0%{transform:scale(1)}40%{transform:scale(1.03);box-shadow:0 0 0 5px color-mix(in srgb,var(--ok) 26%,transparent)}100%{transform:scale(1)}}
+/* Icône qui change en fondu */
+.icx svg{animation:icIn .26s var(--ios)}
+@keyframes icIn{from{opacity:0;filter:blur(4px);transform:scale(.8)}}
+/* Maintenir pour confirmer */
+.hdb{position:relative;overflow:hidden;-webkit-user-select:none;user-select:none;touch-action:none}.hdb span{position:relative}
+.hdb::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);transform:scaleX(0);transform-origin:left;transition:transform .2s ease-out}
+.hdb.go::before{transform:scaleX(1);transition:transform 1.2s linear}
+.hdh{margin:10px 0 0;text-align:center;font-size:13.5px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.sw.sq::after,.opt.win,.asko.win,.icx svg{animation:none!important}.tabs .tpill{transition:none}}

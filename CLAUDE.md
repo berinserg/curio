@@ -7,6 +7,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `index.html` : structure de la page (écran d'ouverture, racine de l'app) et ordre de chargement.
 - `style.css` : tout le style.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app) ; `assets/icon-192.png`, `assets/icon-512.png` + `manifest.webmanifest` : installation sur l'écran d'accueil.
+- `assets/partage.jpg` : image affichée quand on partage le lien (balises `og:` d'index.html).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `contenu/glossaire.js` : mots expliqués des leçons du socle (`GLOSS`), chargé après `lots.js`.
 - `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
@@ -89,3 +90,4 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - À retenir (`keysHTML`) : fiche mémo `keys:[["repère","texte"],…]`, 4 lignes, la dernière « À ne pas confondre ». Les leçons non converties gardent leurs 4 phrases ; toujours lire une clé avec `keyText`.
 - Leçon : vidéo, lecture, à retenir, mot du jour, exercices. Une scène peut porter `ask:["Question",[3 choix],index]` : la question s'affiche avant la scène, qui donne la réponse (sans points, `video.js`). La vidéo doit apporter des exemples absents de la lecture.
 - Grand test (`bilan.js`) : questions groupées par leçon, une barre par leçon, reprise via `curio-v1-bilan` (à part de `curio-v1`, effacé à la fin du bilan).
+- Petits gestes : `ask(…,"hold")` pour un effacement définitif (doigt appuyé 1,2 s), `swapIn(bouton,html)` pour une icône qui change, classe `win` pour la pulsation d'une bonne réponse. La pastille des onglets (`.tpill`) suit les proportions 1 / 2,4 des boutons : changer les deux ensemble.

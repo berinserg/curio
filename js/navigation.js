@@ -5,7 +5,7 @@ function shell(){
  applyTheme();
  if(!S.onboarded&&!BAD){obStart(false);return}
  document.body.classList.remove("obm");
- root.innerHTML='<div class="veil" aria-hidden="true"></div><header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb">'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
+ root.innerHTML='<div class="veil" aria-hidden="true"></div><header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb"><i class="tpill" aria-hidden="true"></i>'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
  root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
  $("#me").onclick=()=>nfOpen();
  root.querySelectorAll(".brand .bl:not(.bell),.brand .bn").forEach(e=>e.onclick=goHome);
@@ -17,6 +17,7 @@ function render(anim){
  if((!S.onboarded&&!BAD)||!$("#app")){shell();return}
  applyTheme();checkStreak();
  root.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+ $("#tb").style.setProperty("--ti",TABS.findIndex(x=>x[0]===tab));
  bellUpd();
  const ap=$("#app");ap.innerHTML=BAD?badH()+(tab==="settings"?vSettings():""):(tab==="today"?svfH():"")+{today:vToday,path:vPath,progress:vProgress,settings:vSettings}[tab]();
  if(anim){ap.className="";void ap.offsetWidth;ap.className=dir>0?"enter r":dir<0?"enter l":"enter";dir=0}
