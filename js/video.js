@@ -41,7 +41,7 @@ function video(el,l,vid){
  el.querySelector("#fw").onclick=()=>{if(!vid.started)return start();if(vid.i<l.story.length-1){vid.i++;show()}};
  el.querySelector("#pv").onclick=()=>{if(!vid.started)return start();if(vid.i>0){vid.i--;show()}};
  el.querySelector("#pp").onclick=()=>{if(!vid.started)return start();if(vid.on){stopAll();bars[vid.i].style.transition="none"}else{if(vid.i>=l.story.length-1&&bars[vid.i].style.width==="100%"){vid.i=0;vid.asked={}}vid.on=true;musicStart(l.dir);show()}upd()};
- el.querySelector("#vo").onclick=()=>{S.settings.music=!S.settings.music;save();const vo=el.querySelector("#vo");if(vo._h===undefined)vo._h="";swapIn(vo,ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence"));if(S.settings.music&&vid.on)musicStart(l.dir);else musicStop()};
+ el.querySelector("#vo").onclick=()=>{S.settings.music=!S.settings.music;SND.forced=S.settings.music;save();const vo=el.querySelector("#vo");if(vo._h===undefined)vo._h="";swapIn(vo,ic(S.settings.music?"sound":"mute",16)+(S.settings.music?"Musique":"Silence"));if(S.settings.music&&vid.on)musicStart(l.dir);else musicStop()};
  show();upd();
 }
 /* Vidéos : ton compagnon t'accompagne */
