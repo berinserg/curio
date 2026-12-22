@@ -5,6 +5,6 @@
      const LOTS=["2027-01","2027-02"];
    Ne jamais retirer un mois déjà publié : la progression en dépend.
    ===================================================================== */
-const LOTS=[];
-const LOTS_V="1";
+const LOTS=["2026-12"];
+const LOTS_V="2";
 LOTS.forEach(n=>document.write('<script src="contenu/lot-'+n+'.js?v='+LOTS_V+'"><\/script>'));

@@ -1,7 +1,7 @@
 /* Curio · Numéro de version (CURIO_V) et notes de mise à jour (NEWS) */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.5.1";
+const CURIO_V="1.5.2";
 const NEWS=[
   {v:"1.5.0",d:"2026-12-21",t:"Reviens en arrière d'un geste",s:"Balaie vers la droite pour revoir l'écran d'avant.",items:["Dans une leçon, balaie vers la droite : l'écran précédent revient, avec tes réponses telles que tu les as données.","La vidéo se regarde maintenant en entier avant la lecture. Déjà vue ? Tu peux la passer."]},
   {v:"1.4.0",d:"2026-12-21",t:"La vidéo ouvre la leçon",s:"Regarde, devine, puis lis : tout se retient mieux.",items:["Chaque leçon commence par sa vidéo. Au milieu, une question : à toi de deviner avant la réponse.","Au grand test, une barre par leçon te montre où tu en es. Tu peux quitter et reprendre à la même question."]},
