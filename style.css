@@ -1167,10 +1167,12 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .rcount small{font-size:11px}
 .sw::before{content:"";position:absolute;inset:-7px -4px}
 
-/* Onglets : icône et nom partout, largeurs égales (même barre dans toutes les apps Berinserg) */
+/* Onglets : icônes seules, le nom apparaît sous l'icône de l'onglet ouvert, largeurs égales (même barre dans toutes les apps Berinserg) */
 .tabs{border-radius:26px}
-.tabs button,.tabs button.on{flex:1 1 0;flex-direction:column;gap:3px;min-height:54px;font-size:11px;border-radius:22px}
-.tabs button .tl,.tabs button.on .tl{max-width:none;opacity:1;overflow:visible;line-height:1.1;letter-spacing:-.01em}
+.tabs button,.tabs button.on{flex:1 1 0;flex-direction:column;gap:0;min-height:54px;font-size:11px;border-radius:22px}
+.tabs button .tl{max-width:none;max-height:0;margin-top:0;line-height:14px;letter-spacing:-.01em;transition:max-height .32s var(--ios),margin-top .32s var(--ios),opacity .2s}
+.tabs button.on .tl{max-width:none;max-height:14px;margin-top:2px;opacity:1}
+@media (prefers-reduced-motion:reduce){.tabs button .tl{transition:none}}
 .tabs .tpill{--u:calc((100% - 20px)/4);width:var(--u);border-radius:22px}
 
 /* Navigation au clavier : l'élément choisi se voit (jamais affiché au doigt) */
