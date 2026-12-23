@@ -5,9 +5,10 @@ function skillView(){const sk=S.skills||{},it=SKORD.map(k=>{const v=sk[k];return
  if(!got.length)return {it,strong:[],weak:null};
  const mx=Math.max(...got.map(x=>x.v)),lo=got.reduce((a,b)=>b.v<a.v?b:a);
  return {it:ord,strong:got.filter(x=>x.v===mx).map(x=>x.n).slice(0,2),weak:lo.v<mx?lo.n:null}}
-function skillsHTML(){const s=skillView();
- return '<div class="sect">Ce que tu maîtrises</div><div class="card skc"><p class="skr">'+(s.strong.length?(s.strong.length>1?'Points forts':'Point fort')+'\u00a0: <b>'+s.strong.map(esc).join(", ")+'</b>'+(s.weak?'<br>À renforcer\u00a0: <b>'+esc(s.weak)+'</b>':''):'Tes scores apparaissent après 6 questions d\'un même type.')+'</p><div class="skg">'+
-  s.it.map(x=>'<div class="skl'+(x.v==null?' sk0':'')+'"><span>'+esc(x.n)+'</span><b>'+(x.v==null?'pas encore':x.v+'\u00a0%')+'</b><div class="bar"><i style="width:'+(x.v||0)+'%"></i></div></div>').join("")+'</div></div>'}
+/* Une barre n'apparaît qu'avec son premier score */
+function skillsHTML(){const s=skillView(),on=s.it.filter(x=>x.v!=null);
+ return '<div class="sect">Ce que tu maîtrises</div><div class="card skc"><p class="skr">'+(s.strong.length?(s.strong.length>1?'Points forts':'Point fort')+'\u00a0: <b>'+s.strong.map(esc).join(", ")+'</b>'+(s.weak?'<br>À renforcer\u00a0: <b>'+esc(s.weak)+'</b>':''):'Tes scores apparaissent après 6 questions d\'un même type.')+'</p>'+(on.length?'<div class="skg">'+
+  on.map(x=>'<div class="skl"><span>'+esc(x.n)+'</span><b>'+x.v+'\u00a0%</b><div class="bar"><i style="width:'+x.v+'%"></i></div></div>').join("")+'</div>':'')+'</div>'}
 /* Mon savoir : tableau de bord */
 function vProgress(){
  const rs=Object.values(S.results),done=rs.filter(r=>r.ok).length,q=rs.reduce((a,r)=>[a[0]+r.score,a[1]+r.total],[0,0]),rate=q[1]?Math.round(q[0]/q[1]*100):0;
@@ -40,7 +41,7 @@ function progressParts(){const okIds=LESSONS.filter(l=>S.results[l.id]&&S.result
   h+='<div class="pgr" style="'+dirStyle(d)+'"><div class="pgl"><span>'+DIRS[d].t+'</span><span class="mut">'+dn+' / '+all.length+'</span></div><div class="bar"><i style="width:'+Math.round(dn/Math.max(1,all.length)*100)+'%"></i></div></div>'});
  const prog=h;h='';
  const B=(S.bilans||[]).filter(b=>b.total>0);
- if(!B.length)h+='<p class="mut" style="margin:0;font-size:14.5px">Ton premier grand test arrive le 7e jour.</p>';
+ if(!B.length)h+='<p class="mut" style="margin:0;font-size:15px">Ton premier grand test arrive le 7e jour.</p>';
  else{const pc=b=>Math.round(b.score/b.total*100),sh=B.slice(-8),best=B.reduce((a,b)=>pc(b)>pc(a)?b:a,B[0]),avg=Math.round(B.reduce((a,b)=>a+pc(b),0)/B.length);
   h+='<div class="tch">'+sh.map(b=>'<div><span class="tv">'+pc(b)+'</span><i class="'+(b===best?"hl":"")+'" style="height:'+Math.max(6,Math.round(pc(b)*.8))+'px"></i><span>S'+b.week+'</span></div>').join("")+'</div><div class="pgl" style="margin-top:8px;flex-direction:column;align-items:flex-start;gap:2px"><span class="mut">Meilleur : semaine '+best.week+' · '+best.score+' / '+best.total+'</span><span class="mut">Moyenne aux grands tests : '+avg+' %</span></div>'}
  if(B.length)h+='<div class="bls">'+B.slice().reverse().map(b=>'<div class="row"><span class="n">Semaine '+b.week+'<br><span class="mut">'+esc(dayLong(b.date))+'</span></span><b>'+b.score+' / '+b.total+'</b></div>').join("")+'</div>';

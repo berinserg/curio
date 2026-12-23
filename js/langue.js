@@ -39,13 +39,13 @@ const normD=s=>s.replace(/[’']/g,"'").replace(/[.,;:!?«»"]/g," ").replace(/\
 function langScore(LG,ok){const c=LG.it.cat;LG.res.push(ok);S.lxp[c]=(S.lxp[c]||0)+(ok?5:1);if(ok){addXP(3);snd("ok")}else snd("ko");save()}
 /* ---------- Langue : 25 % de chaque séance, « Repère la faute » ---------- */
 function langView(LG){const it=LG.it,tot=LG.items.length;
- let h='<div class="eyb">Le mot juste · '+(LG.k+1)+' sur '+tot+' · '+LANGCAT[it.cat][0]+'</div><h1 class="ltitle" style="font-size:26px">'+esc(it.title)+'</h1>';
+ let h='<div class="eyb">Le mot juste · '+(LG.k+1)+' sur '+tot+' · '+LANGCAT[it.cat][0]+'</div><h1 class="ltitle" style="font-size:24px">'+esc(it.title)+'</h1>';
  if(it.type==="faute"){const f=LG.f,ws=it.text.split(" ");
   h+='<p class="mut" style="font-size:15px;margin:0 0 12px">'+(f.step===0?"Touche le mot qui contient une faute.":f.step===1?"Bien vu ! Choisis la bonne correction.":"")+'</p><div class="card fphr">'+ws.map((w,i)=>{const bare=w.replace(/[.,;:!?]$/,""),isBad=bare===it.bad;let c="fw";if(f.step>0&&isBad)c+=f.found?" hit":" miss";if(f.tap===i&&!isBad)c+=" bad";return '<button class="'+c+'" data-fw="'+i+'"'+(f.step>0?" disabled":"")+'>'+esc(w)+'</button>'}).join(" ")+'</div>';
   if(f.step===1)h+=it.opts.map((o,i)=>'<button class="opt" data-fo="'+i+'">'+esc(o)+'</button>').join("");
   if(f.step===2)h+=it.opts.map((o,i)=>'<button class="opt'+(i===it.a?" okk":i===f.ans?" ko":"")+'" disabled>'+esc(o)+'</button>').join("")+'<div class="fb"><b class="'+(f.ok?"ok":"bad")+'">'+(f.ok?"Bien corrigé !":f.found?"Presque : la faute était bien là.":"Ce n'est pas ça.")+'</b> '+esc(it.tip)+'</div><button class="pbtn" id="nx">'+(LG.k<tot-1?"Point suivant":"Voir mon résultat")+'</button>';
   return h}
- if(it.rule)h+='<div class="card rule"><p class="wd" style="margin:0 0 6px;font-size:16.5px">'+esc(it.rule)+'</p>'+(it.tip?'<div class="wx">'+esc(it.tip)+'</div>':'')+'</div>';
+ if(it.rule)h+='<div class="card rule"><p class="wd" style="margin:0 0 6px;font-size:17px">'+esc(it.rule)+'</p>'+(it.tip?'<div class="wx">'+esc(it.tip)+'</div>':'')+'</div>';
  const x=it.ex[LG.xi];h+='<div id="exb">'+exHTML(x,LG.st)+'</div>'+(LG.st.done?'<button class="pbtn" id="nx">'+(LG.xi<it.ex.length-1?"Suite":LG.k<tot-1?"Point suivant":"Voir mon résultat")+'</button>':x.t==="ordre"?'<button class="pbtn" id="val"'+(exReady(x,LG.st)?"":" disabled")+'>Valider</button>':'');
  return h}
 /* Retour en arrière : points déjà faits gardés tels quels (hist), et ceux à refaire défiler ensuite (fwd) */
