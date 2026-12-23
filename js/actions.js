@@ -19,6 +19,7 @@ function bind(){
   if(a==="review")openLesson(L[id],"review");
   if(a==="bilan")openBilan();
   if(a==="words")openWordQuiz();
+  if(a==="deck")openWordDeck();
   if(a==="dismiss"){S.notice="";save();render()}
   if(a==="ck")ckGo(b.dataset.k);
   if(a==="nostart"){S.noStart=true;save();render();toast("Liste masquée")}

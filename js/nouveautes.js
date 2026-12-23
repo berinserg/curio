@@ -1,8 +1,9 @@
 /* Curio · Numéro de version (CURIO_V) et notes de mise à jour (NEWS) */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.6.0";
+const CURIO_V="1.7.0";
 const NEWS=[
+  {v:"1.7.0",d:"2026-12-23",t:"Tes mots deviennent des cartes",s:"Devine le mot, puis retourne la carte.",items:["Dans ta leçon, le mot du jour est une carte : cherche son sens, puis touche-la.","Dans Mon savoir, ouvre ton carnet de mots et touche « Réviser en cartes ». À droite si tu savais, à gauche pour le revoir."]},
   {v:"1.5.0",d:"2026-12-21",t:"Reviens en arrière d'un geste",s:"Balaie vers la droite pour revoir l'écran d'avant.",items:["Dans une leçon, balaie vers la droite : l'écran précédent revient, avec tes réponses telles que tu les as données.","La vidéo se regarde maintenant en entier avant la lecture. Déjà vue ? Tu peux la passer."]},
   {v:"1.4.0",d:"2026-12-21",t:"La vidéo ouvre la leçon",s:"Regarde, devine, puis lis : tout se retient mieux.",items:["Chaque leçon commence par sa vidéo. Au milieu, une question : à toi de deviner avant la réponse.","Au grand test, une barre par leçon te montre où tu en es. Tu peux quitter et reprendre à la même question."]},
   {v:"1.2.0",d:"2026-12-16",t:"De quoi briller ce soir",s:"Chaque leçon se termine sur une histoire à raconter.",items:["À la fin d'une leçon réussie, Curio te donne la phrase à ressortir en conversation.","Mon savoir est plus clair : ta progression, tes grands tests et tes niveaux s'ouvrent d'un toucher."]},

@@ -64,6 +64,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | partage.js | Carte de profil partageable (1080 × 1920) et fenêtre de partage commune (`shareImage`) |
 | partage-carte.js | Partage d'une carte en image : redessine `.hc` sur un canvas (à garder identique à style.css) |
 | dossiers.js | Dossiers thématiques et badges |
+| mots-cartes.js | Carte du mot du jour qui se retourne (`wordCard`, `wordStep`) et paquet de cartes pour réviser le carnet (`openWordDeck`) |
 | demarrage.js | Démarrage de l'app |
 | socle.js | Socle Berinserg : fond figé sous les feuilles, rebond élastique dans les fenêtres, fenêtres et sections qui entrent et sortent en fondu (focus), glisser à gauche pour effacer une notif. Les fenêtres qui se ferment restent 0,25 s avec la classe `fx-out` : tester `.sheet:not(.fx-out)` pour savoir si une fenêtre est ouverte |
 
