@@ -61,7 +61,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
  if(!arr(w.syn,2))err(id,"word.syn : 2 ou 3 synonymes");if(!arr(w.o,3)||typeof w.a!=="number"||w.a<0||w.a>=(w.o||[]).length)err(id,"word.o / word.a : 3 choix et l'index de la bonne réponse");
  if(isStr(w.q)&&!w.q.includes("___"))err(id,"word.q doit contenir ___ à l'endroit du mot");
  /* Vidéo */
- if(!arr(l.story,6)||l.story.length>10)err(id,"story : 6 à 10 scènes (7 visées)");else{
+ if(!arr(l.story,6)||l.story.length>10)err(id,"story : 6 à 10 scènes");else{if(l.story.length!==7)warn(id,"NIVEAU : 7 scènes de vidéo attendues, environ 1 minute");
   l.story.forEach((s,i)=>{const at="story["+i+"]";
    if(s.y!=="scene")err(id,at+" : y doit valoir \"scene\"");
    if(!SCN.includes(s.sc))err(id,at+" : scène inconnue « "+s.sc+" » (possibles : "+SCN.join(", ")+")");
