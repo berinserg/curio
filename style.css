@@ -25,7 +25,8 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 #splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
 #splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#c4b5fd}
 #splash .sp-h3{width:40vmax;height:40vmax;left:calc(50% - 20vmax);top:46%;background:#fdba9b}
-#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity,filter}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity}
+.sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 
 /* ===== Socle : en-tête ===== */
