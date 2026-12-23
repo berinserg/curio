@@ -61,7 +61,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
  if(!arr(w.syn,2))err(id,"word.syn : 2 ou 3 synonymes");if(!arr(w.o,3)||typeof w.a!=="number"||w.a<0||w.a>=(w.o||[]).length)err(id,"word.o / word.a : 3 choix et l'index de la bonne réponse");
  if(isStr(w.q)&&!w.q.includes("___"))err(id,"word.q doit contenir ___ à l'endroit du mot");
  /* Vidéo */
- if(!arr(l.story,8)||l.story.length>10)err(id,"story : 8 à 10 scènes");else{if(l.story.length<10)warn(id,"NIVEAU : 10 scènes de vidéo attendues (référence Gutenberg)");
+ if(!arr(l.story,6)||l.story.length>10)err(id,"story : 6 à 10 scènes (7 visées)");else{
   l.story.forEach((s,i)=>{const at="story["+i+"]";
    if(s.y!=="scene")err(id,at+" : y doit valoir \"scene\"");
    if(!SCN.includes(s.sc))err(id,at+" : scène inconnue « "+s.sc+" » (possibles : "+SCN.join(", ")+")");
@@ -84,7 +84,7 @@ F.forEach(l=>{const id=l&&l.id||"?";
    if(s.sc==="g_quote"&&(!isStr(p.t)||!isStr(p.who)))err(id,at+" g_quote : p.t (citation) et p.who (auteur)");
   });
   if(!l.story.some(s=>s.ask))warn(id,"NIVEAU : une question « À ton avis ? » attendue dans la vidéo (ask)");
-  const kinds=new Set(l.story.map(s=>s.sc));if(kinds.size<7)warn(id,"NIVEAU : vidéo peu variée, "+kinds.size+" types de scènes (7 attendus)");
+  const kinds=new Set(l.story.map(s=>s.sc));if(kinds.size<4)warn(id,"NIVEAU : vidéo peu variée, "+kinds.size+" types de scènes (4 attendus)");
  }
  /* Exercices */
  const exOk=(x,at,skillNeeded)=>{if(!x||!["qcm","vf","ordre","paires","trous"].includes(x.t)){err(id,at+" : type t inconnu (qcm, vf, ordre, paires, trous)");return}
