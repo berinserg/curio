@@ -171,7 +171,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .story .te2 b{display:block;font-size:14px;opacity:.7}.story .te2 span{font-size:17px;line-height:1.35}
 .story .ap{opacity:0;animation:apIn .7s cubic-bezier(.32,.72,0,1) forwards}
 @keyframes apIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.story .tz{position:absolute;top:0;bottom:56px;z-index:3;border:0;background:transparent}.story .tz.l{left:0;width:35%}.story .tz.r{right:0;width:65%}
+.story .tz{position:absolute;top:0;bottom:56px;z-index:3;border:0;background:transparent}.story .tz{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}.story .tz.l{left:0;width:35%}.story .tz.r{right:0;width:65%}
 .story .ctl{position:absolute;left:12px;right:12px;bottom:12px;z-index:5;display:flex;gap:8px;justify-content:space-between}
 .story .ctl button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
 .story .go{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(11,11,13,.55);border:0;color:#fff;font-size:16px;font-weight:600}
@@ -1084,8 +1084,6 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .lsn.swp{overflow-x:hidden;animation:none;box-shadow:0 0 44px rgba(0,0,0,.12);will-change:translate}
 .swi{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto}
 .vhint{text-align:center;margin-top:10px;text-wrap:balance}
-.vhint.nud{animation:nud .4s var(--ios)}
-@keyframes nud{30%{transform:scale(1.04);color:var(--ink,inherit)}}
 /* Réglages (1.6.0, même modèle que MonBudget) : lignes façon iPhone, une couleur par thème */
 .sgh{font-size:15px;font-weight:600;color:var(--mut);margin:24px 20px 8px}
 .card.sg{padding:4px 20px;margin-bottom:0}
