@@ -661,11 +661,11 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .gainc .cslot{width:46%!important;margin:12px auto 6px!important}
 .cv-stage .hc.big{width:min(70vw,290px)}
 .rv-card .hc.big{width:min(72vw,300px)}
-.ia3 .hc{width:118px!important;top:18px;left:76px}
+.ia3 .hc{position:absolute;width:118px!important;top:18px;left:76px}
 .cart2 .tw{animation:itw 2.6s ease-in-out infinite}
 
 .sl-art{flex-direction:column}
-.ia3 .hc{width:118px!important;top:18px;left:76px}
+.ia3 .hc{position:absolute;width:118px!important;top:18px;left:76px}
 .ia3 .f1{left:76px}
 /* Cartes de langue : design typographique */
 .hc.lc .hc-in{background:radial-gradient(120% 80% at 0% 0%,var(--dbg2),transparent 65%),radial-gradient(90% 70% at 100% 100%,var(--d1),transparent 70%),var(--dbg1)}
@@ -730,7 +730,7 @@ body{touch-action:pan-y;position:relative}
 body.obm{padding-bottom:0}
 body.obm .ob{min-height:calc(100dvh - 12px - env(safe-area-inset-top,0px))}
 body.obm .ob .foot{background:none;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-body.obm .ob.intro .sl{min-height:0;flex:0 0 100%}
+body.obm .ob.intro .sl{overflow:hidden;min-height:0;flex:0 0 100%}
 body.obm .ob.intro .car{flex:1;min-height:0}
 .ob .skip{display:none}
 /* Sélecteur 5 / 10 / 15 */
@@ -784,7 +784,7 @@ body.obm .ob.intro .car{flex:1;min-height:0}
 .dbl summary b{display:inline-flex;align-items:center;gap:8px}
 .dbl .wdi{padding:8px 0;border-top:1px solid var(--line)}.dbl .wdi .wd{font-size:14.5px;margin:4px 0 0}
 .dbl .fromb{margin:8px 0 12px}
-body.obm .ob.intro{height:calc(100dvh - 12px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden}
+body.obm .ob.intro{margin:0 -16px;padding-left:16px;padding-right:16px;height:calc(100dvh - 12px - env(safe-area-inset-top,0px));min-height:0;overflow:hidden}
 body.obm .ob.intro .sl-art{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;justify-content:center}
 .nwb{background:#7b6cf6;color:#fff;font-size:12px;font-weight:600;line-height:1}
 .cleft{text-align:center;font-size:13.5px;margin:10px 0 0}
@@ -1150,3 +1150,5 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .dkd .fromb,.dkd .pbtn{flex:1;margin-top:0}
 .dbl .pbtn{margin-top:16px}.dbl .pbtn+.fromb{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.fci,.dkb{transition:none}}
+/* Dans un navigateur (Safari, Instagram) : les halos se fondent avant les barres au lieu d'être coupés net. App installée : plein écran, inchangé */
+@media (display-mode:browser){body::before,.lsn::before{background:radial-gradient(62% 30% at 0% 20%,var(--g1),transparent 72%),radial-gradient(60% 38% at 100% 34%,var(--g2),transparent 72%),radial-gradient(72% 40% at 0% 62%,var(--g3),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}}
