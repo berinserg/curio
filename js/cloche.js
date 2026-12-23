@@ -23,14 +23,14 @@ function nfOpen(){const m=document.createElement("div");m.className="sheet nfsh"
   else if(a==="del"){nfRead(k,2);if(k.startsWith("news:"))S.seenV=NEWS[0].v;save();draw();bellUpd(true)}
   else if(a==="news"){nfRead(k,2);S.seenV=NEWS[0].v;save();m.remove();bellUpd(true);newsSheet()}
   else if(a==="go"){nfRead(k,2);save();m.remove();bellUpd(true);go("today")}
-  else if(a==="set"){m.remove();bellUpd(true);tab="settings";rg="a";render(true)}
-  else if(a==="bk"){nfRead(k,2);save();m.remove();bellUpd(true);tab="settings";rg="d";render(true)}};
+  else if(a==="set"){m.remove();bellUpd(true);tab="settings";rg="rappel";render(true)}
+  else if(a==="bk"){nfRead(k,2);save();m.remove();bellUpd(true);tab="settings";rg="copie";render(true)}};
  document.body.appendChild(m)}
 function newsSheet(){const m=document.createElement("div");m.className="sheet nfsh";
  m.innerHTML='<div class="card nfc news"><div class="nfh"><h2>Nouveautés</h2><button class="nfx" data-r="0" aria-label="Fermer">'+ic("x",18)+'</button></div>'+NEWS.map((n,i)=>'<div class="nwv'+(i?" old":"")+'"><div class="nwh"><span class="nwb">'+n.v+'</span><b>'+esc(n.t)+'</b><span class="mut">'+esc(dayLong(n.d))+'</span></div><ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'<button class="pbtn" data-r="0">Super !</button></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}
 try{setInterval(()=>bellUpd(),30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bellUpd()})}catch(e){};
 /* Bandeaux de protection des données (communs aux apps Berinserg) */
-function badH(){return '<div class="card warnc"><b>Ta sauvegarde n’a pas pu être lue</b><div class="mut">Pour la protéger, Curio n’enregistre plus rien. Envoie-toi la copie, puis restaure une sauvegarde dans Réglages › Mes données et aide ou écris à @berinserg.</div><button class="fromb" onclick="badSend()">Envoyer la copie</button></div>'}
+function badH(){return '<div class="card warnc"><b>Ta sauvegarde n’a pas pu être lue</b><div class="mut">Pour la protéger, Curio n’enregistre plus rien. Envoie-toi la copie, puis restaure une sauvegarde dans Réglages › Copie de secours ou écris à @berinserg.</div><button class="fromb" onclick="badSend()">Envoyer la copie</button></div>'}
 function svfH(){return '<div class="card warnc" id="svf"'+(SVF?'':' style="display:none"')+'><b>Tes derniers progrès ne sont pas enregistrés</b><div class="mut">Le stockage du téléphone est peut-être plein, ou tu es en navigation privée.</div></div>'}
 function badSend(){const t=BAD||"",fb=()=>dlSave("curio-copie-de-secours.txt",t,"Copie enregistrée");try{if(navigator.share){navigator.share({title:"Curio, copie de secours",text:t}).catch(e=>{if(!e||e.name!=="AbortError")fb()});return}}catch(e){}fb()}

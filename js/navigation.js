@@ -27,6 +27,6 @@ function render(anim){
 /* Glisser entre les onglets (comme MonBudget) */
 let tx=0,ty=0;
 document.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-document.addEventListener("touchend",e=>{if(!S.onboarded||ob||$(".lsn")||$(".sheet:not(.fx-out)"))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)<60||Math.abs(dy)>45||Math.abs(dx)<Math.abs(dy)*2)return;if(e.target.closest&&e.target.closest("input,textarea,.chips"))return;const i=TABS.findIndex(x=>x[0]===tab)+(dx<0?1:-1);if(i>=0&&i<TABS.length)go(TABS[i][0])},{passive:true});
+document.addEventListener("touchend",e=>{if(!S.onboarded||ob||$(".lsn")||$(".sheet:not(.fx-out)"))return;const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;if(Math.abs(dx)<60||Math.abs(dy)>45||Math.abs(dx)<Math.abs(dy)*2)return;if(e.target.closest&&e.target.closest("input,textarea,.chips"))return;if(tab==="settings"&&rg&&dx>0){rgo(null);return}const i=TABS.findIndex(x=>x[0]===tab)+(dx<0?1:-1);if(i>=0&&i<TABS.length)go(TABS[i][0])},{passive:true});
 ["gesturestart","gesturechange","gestureend"].forEach(n=>document.addEventListener(n,e=>e.preventDefault(),{passive:false}));
 document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});

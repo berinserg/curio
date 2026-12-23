@@ -2,7 +2,7 @@
 /* ---------- Actions ---------- */
 function bind(){
  root.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
- root.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>{rg=b.dataset.rg||null;dir=rg?1:-1;render(true);window.scrollTo(0,0)});
+ root.querySelectorAll("[data-rg]").forEach(b=>b.onclick=()=>rgo(b.dataset.rg));
  root.querySelectorAll("[data-acc]").forEach(b=>b.onclick=()=>{S.settings.accent=b.dataset.acc;save();applyAccent();render();snd("tap")});
  root.querySelectorAll("[data-dur]").forEach(b=>b.onclick=()=>{S.profile.minutes=b.dataset.dur;save();render()});
  root.querySelectorAll("[data-qod]").forEach(b=>b.onclick=()=>{const l=currentLesson(),x=qodEx(l);if(!x)return;const v=x.t==="vf"?b.dataset.qod==="true":+b.dataset.qod,ok=v===x.a;S.qod={date:today(),id:l.id,ans:v,ok};if(ok)addXP(2);snd(ok?"ok":"ko");save();render()});
@@ -12,7 +12,7 @@ function bind(){
  root.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>{S.settings.voiceURI=b.dataset.vc;save();pickVoice();render();sayDemo()});
  root.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();render();sayDemo()});
  root.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.theme;save();render()});
- const nm=$("#nm");if(nm)nm.onchange=()=>{S.profile.name=nm.value.replace(/\s+/g," ").trim().slice(0,24);save();toast(S.profile.name?"Prénom enregistré":"Prénom retiré")};
+ const nm=$("#nm");if(nm)nm.onchange=()=>{S.profile.name=nm.value.replace(/\s+/g," ").trim().slice(0,24);save();render();toast(S.profile.name?"Prénom enregistré":"Prénom retiré")};
  root.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act,id=b.dataset.id;
   if(a==="start")openLesson(L[id],"daily");
   if(a==="open")openLesson(L[id],S.results[id]&&S.results[id].ok?"reread":"preview");

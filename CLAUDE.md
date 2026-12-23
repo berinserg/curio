@@ -49,7 +49,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | cartes-langue.js | Cartes de langue (une par règle maîtrisée) |
 | parcours.js | Onglet Parcours |
 | progres.js | Onglet Progrès / Mon savoir (tableau de bord) |
-| reglages.js | Onglet Réglages (liste façon iOS), durée de séance |
+| reglages.js | Onglet Réglages (même modèle que MonBudget : `srow` = ligne avec icône et valeur, `sgrp` = groupe, `stog` = interrupteur), une page par réglage (`rgo`), durée de séance |
 | actions.js | Actions des boutons (bind) |
 | voix.js | Voix de lecture (synthèse vocale) |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |

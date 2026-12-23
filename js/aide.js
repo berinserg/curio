@@ -2,12 +2,12 @@
 /* C1 : « Pour bien démarrer », la première semaine */
 const standalone=()=>{try{return !!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)}catch(e){return false}};
 function startC(){if(S.noStart)return"";if(!S.since)S.since=today();const a=S.since.split("-"),age=Math.floor((new Date()-new Date(+a[0],+a[1]-1,+a[2]))/864e5);if(age>7)return"";
- const ST=[[Object.values(S.results).some(r=>r&&r.ok),"Fais ta première séance","Aujourd'hui · Ta séance du jour","seance"],[!!S.settings.remindSet,"Règle l'heure de ton rappel","Réglages · Mon app","rappel"],[standalone(),"Ajoute Curio à ton écran d'accueil","Safari · Partager","ecran"],[!!S.bkAt,"Copie ta sauvegarde","Réglages · Mes données et aide","sauve"]],n=ST.filter(x=>x[0]).length;
+ const ST=[[Object.values(S.results).some(r=>r&&r.ok),"Fais ta première séance","Aujourd'hui · Ta séance du jour","seance"],[!!S.settings.remindSet,"Règle l'heure de ton rappel","Réglages · Rappel","rappel"],[standalone(),"Ajoute Curio à ton écran d'accueil","Safari · Partager","ecran"],[!!S.bkAt,"Copie ta sauvegarde","Réglages · Copie de secours","sauve"]],n=ST.filter(x=>x[0]).length;
  if(n===ST.length)return"";
  return '<div class="sect">Pour bien démarrer</div><div class="card stc"><div class="stch"><span class="mut">Quatre gestes pour bien profiter de Curio</span><span class="stcn">'+n+' / '+ST.length+'</span></div>'+ST.map(x=>'<button class="stcr'+(x[0]?" ok":"")+'" data-act="ck" data-k="'+x[3]+'"><span class="stcc"></span><span class="stct"><b>'+x[1]+'</b><span class="mut">'+x[2]+'</span></span>'+(x[0]?"":ic("right",16))+'</button>').join("")+'<button class="stch2" data-act="nostart">Masquer cette liste</button></div>'}
 function ckGo(k){if(k==="seance"){const h=$(".hero");if(h)h.scrollIntoView({behavior:"smooth",block:"center"});return}
- if(k==="rappel"){tab="settings";rg="a";render(true);return}
- if(k==="sauve"){tab="settings";rg="d";render(true);return}
+ if(k==="rappel"){tab="settings";rg="rappel";render(true);return}
+ if(k==="sauve"){tab="settings";rg="copie";render(true);return}
  if(k==="ecran"){const m=document.createElement("div");m.className="sheet";m.innerHTML='<div class="card" style="text-align:left"><h2>Curio sur ton écran d\'accueil</h2><ol class="hs"><li>Ouvre Curio dans <b>Safari</b>.</li><li>Touche le bouton <b>Partager</b> (le carré avec une flèche).</li><li>Choisis <b>Sur l\'écran d\'accueil</b>, puis <b>Ajouter</b>.</li></ol><p class="mut" style="font-size:14px;margin:8px 0 0">Curio s\'ouvrira alors en plein écran, comme une vraie app.</p><button class="pbtn" data-r="0">J\'ai compris</button></div>';m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}}
 /* C2 : revoir la présentation et les mots de l'app */
 function replayIntro(){ob={edit:false,i:0,p:JSON.parse(JSON.stringify(S.profile)),start:"today",replay:true,slide:0};renderOb()}
