@@ -1,7 +1,7 @@
 /* Curio · Cartes qui s'agrandissent depuis leur place et y retournent (bouton ou balayage), avec l'écran d'accueil qui recule et se floute derrière */
 /* find() renvoie l'élément touché ; il est rappelé à la fermeture, car l'écran a été redessiné entre-temps.
    el : une leçon (.lsn) entière, ou une fenêtre .cardview (dans ce cas seule la carte .hc.big voyage). */
-const ZIN=420,ZOUT=300,ZBACK=.94;
+const ZIN=540,ZOUT=430,ZBACK=.95;
 const zmApp=()=>document.getElementById("app");
 /* Élément d'une leçon sur l'écran : sa grande carte, sa ligne ou sa petite carte de collection */
 const zmLesson=(id,mode)=>()=>{const b=root.querySelector('[data-act][data-id="'+id+'"]');return b?b.closest(".hero")||b:mode==="daily"?root.querySelector(".hero"):root.querySelector('[data-card="'+id+'"]')};
@@ -30,7 +30,7 @@ function zmPut(el,t,ms){
   if(t){const o=c.style.translate,s=c.style.scale,q=c.style.transition;c.style.transition="none";c.style.translate=c.style.scale="none";const r=c.getBoundingClientRect();c.style.translate=o;c.style.scale=s;void c.offsetWidth;c.style.transition=q;
    c.style.translate=(t.x+t.w/2-r.left-r.width/2)+"px "+(t.y+t.h/2-r.top-r.height/2)+"px";c.style.scale=t.w/c.offsetWidth}
   else{c.style.translate="0px 0px";c.style.scale="1"}
-  zmSide(el).forEach(n=>{zmTr(n,ms&&(t?140:260),["opacity","translate"],t||!ms?0:120);n.style.opacity=t?0:1;n.style.translate=t?"0 16px":"0 0"});return}
+  zmSide(el).forEach(n=>{zmTr(n,ms&&(t?200:340),["opacity","translate"],t||!ms?0:120);n.style.opacity=t?0:1;n.style.translate=t?"0 16px":"0 0"});return}
  zmTr(el,ms,["translate","scale","clip-path"]);
  if(t){const k=t.w/el.offsetWidth;el.style.translate=t.x+"px "+t.y+"px";el.style.scale=k;el.style.clipPath="inset(0 0 "+Math.max(0,el.offsetHeight-t.h/k)+"px 0 round "+t.rad/k+"px)"}
  else{el.style.translate="0px 0px";el.style.scale="1";el.style.clipPath="inset(0 0 0px 0 round "+(ms?36:0)+"px)"}}
@@ -50,7 +50,7 @@ function zoomIn(el,find){
  const c=el._zc;el.classList.add("zm","zmd");el._zi=1;zmVeil(el);zmPut(el,t,0);
  const w=c?zmCopy(c,t,t.w/c.offsetWidth,0):zmCopy(el,t,t.w/el.offsetWidth,el.scrollTop);el.style.setProperty("--zy",el.scrollTop+"px");
  zmText(el,0,0);zmHide(el,t);void el.offsetWidth;
- zmPut(el,null,ZIN);zmTr(w,c?220:130,["opacity"],c?40:0);w.style.opacity=0;zmText(el,1,220,90);zmTr(el._zv,ZIN,["opacity"]);el._zv.style.opacity=1;zmDepth(ZBACK,ZIN);
+ zmPut(el,null,ZIN);zmTr(w,c?300:190,["opacity"],c?40:0);w.style.opacity=0;zmText(el,1,340,80);zmTr(el._zv,ZIN,["opacity"]);el._zv.style.opacity=1;zmDepth(ZBACK,ZIN);
  el._zt=setTimeout(()=>zmRest(el),ZIN+20)}
 /* after() redessine l'écran avant le retour : la carte se range dans l'écran à jour */
 function zoomOut(el,after){
@@ -59,20 +59,20 @@ function zoomOut(el,after){
  const drag=el._zg;
  el._zx=1;el.inert=true;el.classList.add("zm","zmd","zmg");if(after)after();
  const t=zmSpot(el._zf),c=el._zc,v=zmVeil(el,1);
- if(!drag){el.style.setProperty("--zy",el.scrollTop+"px");zmPut(el,null,0);zmDepth(ZBACK)}
+ if(!drag){el.style.setProperty("--zy",el.scrollTop+"px");zmPut(el,null,0);if(!c)el.style.clipPath="inset(0 0 0px 0 round 36px)";zmDepth(ZBACK)}
  void el.offsetWidth;
- if(t){const w=c?zmCopy(c,t,t.w/c.offsetWidth,0):zmCopy(el,t,t.w/el.offsetWidth,el.scrollTop);w.style.opacity=0;zmHide(el,t);void w.offsetWidth;zmPut(el,t,ZOUT);zmText(el,0,80);zmTr(w,150,["opacity"],70);w.style.opacity=1}
+ if(t){const w=c?zmCopy(c,t,t.w/c.offsetWidth,0):zmCopy(el,t,t.w/el.offsetWidth,el.scrollTop);w.style.opacity=0;zmHide(el,t);void w.offsetWidth;zmPut(el,t,ZOUT);zmText(el,0,120);zmTr(w,220,["opacity"],25);w.style.opacity=1}
  else{/* Sa place n'est plus à l'écran : simple sortie en fondu */
   const n=c||el;zmTr(n,ZOUT,["translate","scale","opacity"]);n.style.opacity=0;if(drag)n.style.translate="100vw 0px";else n.style.scale=".94";if(c)zmSide(el).forEach(x=>{zmTr(x,140,["opacity"]);x.style.opacity=0})}
  zmTr(v,ZOUT,["opacity"]);v.style.opacity=0;zmDepth(null,ZOUT);
  setTimeout(()=>{if(el._zh)el._zh.style.visibility="";v.remove();el.className="fx-out";el.remove()},ZOUT+10)}
 /* Fermeture sans retour (on part vers un autre écran) */
 function zoomDrop(el){clearTimeout(el._zt);const v=el._zv;if(el._zi)zmRest(el);if(v){zmTr(v,220,["opacity"]);v.style.opacity=0;setTimeout(()=>v.remove(),240)}zmDepth(null);el.remove()}
-/* Balayage : l'écran suit le doigt et rétrécit (appelé par swipeBack) */
+/* Balayage : l'écran suit le doigt et rétrécit (appelé par swipeBack). L'écran derrière reste immobile pendant le geste : son flou n'est pas recalculé à chaque image */
 function zoomGrab(el){if(calmFx())return;el._zg=1;el.classList.add("zm","zmd");el.style.setProperty("--zy",el.scrollTop+"px");zmVeil(el,1)}
 function zoomDrag(el,dx,dy){if(calmFx())return;const c=el._zc,n=c||el,W=innerWidth,p=Math.min(1,Math.max(0,dx)/W),k=1-.3*p;
  n.style.transition="none";n.style.scale=k;
- if(c){c.style.translate=dx*.9+"px "+dy*.4+"px";zmSide(el).forEach(x=>{x.style.transition="none";x.style.opacity=Math.max(0,1-p*3)})}
+ if(c){c.style.translate=dx*.9+"px "+dy*.4*Math.min(1,p*4)+"px";zmSide(el).forEach(x=>{x.style.transition="none";x.style.opacity=Math.max(0,1-p*3)})}
  else{el.style.translate=Math.max(0,dx)*.85+"px "+(el.offsetHeight*(1-k)/2+dy*.3*Math.min(1,p*4))+"px";el.style.clipPath="inset(0 0 0px 0 round 36px)"}
- const v=zmVeil(el,1);v.style.transition="none";v.style.opacity=1-.55*p;zmDepth(ZBACK+.04*p)}
+ const v=zmVeil(el,1);v.style.transition="none";v.style.opacity=1-.55*p;if(!zmApp().style.scale)zmDepth(ZBACK)}
 function zoomBack(el){el._zg=0;if(calmFx())return;el._zi=1;zmPut(el,null,ZOUT);const v=zmVeil(el,1);zmTr(v,ZOUT,["opacity"]);v.style.opacity=1;zmDepth(ZBACK,ZOUT);el._zt=setTimeout(()=>zmRest(el),ZOUT+20)}

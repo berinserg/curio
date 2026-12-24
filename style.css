@@ -1194,6 +1194,8 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .sheet.cardview.zmd .cv-stage{position:relative;z-index:2}.sheet.cardview.zmd .hc.big{z-index:3}
 .zmg{pointer-events:none}
 .zmv{position:fixed;inset:0;z-index:39;pointer-events:none;background:var(--fx-ov);-webkit-backdrop-filter:var(--fx-bl);backdrop-filter:var(--fx-bl);will-change:opacity}
+.zmv:not(.c){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+body:has(>.zmv) #app{will-change:scale}
 .zmv.c{z-index:59;background:rgba(6,6,12,.82)}
 .zmc{position:absolute;left:0;width:100%;z-index:9;overflow:hidden;pointer-events:none;background:var(--co-plein)}
 .hc .zmc{background:none}
