@@ -10,11 +10,14 @@ function tilt(card){
  const reset=()=>card.classList.remove("live");
  card.addEventListener("pointerdown",e=>set(e.clientX,e.clientY));card.addEventListener("pointermove",e=>set(e.clientX,e.clientY));
  ["pointerup","pointerleave","pointercancel"].forEach(ev=>card.addEventListener(ev,reset))}
-function openCard(l){const t=rarityOf(l.id),m=document.createElement("div");m.className="sheet cardview";
+/* find : d'où part la carte (par défaut sa place dans la collection) */
+function openCard(l,find){const t=rarityOf(l.id),m=document.createElement("div");m.className="sheet cardview";
  m.innerHTML='<div class="cv-stage">'+(t<0?cardBack("big"):holoCard(l,t,"big"))+'<div class="cv-hint">Fais glisser ton doigt sur la carte</div>'+(t<0?'':shareBtn('data-shcard="'+l.id+'"',"shpill"))+'</div><div class="card cv-info" style="'+dirStyle(l.dir)+'"><h2>Faire monter cette carte</h2>'+RSTEPS.map((s,i)=>'<div class="rstep'+(i<=t?" on":"")+'"><span class="rg t'+i+'">'+gem(i)+'</span><span class="rs"><b>'+s[0]+'</b><small>'+s[1]+'</small></span>'+(i<=t?'<span class="rok">'+ic("check",16)+'</span>':'')+'</div>').join("")+
   '<h2 style="margin-top:16px">L\'essentiel</h2>'+keysHTML(l,true)+(l.tell?'<h2 style="margin-top:8px">À raconter</h2><div class="tell">'+esc(l.tell[0])+'</div>':'')+'<div class="duo"><button class="fromb" data-r="0">Fermer</button><button class="pbtn" data-r="1">Revoir la leçon</button></div></div>';
- m.onclick=e=>{const b=e.target.closest("[data-r]");if(b||e.target===m||e.target.classList.contains("cv-stage")){m.remove();if(b&&b.dataset.r==="1")openLesson(l,"reread")}};
- document.body.appendChild(m);const c=m.querySelector(".hc.big");if(c)tilt(c);snd("tap")}
+ m.onclick=e=>{const b=e.target.closest("[data-r]");if(b||e.target===m||e.target.classList.contains("cv-stage")){if(b&&b.dataset.r==="1"){zoomDrop(m);openLesson(l,"reread",true)}else zoomOut(m)}};
+ document.body.appendChild(m);const c=m.querySelector(".hc.big");if(c)tilt(c);cardZoom(m,find||(()=>root.querySelector('[data-card="'+l.id+'"] .hc')));snd("tap")}
+/* Une carte part de sa place ; balayer à côté d'elle, ou depuis le bord, la renvoie d'où elle vient */
+function cardZoom(m,find){zoomIn(m,find);swipeBack(m,{can:()=>false,vid:()=>null,out:()=>true,close:()=>zoomOut(m),no:".hc.big"})}
 /* Rattrapage : au bilan du 7e jour, une seule carte par semaine parmi les défis ratés ; sans-faute exigé, aucun point.
    S.expert[id].rt = score du rattrapage, S.xretry = {n: semaine, id, sc, tot} */
 function canRetry(id){const x=S.expert[id];return !!(x&&L[id]&&L[id].expert&&rarityOf(id)>=0&&rarityOf(id)<2&&x.rt==null&&!(S.xretry&&S.xretry.n===S.week.n)&&days().some(d=>d.id===id))}

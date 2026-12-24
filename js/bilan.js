@@ -15,7 +15,7 @@ function openBilan(){COMBO=0;
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  let xi=RS?RS.xi:0,xst=RS?RS.xst:exState(xs[0]);const res=RS?RS.res:[];if(RS)COMBO=RS.combo||0;
  const keep=()=>{try{localStorage.setItem(BILK,JSON.stringify({k:bilKey(),xs,xi,xst,res,combo:COMBO}))}catch(e){}};
- const close=()=>{el.remove();render()},wxH=()=>{const x=S.xweek;return x&&x.n===S.week.n?'<div class="xmeta"><span>Défi relevé : '+x.sc+' / '+x.tot+'</span></div>':'<button class="fromb" id="wxp">Relever le défi</button>'},
+ const close=()=>zoomOut(el,render),wxH=()=>{const x=S.xweek;return x&&x.n===S.week.n?'<div class="xmeta"><span>Défi relevé : '+x.sc+' / '+x.tot+'</span></div>':'<button class="fromb" id="wxp">Relever le défi</button>'},
   /* Rattrapage : une seule carte au choix parmi les défis ratés de la semaine */
   rtH=()=>{const r=S.xretry,hd='<div class="xpert">Rattrapage</div>';if(r&&r.n===S.week.n&&L[r.id])return hd+'<h2 style="margin-top:8px">'+esc(L[r.id].title)+'</h2><p class="mut" style="font-size:15px;margin:6px 0 0">'+(r.sc>=r.tot?"Sans-faute : ta carte est maintenant "+RAR[rarityOf(r.id)].n+".":"Ta carte garde son rang : "+RAR[Math.max(0,rarityOf(r.id))].n+".")+'</p><div class="xmeta"><span>Rattrapage : '+r.sc+' / '+r.tot+'</span></div>';
    const c=[...new Set(ids)].filter(canRetry);return c.length?hd+'<h2 style="margin-top:8px">'+(c.length>1?"Sauve une de tes cartes":"Sauve ta carte")+'</h2><p class="mut" style="font-size:15px;margin:6px 0 4px">'+(c.length>1?"Choisis un seul défi raté cette semaine. ":"Une dernière chance pour ton défi raté. ")+'Réponds juste aux 3 questions et la carte devient Épique.</p><div class="rtl">'+c.map(id=>'<button data-rt="'+id+'">'+holoCard(L[id],rarityOf(id),"xs")+'<span><b>'+esc(L[id].title)+'</b><small>Défi : '+S.expert[id].sc+' / '+S.expert[id].tot+'</small></span>'+ic("right",16)+'</button>').join("")+'</div><div class="xmeta"><span>Un seul rattrapage par semaine</span><span>Sans points</span></div>':""};
@@ -52,5 +52,5 @@ function openBilan(){COMBO=0;
   const v=el.querySelector("#val");if(v)v.onclick=fin;
   const nx=el.querySelector("#nx");if(nx)nx.onclick=()=>{xi++;if(xi<xs.length)xst=exState(xs[xi]);draw();el.scrollTop=0;hold(el)};
  }
- draw();
+ draw();zoomIn(el,()=>root.querySelector(".hero"));
 }

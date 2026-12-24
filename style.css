@@ -1183,3 +1183,17 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 :is(button,a,summary,[role=button],[tabindex]):focus-visible{outline:2.5px solid var(--lavh);outline-offset:2px}
 /* Niveau : texte blanc lisible sur toutes les couleurs d'accent */
 .mel .lvl{background:color-mix(in srgb,var(--bar1) 56%,#14122e)}
+
+/* Cartes qui s'agrandissent depuis leur place (zoom.js) */
+.lsn.zm,.sheet.cardview.zm,html body .sheet.cardview.zm>.card{animation:none}
+.lsn.zmd{transform-origin:0 0;will-change:translate,scale,clip-path}
+.zmd>*{pointer-events:none}
+.lsn.zmd::before{position:absolute;inset:var(--zy,0) 0 auto;height:100%}
+.sheet.cardview{overflow-x:hidden}
+.sheet.cardview.zm{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.sheet.cardview.zmd .cv-stage{position:relative;z-index:2}.sheet.cardview.zmd .hc.big{z-index:3}
+.zmg{pointer-events:none}
+.zmv{position:fixed;inset:0;z-index:39;pointer-events:none;background:var(--fx-ov);-webkit-backdrop-filter:var(--fx-bl);backdrop-filter:var(--fx-bl);will-change:opacity}
+.zmv.c{z-index:59;background:rgba(6,6,12,.82)}
+.zmc{position:absolute;left:0;width:100%;z-index:9;overflow:hidden;pointer-events:none;background:var(--co-plein)}
+.hc .zmc{background:none}

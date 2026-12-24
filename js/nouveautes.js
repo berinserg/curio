@@ -1,8 +1,9 @@
 /* Curio · Numéro de version (CURIO_V) et notes de mise à jour (NEWS) */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.8.3";
+const CURIO_V="1.9.0";
 const NEWS=[
+  {v:"1.9.0",d:"2026-12-24",t:"Tes cartes prennent vie",s:"Elles s’ouvrent depuis leur place et y retournent.",items:["Touche une leçon ou une carte : elle grandit depuis l’endroit où elle se trouve.","Balaie vers la droite depuis le bord pour la refermer : elle suit ton doigt et reprend sa place."]},
   {v:"1.8.0",d:"2026-12-23",t:"Un petit coup de neuf",s:"Des onglets plus clairs et des cartes plus lisibles.",items:["Le nom de l’onglet ouvert s’affiche sous son icône.","Ta séance du jour passe en premier dès l'ouverture.","Les cartes de ta collection se lisent mieux, sans avoir à les ouvrir."]},
   {v:"1.7.0",d:"2026-12-23",t:"Tes mots deviennent des cartes",s:"Devine le mot, puis retourne la carte.",items:["Dans ta leçon, le mot du jour est une carte : cherche son sens, puis touche-la.","Dans Mon savoir, ouvre ton carnet de mots et touche « Réviser en cartes ». À droite si tu savais, à gauche pour le revoir."]},
   {v:"1.5.0",d:"2026-12-21",t:"Reviens en arrière d'un geste",s:"Balaie vers la droite pour revoir l'écran d'avant.",items:["Dans une leçon, balaie vers la droite : l'écran précédent revient, avec tes réponses telles que tu les as données.","La vidéo se regarde maintenant en entier avant la lecture. Déjà vue ? Tu peux la passer."]},

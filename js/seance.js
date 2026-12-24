@@ -74,7 +74,8 @@ const VUK="curio-v1-vues";
 function vidSeen(id){if(S.results[id])return true;try{return (JSON.parse(localStorage.getItem(VUK))||[]).includes(id)}catch(e){return false}}
 function vidMark(id){if(vidSeen(id))return;let a=[];try{a=JSON.parse(localStorage.getItem(VUK))||[]}catch(e){}a.push(id);try{localStorage.setItem(VUK,JSON.stringify(a))}catch(e){}}
 function vidForget(){try{localStorage.removeItem(VUK)}catch(e){}}
-function openLesson(l,mode){
+/* quiet : pas d'agrandissement à l'ouverture (on arrive d'une autre fenêtre) */
+function openLesson(l,mode,quiet){
  const el=document.createElement("div");el.className="lsn";document.body.appendChild(el);
  COMBO=0;setScc(l.dir);el.setAttribute("style",dirStyle(l.dir));el.classList.add("dcol");const n=exCount(l),excl=(S.qod&&S.qod.date===today()&&S.qod.id===l.id)?qodEx(l):null,mk=()=>l.word?[...pickExercises(l,n-1,excl),wordEx(l)]:pickExercises(l,n,excl);
  const LG={items:mode==="review"?[]:Array.from({length:LANGN()},(_,j)=>nextLang(j)).filter((x,j,a)=>x&&a.indexOf(x)===j),k:0,it:null,f:{step:0,found:false,tap:-1},xi:0,st:null,res:[],d:{txt:"",done:false,ok:false,peek:false}};if(LG.items.length)langLoad(LG,0);
@@ -88,7 +89,7 @@ function openLesson(l,mode){
  function keep(){if(mode!=="daily"||!el.isConnected)return;if(STEPS[step]==="res"||atTell){resClear();return}
   resSet({id:l.id,date:today(),step,n:STEPS.length-1,steps:STEPS,xs,xi,xst,sts,results,combo:COMBO,LG,v:vid.max&&!vid.seen?{i:vid.i,max:vid.max,asked:vid.asked}:null,y:el.scrollTop})}
  let kt=0;el.addEventListener("scroll",()=>{clearTimeout(kt);kt=setTimeout(keep,300)},{passive:true});
- const close=()=>{keep();if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);el.remove();render()};
+ const close=()=>{keep();if(vid.stop)vid.stop();musicStop();stopVoice();clearTimeout(vid.t);zoomOut(el,render)};
  function head(){return '<div class="lh"><button class="x" id="cl" aria-label="Fermer">'+ic("x",18)+'</button><div class="stepper">'+STEPS.slice(0,-1).map((_,i)=>'<i class="'+(i<=step?"on":"")+'"></i>').join("")+'</div></div>'}
  function draw(){
   stopVoice();clearTimeout(vid.t);if(vid.stop)vid.stop();musicStop();vid.on=false;
@@ -129,7 +130,7 @@ function openLesson(l,mode){
     (fin?'<button class="pbtn" id="dn">'+(l.tell&&l.tell.length?"Continuer":"Terminer")+'</button>':'<button class="pbtn" id="rt">Revoir l\'essentiel et réessayer</button><button class="fromb" id="dn">Plus tard</button>')}
   el.innerHTML='<div class="lw">'+(k==="res"?"":head())+'<div class="enter">'+h+'</div></div>';
   if(k!=="ex"&&k!=="lang"||(k==="ex"&&xi===0))el.scrollTop=0;
-  if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l)}
+  if(k==="res"){flushRank();const R=resDone;if(R&&R.after>R.before&&R.after>=0&&!R.shown){R.shown=true;setTimeout(()=>revealCard(l,R.after,R.before),700)}const cg=el.querySelector("[data-cardg]");if(cg)cg.onclick=()=>openCard(l,()=>el.querySelector("[data-cardg] .hc"))}
   if(k==="lang")langBind(el,LG,()=>{const y=el.scrollTop;draw();el.scrollTop=y},()=>{step++;draw()});
   const c=el.querySelector("#cl");if(c)c.onclick=()=>{close()};
   const nx=el.querySelector("#nx");if(nx&&k!=="lang")nx.onclick=()=>{ys[scrK()]=el.scrollTop;if(k==="word")addWord(l);if(k==="ex"){if(xi<xs.length-1){xi++;xst=sts[xi]=sts[xi]||exState(xs[xi])}else step++}else step++;pushNext(el,()=>{draw();if(k==="ex")el.scrollTop=0});hold(el)};
@@ -153,8 +154,9 @@ function openLesson(l,mode){
   if(atTell)atTell=false;else if(STEPS[step]==="ex"&&xi>0){xi--;xst=sts[xi]}else if(!(STEPS[step]==="lang"&&langBack(LG)))step--;
   draw();el.scrollTop=ys[scrK()]||0}
  function undo(){if(vid.stop)vid.stop();step=was.step;xi=was.xi;xst=was.xst;atTell=was.atTell;langSet(LG,was.lg);LG.hist=was.h;LG.fwd=was.f;if(isV())draw();else keep()}
- swipeBack(el,{can,back,undo,vid:()=>isV()&&vid.started?{pl:el.querySelector("#pl .pl.in"),prev:vid.i>0?vid.prev:null}:null});
+ swipeBack(el,{can,back,undo,close,out:()=>step===0&&!atTell,vid:()=>isV()&&vid.started?{pl:el.querySelector("#pl .pl.in"),prev:vid.i>0?vid.prev:null}:null});
  const y0=RS?RS.y:0;draw();if(y0)el.scrollTop=y0;
+ const src=zmLesson(l.id,mode);if(quiet)el._zf=src;else zoomIn(el,src);
 }
 /* Explique-le avec tes mots : résumé libre, comparé à un modèle */
 /* Réviser mes mots : quiz de définitions */

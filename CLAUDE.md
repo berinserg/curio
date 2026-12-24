@@ -56,6 +56,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | voix.js | Voix de lecture (synthèse vocale) |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
 | retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) et passage à l'écran suivant (`pushNext`, courbe `IOSC`) |
+| zoom.js | Leçons et cartes qui s'agrandissent depuis leur place (`zoomIn`) et y retournent (`zoomOut`, `zoomGrab`/`zoomDrag`/`zoomBack` pour le doigt) ; l'écran derrière recule et se floute (`zmDepth`, `.zmv`). Fermer une leçon ou une `.cardview` : `zoomOut`, pas `el.remove()` |
 | seance.js | Séance : lecture, exercices, correction, mots, leçon |
 | video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |
