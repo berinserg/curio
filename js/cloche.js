@@ -26,8 +26,9 @@ function nfOpen(){const m=document.createElement("div");m.className="sheet nfsh"
   else if(a==="set"){m.remove();bellUpd(true);tab="settings";rg="rappel";render(true)}
   else if(a==="bk"){nfRead(k,2);save();m.remove();bellUpd(true);tab="settings";rg="copie";render(true)}};
  document.body.appendChild(m)}
+const newsDay=s=>{const d=parse(s);return d.toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"})};
 function newsSheet(){const m=document.createElement("div");m.className="sheet nfsh";
- m.innerHTML='<div class="card nfc news"><div class="nfh"><h2>Nouveautés</h2><button class="nfx" data-r="0" aria-label="Fermer">'+ic("x",18)+'</button></div>'+NEWS.map((n,i)=>'<div class="nwv'+(i?" old":"")+'"><div class="nwh"><span class="nwb">'+n.v+'</span><b>'+esc(n.t)+'</b><span class="mut">'+esc(dayLong(n.d))+'</span></div><ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'<button class="pbtn" data-r="0">Super !</button></div>';
+ m.innerHTML='<div class="card nfc news"><div class="nfh"><h2>Nouveautés</h2><button class="nfx" data-r="0" aria-label="Fermer">'+ic("x",18)+'</button></div>'+NEWS.map((n,i)=>'<div class="nwv'+(i?" old":"")+'"><div class="nwh"><span class="nwb">'+n.v+'</span><b>'+esc(n.t)+'</b><span class="mut">'+esc(newsDay(n.d))+'</span></div><ul>'+n.items.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>').join("")+'<button class="pbtn" data-r="0">Super !</button></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m)}
 try{setInterval(()=>bellUpd(),30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)bellUpd()})}catch(e){};
 /* Bandeaux de protection des données (communs aux apps Berinserg) */
