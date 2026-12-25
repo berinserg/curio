@@ -30,7 +30,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 #splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
 #splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:#141233;color:#141233}
 #splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
-#splash .sp-logo{position:fixed;left:50%;top:50%;width:64px;height:93px;margin:-46px 0 0 -32px;color:#fff;opacity:0;will-change:transform,opacity}
+#splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:#fff;opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
 
@@ -1199,3 +1199,8 @@ body:has(>.zmv) #app{will-change:scale}
 .zmv.c{z-index:59;background:rgba(6,6,12,.82)}
 .zmc{position:absolute;left:0;width:100%;z-index:9;overflow:hidden;pointer-events:none;background:var(--co-plein)}
 .hc .zmc{background:none}
+
+/* Halos aux couleurs de Curio (celles de l'ouverture et des posts) : lavande et pêche. --g1 et --g4 suivent l'accent choisi (theme.js), --g3 aussi */
+:root{--g1:#c8c4fa;--g2:#fbd9c6;--g3:color-mix(in srgb,var(--g4) 75%,var(--bg));--g4:#c6c2f8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:#352d7c;--g2:#4d332f;--g3:color-mix(in srgb,var(--g4) 80%,var(--bg));--g4:#302977}}
+:root[data-theme="dark"]{--g1:#352d7c;--g2:#4d332f;--g3:color-mix(in srgb,var(--g4) 80%,var(--bg));--g4:#302977}

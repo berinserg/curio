@@ -10,6 +10,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app) ; `assets/icon-192.png`, `assets/icon-512.png` + `manifest.webmanifest` : installation sur l'écran d'accueil.
 - `assets/partage.jpg` : image affichée quand on partage le lien (balises `og:` d'index.html).
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (évitent l'écran blanc avant l'ouverture).
+- `assets/grain.png` : texture de l'ouverture (réglée dans `commun.css`).
+- `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`).
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `contenu/glossaire.js` : mots expliqués des leçons du socle (`GLOSS`), chargé après `lots.js`.
 - `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
