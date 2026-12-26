@@ -28,7 +28,7 @@ if(S.v!==2){ /* migration v0.1 → v0.2 : anciens domaines et époques */
  S.profile.epochs=[...new Set((S.profile.epochs||[]).flatMap(e=>e==="renaissance"?["moyenage","renaissance"]:[e]))];
  S.v=2;
 };
-const save=()=>{if(BAD)return;const was=SVF;try{localStorage.setItem(KEY,JSON.stringify(S));SVF=false}catch(e){SVF=true}svfUpd();if(SVF&&!was&&typeof toast==="function")try{toast("Non enregistré")}catch(e){}};
+const save=()=>{if(BAD)return;const was=SVF,ch=typeof cloudChg==="function"&&cloudChg();try{localStorage.setItem(KEY,JSON.stringify(S));SVF=false}catch(e){SVF=true}svfUpd();if(SVF&&!was&&typeof toast==="function")try{toast("Non enregistré")}catch(e){};if(ch)cloudPush()};
 function svfUpd(){const e=document.getElementById("svf");if(e)e.style.display=SVF?"":"none"}
 if((S.dv||0)<DATA_V){S.dv=DATA_V;if(RAW0)save()};
 /* ---------- Dates (heure locale) ---------- */

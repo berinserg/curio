@@ -69,6 +69,9 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | partage-carte.js | Partage d'une carte en image : redessine `.hc` sur un canvas (à garder identique à style.css) |
 | dossiers.js | Dossiers thématiques et badges |
 | mots-cartes.js | Carte du mot du jour qui se retourne (`wordCard`, `wordStep`) et paquet de cartes pour réviser le carnet (`openWordDeck`) |
+| cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase) : envoi, réception, empreinte `cHash` |
+| compte.js | Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression, page des Réglages |
+| firebase.js | Module Firebase, copie exacte de celui de MonBudget (source dans monbudget/outils), chargé seulement si besoin, hors `FICHIERS` |
 | demarrage.js | Démarrage de l'app |
 | socle.js | Socle Berinserg : fond figé sous les feuilles, rebond élastique dans les fenêtres, fenêtres et sections qui entrent et sortent en fondu (focus), glisser à gauche pour effacer une notif. Les fenêtres qui se ferment restent 0,25 s avec la classe `fx-out` : tester `.sheet:not(.fx-out)` pour savoir si une fenêtre est ouverte |
 
@@ -78,6 +81,15 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `setScc(dir)` et `sceneSVG(sc,p)` (contrôle visuel des vidéos) : `scenes.js`.
 - `DOMAIN_GROUPS`, `EPOCHS` : `contenu.js` ; `ICO` (icônes des scènes) : `scenes.js` (lus par le vérificateur).
 - Clé de stockage `curio-v1`, `DATA_V`, copies de sécurité et migrations : `donnees.js`.
+
+## Compte Berinserg
+
+- En ligne : `users/{uid}/apps/curio` = `d` (S en texte), `ts`, `rev` (+1 à chaque écriture). Règles : `outils/firestore.rules` du dépôt monbudget.
+- `save()` appelle `cloudChg()` puis `cloudPush()` : rien ne part si l'empreinte n'a pas changé. Une donnée qui change toute seule, ou propre au téléphone, doit être ajoutée à `HX` ou `HXS` (cloud.js), sinon de faux conflits apparaissent.
+- Deux versions différentes : la personne choisit, l'autre va dans `curio-v1-avant-cloud`. Rien n'est remplacé pendant une leçon ou une saisie (`uiBusy`).
+- `curio-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l'app.
+- Même parcours que MonBudget (`compte.js`, styles `.acf`) : tout changement se fait dans les deux apps. Le halo de Curio est propre à Curio.
+- Supprimer le compte efface les données en ligne de toutes les apps.
 
 ## Règles
 
