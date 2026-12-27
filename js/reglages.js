@@ -23,7 +23,7 @@ function rgSub(k){
   sgrp("Mon compagnon",'<div class="avg">'+AVATARS.map((a,i)=>'<button class="avb'+(myAv()===i?" on":"")+'" data-avs="'+i+'" aria-label="'+a.n+'">'+avatarSVG(i,48)+'<small>'+a.n+'</small></button>').join("")+'</div>'));
  if(k==="compte")return accPage();
  if(k==="duree")return page("Durée d'une leçon",sgrp("",DUREES.map(x=>'<button class="srow" role="radio" aria-checked="'+(S.profile.minutes===x[0])+'" data-dur="'+x[0]+'"><span class="sn">'+x[1]+'<small>'+x[2]+'</small></span><i class="rad'+(S.profile.minutes===x[0]?" on":"")+'"></i></button>').join("")));
- if(k==="rappel"){const q=S.settings.nfOn!==false;return page("Rappel",sgrp("Dans la cloche",stog(q,"nfon","Rappel quotidien","Pour ne pas oublier ta leçon")+(q?'<label class="srow"><span class="sn">Heure</span><input type="time" id="rmd" value="'+esc(S.settings.remind||"19:00")+'"></label>':''),"Tu le vois en ouvrant Curio.")+sgrp("Même app fermée",sact("Ajouter un rappel à Calendrier","ics")))}
+ if(k==="rappel")return page("Rappels",ntPage());
  if(k==="couleur")return page("Ma couleur",'<div class="accs">'+Object.entries(ACC).map(([n,a])=>'<button class="acc'+(S.settings.accent===n?" on":"")+'" aria-pressed="'+(S.settings.accent===n)+'" data-acc="'+n+'"><i style="background:'+a.c+'"></i><span>'+a.n+'</span></button>').join("")+'</div><p class="sgn">Elle teinte le fond et tes barres de progression.</p>');
  if(k==="theme")return page("Thème",'<div class="thp" role="group" aria-label="Thème">'+["auto","light","dark"].map(v=>'<button class="thb'+(th===v?" on":"")+'" aria-pressed="'+(th===v)+'" data-theme="'+v+'"><span class="thm '+v+'"><i></i><i></i><i></i></span>'+THN[v]+'</button>').join("")+'</div><p class="sgn">Auto suit le mode clair ou sombre de ton téléphone.</p>');
  if(k==="aide")return page("Aide",sgrp("",sact("Revoir la présentation","replay"))+lexH());
@@ -34,7 +34,7 @@ function vSettings(){
  if(rg){const p=rgSub(rg);if(p)return p}
  const rk=rankOf(S.xp||0);
  return '<button class="card ach" data-rg="profil">'+avatarSVG(myAv(),64,rk.next?rk.prog:1)+'<span class="acht"><b>'+esc(S.profile.name||"Mon profil")+'</b><span class="csp">'+esc(rk.name)+' · '+(S.xp||0)+' pts</span></span>'+CHV+'</button>'+accHero()+
- sgrp("Mes leçons",srow("duree","hour","t-b","Durée",S.profile.minutes+" min")+sact("Mes préférences","redo",stile("pref","t-b"))+srow("rappel","bell","t-b","Rappel",S.settings.nfOn!==false?esc(S.settings.remind||"19:00"):"Aucun"))+
+ sgrp("Mes leçons",srow("duree","hour","t-b","Durée",S.profile.minutes+" min")+sact("Mes préférences","redo",stile("pref","t-b"))+srow("rappel","bell","t-b","Rappels",nfJour()||nfSem()?esc(ntHeure()):"Aucun"))+
  sgrp("Sons",stog(S.settings.music,"music","Musique des vidéos","",stile("music","t-r"))+stog(S.settings.sound,"sound","Sons des réponses","",stile("sound","t-r")))+
  sgrp("Mon app",srow("couleur","drop","t-a","Couleur",(ACC[S.settings.accent]||ACC.lavande).n)+srow("theme","moon","t-a","Thème",THN[S.settings.theme]||"Auto"))+
  sgrp("Aide et données",srow("aide","help","t-h","Aide")+srow("copie","save","t-h","Copie de secours"))+about();

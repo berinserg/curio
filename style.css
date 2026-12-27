@@ -1305,3 +1305,16 @@ small .csp{margin-top:2px}
 .tcpt{display:block;margin:4px auto -14px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;font-weight:500}
 :root{--warn:#b45f00}:root[data-theme="dark"]{--warn:#ffb340}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffb340}}
+/* Notifications (1.11.0) : fenêtre et étapes, comme MonBudget */
+.ntw{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.ntw h2{text-wrap:balance;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.ntw .tp{text-wrap:pretty}.ntw .duo{margin-top:18px}.ntw .duo button{white-space:nowrap;padding:0 8px}
+.remi{width:58px;height:58px;margin:4px auto 10px;border-radius:18px;background:var(--btn);color:var(--onpri);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--glow)}
+.ntx{display:flex;align-items:center;gap:12px;text-align:left;margin:0 0 18px;padding:12px 14px;border-radius:20px;background:var(--soft)}
+.ntx img{width:40px;height:40px;border-radius:10px;flex:none}.ntx div{flex:1;min-width:0}.ntx b,.ntx span{display:block;font-size:15px;line-height:1.3}
+.ntx span{font-size:13px;margin-top:2px;opacity:.75;white-space:nowrap}
+.ntx time{align-self:flex-start;font-size:12px;opacity:.6;font-variant-numeric:tabular-nums}
+.nte{list-style:none;counter-reset:e;margin:12px 0 18px;padding:0;text-align:left}
+.nte li{counter-increment:e;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4}
+.nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ntf{font-size:13px;margin:12px 0 0}

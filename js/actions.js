@@ -31,8 +31,10 @@ function bind(){
   if(a==="sound"){S.settings.sound=!S.settings.sound;save();render();snd("ok")}
   if(a==="nfon"){S.settings.nfOn=S.settings.nfOn===false;save();render();bellUpd(true)}
   if(a==="news")newsSheet();
-  if(a==="ics"){S.settings.remindSet=true;save()}
-  if(a==="ics")dlSave("rappel-curio.ics",icsText(),"Ouvre le fichier pour l'ajouter à Calendrier");
+  if(a==="nfsem"){S.settings.nfSem=!nfSem();save();render();bellUpd(true)}
+  if(a==="ntb")ntBasc();
+  if(a==="nte")ntEssai();
+  if(a==="ntcal")ntFen("cal");
   if(a==="music"){S.settings.music=!S.settings.music;save();render()}
   if(a==="voice"){S.settings.voice=!S.settings.voice;save();render()}
   if(a==="copy"){const t=$("#bk");t.select();try{const mark=()=>{S.bkAt=today();save();const d=$("#bkd");if(d)d.textContent=bkLine();bellUpd(true)};navigator.clipboard.writeText(t.value).then(()=>{mark();toast("Sauvegarde copiée")},()=>{mark();toast("Sélectionne le texte et copie-le")})}catch(e){toast("Sélectionne le texte et copie-le")}}
