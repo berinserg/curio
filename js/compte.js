@@ -139,5 +139,5 @@ function accPage(){var o=bkOld(),h="";
   (r?sgrp("À l’abri en ligne",'<div class="acl">'+r+'</div>'):'')}
  if(o)h+=sgrp("",accRow("Reprendre la version mise de côté","accSwap()"),(o.ts?"Modifiée "+cmWhen(o.ts)+". ":"")+"La version actuelle prend sa place.");
  if(CM)h+=sgrp("",accRow("Se déconnecter","accOut()"),"Ta progression reste sur ce téléphone.")+'<button class="sdl" onclick="accOpen(\'del\')">Supprimer mon compte et mes données</button>';
- return page("",h)}
+ return page("Compte Berinserg",h)}
 function accRow(t,f){return '<button class="srow" onclick="'+f+'"><span class="sn">'+t+'</span>'+CHV+'</button>'}

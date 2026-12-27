@@ -25,7 +25,7 @@ function vProgress(){
   '<details class="dd"><summary><b>'+ic("trophy",16)+'Mes grands tests</b><span class="mut">'+(pg.nb||"À venir")+'</span></summary><div class="pgc">'+pg.tests+'</div></details>';
  if(lv.length)oj+='<details class="dd"><summary><b>'+ic("star",16)+'Mes niveaux</b><span class="mut">'+lv.length+'</span></summary><div class="lvc">'+lv.map(([n,v])=>'<div class="lvr"><span>'+esc(n)+'</span><b>Niv. '+v.lv+'</b><div class="bar"><i style="width:'+Math.round(v.prog*100)+'%"></i></div></div>').join("")+'</div></details>';
  h+='<div class="sect">Où j’en suis</div><div class="card dbl">'+oj+'</div>';
- h+=collectionHTML().replace(/class="rgh"/g,'class="sect"')+badgesHTML();
+ h+=collectionHTML()+badgesHTML();
  const lst=[];
  if(wk.length)lst.push('<details class="dd"><summary><b>'+ic("abc",16)+'Mon carnet de mots</b><span class="mut">'+wk.length+'</span></summary>'+wk.sort((a,b)=>a.localeCompare(b,"fr")).map(w=>{const d=S.words[w];return '<div class="wdi"><b>'+esc(w)+'</b> <span class="mut">'+esc(d.nat)+'</span><p class="wd">'+esc(d.def)+'</p></div>'}).join("")+'<button class="pbtn" data-act="deck">Réviser en cartes</button><button class="fromb" data-act="words">Faire le quiz</button></details>');
  if(tl.length)lst.push('<details class="dd"><summary><b>'+ic("chat",16)+'À raconter</b><span class="mut">'+tl.reduce((a,id)=>a+L[id].tell.length,0)+'</span></summary>'+tl.map(id=>'<div class="wdi"><b>'+esc(L[id].title)+'</b>'+L[id].tell.map(t=>'<div class="tell">'+esc(t)+'</div>').join("")+'</div>').join("")+'</details>');

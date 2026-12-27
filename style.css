@@ -19,19 +19,15 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
 
 /* Ouverture Berinserg : le B fait sa mise au point sur des halos, un reflet glisse sur ses arches, puis il s'envole dans le logo de l'en-tête (environ 2,2 s, à chaque ouverture) */
-/* Fond de nuit, puis fond de jour (.sp-jour, posé dans index.html) : --k fond, --m haut, --b logo plat, --o1 à --o3 halos */
-#splash{--k:#141233;--m:#453aa8;--b:#fff;--o1:.8;--o2:.65;--o3:.4;position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
-.sp-jour #splash{--k:#f6f4fd;--m:#d0cafd;--b:#7d6ff2;--o1:.36;--o2:.42;--o3:.42}
+/* Fond de nuit, puis fond de jour (.sp-jour, posé dans index.html) : --k fond, --m haut, --b logo plat, --fond-sp image du fond (la même que --fond) */
+#splash{--k:#141233;--m:#453aa8;--b:#fff;--fond-sp:url(assets/fond-nuit.webp);position:fixed;inset:0;z-index:100;pointer-events:none;overflow:hidden}
+.sp-jour #splash{--k:#f6f4fd;--m:#d0cafd;--b:#7d6ff2;--fond-sp:url(assets/fond-jour.webp)}
+@media (min-width:900px){#splash{--fond-sp:url(assets/fond-nuit-mac.webp)}.sp-jour #splash{--fond-sp:url(assets/fond-jour-mac.webp)}}
 #splash .sp-bg{position:absolute;inset:0;background:var(--k)}
-#splash .sp-h{position:absolute;border-radius:50%;filter:blur(60px);opacity:0;will-change:transform,opacity}
-#splash .sp-h1{width:62vmax;height:62vmax;left:-24vmax;top:-20vmax;background:#6d5dfc}
-#splash .sp-h2{width:56vmax;height:56vmax;right:-26vmax;bottom:-18vmax;background:#c4b5fd}
-#splash .sp-h3{width:40vmax;height:40vmax;left:calc(50% - 20vmax);top:46%;background:#fdba9b}
-/* Haut de l'ouverture : iOS peint la zone de l'heure avec la couleur de fond de .sp-top (jamais avec #splash, qui couvre tout l'écran :
-   iOS garderait sa première couleur). Uni et opaque, plus de 10 px de haut ; le dégradé dessous évite toute coupure. */
-#splash .sp-hs{position:absolute;inset:0;-webkit-mask-image:linear-gradient(transparent 12px,#000 200px);mask-image:linear-gradient(transparent 12px,#000 200px)}
-#splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:var(--k);color:var(--k)}
-#splash .sp-top i{position:absolute;left:0;right:0;top:100%;height:150px;background:linear-gradient(currentColor,color-mix(in srgb,currentColor 74%,transparent) 28%,color-mix(in srgb,currentColor 34%,transparent) 60%,color-mix(in srgb,currentColor 9%,transparent) 84%,transparent)}
+/* Le fond de l'app, au même endroit au pixel près : il monte en fondu, puis l'ouverture s'efface sans qu'il bouge */
+#splash .sp-bg i{position:absolute;inset:0 0 auto;height:100vh;height:100lvh;opacity:0;background:var(--fond-sp) 0 0/100% 100% no-repeat}
+/* iOS peint la zone de l'heure avec la couleur de fond de .sp-top (jamais avec #splash, qui couvre tout l'écran) : elle suit le haut du fond */
+#splash .sp-top{position:fixed;top:0;left:0;right:0;height:calc(env(safe-area-inset-top,0px) + 12px);background-color:var(--k)}
 #splash .sp-logo{position:fixed;left:50%;top:50%;width:80px;height:116px;margin:-58px 0 0 -40px;color:var(--b);opacity:0;will-change:transform,opacity}
 .sp-on .brand .bl:not(.bell) svg{opacity:0!important}
 #splash .sp-sh{transform-box:view-box;transform-origin:102px 110px}
@@ -80,7 +76,6 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .seg button{flex:1;min-height:38px;border:0;border-radius:999px;background:transparent;color:var(--mut);font-weight:600;font-size:15px}
 .seg button.on{background:var(--btn);color:var(--onpri)}
 .hello{text-align:center;font-size:17px;font-weight:500;color:var(--mut);margin:4px 0 12px}.hello b{font-weight:600;color:var(--tx)}
-.rgh{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--mut);margin:20px 4px 8px}
 
 /* ===== Socle : réglages en liste iOS ===== */
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);text-align:left;padding:14px 0;font-size:17px;transition:opacity .15s}
@@ -544,16 +539,11 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .pbtn{margin-top:var(--s4);min-height:52px;border-radius:var(--r-ctl)}
 .fromb{margin-top:var(--s3);min-height:48px;border-radius:var(--r-ctl)}
 .duo{gap:var(--s2)}
-.rgh{margin:var(--s5) 4px var(--s2)}
 .chips{gap:var(--s1)}
 /* Barre d'onglets : le bandeau ne recouvre plus l'en-tête */
 .tabs::after{top:-8px;bottom:-12px;background:linear-gradient(var(--bg) 55%,transparent)}
 .brand{margin-bottom:var(--s3)}
 .bl.me{background:transparent;box-shadow:none;overflow:visible}
-.pst.av{background:transparent!important;box-shadow:none;width:auto;height:auto}
-.pst.av svg{display:block}
-.pstb .pst.av svg{width:52px;height:52px}
-.avt{display:block;overflow:visible}
 
 /* Aujourd'hui */
 .merow{display:flex;align-items:center;gap:var(--s3);width:100%;padding:var(--s2) var(--s3) var(--s2) var(--s2);margin:0 0 var(--s3);border:1px solid var(--cardb);border-radius:var(--r-card);background:var(--card);box-shadow:var(--gsh),var(--spec);color:var(--tx);text-align:left}
@@ -584,7 +574,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .ob .prog{margin-bottom:var(--s5)}
 .ob h1.c,.ob .tp.c{text-align:center}
 .obhero{display:flex;justify-content:center;margin:4px 0 var(--s2)}
-.obhero svg{animation:avIn .6s var(--ios) both}
+.obhero .avt{animation:avIn .6s var(--ios) both}
 @keyframes avIn{from{transform:scale(.7) translateY(10px);opacity:0}}
 .obin{text-align:center;font-size:20px;padding:14px;margin:0}
 .ob .grp{margin:var(--s5) 2px var(--s2)}
@@ -708,10 +698,6 @@ body{touch-action:pan-y;position:relative}
 .tile.on .ti-k,.dirc.on .ti-k{animation:pop2 .28s var(--ios)}
 @keyframes pop2{from{transform:scale(.4)}}
 /* Avatars vivants */
-.avt .blk{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
-@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-.obhero .avb2,.merow .avb2,.vguide .avb2{animation:bob 3.2s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-2.5px)}}
 /* Cartes : immobiles pendant la manipulation */
 .hc.live,.hc.live .hc-foil,.hc.live .hc-in::after{animation:none!important}
 .hc.big{width:min(66vw,270px);padding:8px;border-radius:18px;touch-action:none}
@@ -1133,7 +1119,6 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .srow>.ic,.ach>.ic{flex:none;color:var(--mut)}
 .rad{flex:none;box-sizing:border-box;width:24px;height:24px;border-radius:50%;border:2px solid var(--mut)}.rad.on{border:0;background:#6a70c4}
 .card.sg .avg{padding:12px 0}
-.ach .avt,.acp0 .avt{flex:none;display:block}
 .accs{margin-top:0;gap:12px}.acc{min-height:56px;border-radius:20px;font-size:17px;padding:12px 16px}
 /* Mots en cartes (1.7.0) */
 .fc{perspective:1200px;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:6px;border-radius:32px}
@@ -1158,7 +1143,7 @@ html body .tabs{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 .dbl .pbtn{margin-top:16px}.dbl .pbtn+.fromb{margin-top:8px}
 @media (prefers-reduced-motion:reduce){.fci,.dkb{transition:none}}
 /* Dans un navigateur (Safari, Instagram) : les halos se fondent avant les barres au lieu d'être coupés net. App installée : plein écran, inchangé */
-@media (display-mode:browser){body::before,.lsn::before{background:radial-gradient(62% 30% at 0% 20%,var(--g1),transparent 72%),radial-gradient(60% 38% at 100% 34%,var(--g2),transparent 72%),radial-gradient(72% 40% at 0% 62%,var(--g3),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}}
+@media (display-mode:browser){.lsn::before{background:radial-gradient(62% 30% at 0% 20%,var(--g1),transparent 72%),radial-gradient(60% 38% at 100% 34%,var(--g2),transparent 72%),radial-gradient(72% 40% at 0% 62%,var(--g3),transparent 72%),radial-gradient(60% 30% at 100% 80%,var(--g4),transparent 72%);-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}}
 
 /* Petites cartes lisibles : 11 px pour le titre, rien d'écrit sur les miniatures (le titre est déjà à côté) */
 .hc.sm .hc-in{padding:4cqw}
@@ -1305,3 +1290,46 @@ small .csp{margin-top:2px}
 .tcpt{display:block;margin:4px auto -14px;min-height:44px;padding:0 16px;border:0;background:none;color:var(--mut);font:inherit;font-size:15px;font-weight:500}
 :root{--warn:#b45f00}:root[data-theme="dark"]{--warn:#ffb340}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--warn:#ffb340}}
+
+/* ===== Refonte 2027 : ce qui est propre à Curio. Les bases (couleurs, cartes, boutons, fond) sont dans commun.css ===== */
+:root{--fond:url(assets/fond-jour.webp)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:url(assets/fond-nuit.webp)}}
+:root[data-theme="dark"]{--fond:url(assets/fond-nuit.webp)}
+@media (min-width:900px){:root{--fond:url(assets/fond-jour-mac.webp)}:root[data-theme="dark"]{--fond:url(assets/fond-nuit-mac.webp)}}
+@media (min-width:900px) and (prefers-color-scheme:dark){:root:not([data-theme="light"]){--fond:url(assets/fond-nuit-mac.webp)}}
+html body .tabs .tpill{background:var(--co-choix);box-shadow:none}
+.lvh{background:var(--co-plein)}
+
+/* Compagnons : même boîte et même échelle pour tous, ils ne bougent pas ; accessoires et bras peuvent dépasser */
+.avt{position:relative;flex:none;display:grid;grid-template:100%/100%;place-items:center;width:var(--s);height:var(--s)}
+.avt>*{grid-area:1/1}
+.avt>svg{display:block;width:100%;height:100%}
+.avt>img{display:block;width:calc(var(--s)*1.16);max-width:none;height:auto;pointer-events:none;-webkit-user-select:none;user-select:none}
+.avt.avr>img{width:calc(var(--s)*.86)}
+.acp0 .avt,.obhero .avt{filter:drop-shadow(0 14px 14px var(--co-omb-obj))}
+.acp0>.avt+h2{margin-top:20px}
+.avb,.avb.on{gap:6px;padding:10px 0 8px;border:0;border-radius:20px;background:none;box-shadow:none}
+.avb.on{background:var(--co-choisi)}
+.card.sg .avg{gap:10px 4px;padding:14px 0}
+
+/* Aujourd'hui : bonjour posé sur le fond, puis la leçon, seule carte pleine */
+.merow{gap:16px;padding:4px 6px;margin:0;border:0;background:none;box-shadow:none}
+.merow+.hero,.merow+.card{margin-top:16px}
+.mel{gap:8px}
+.mel .lvl{padding:3px 10px;background:var(--co-choisi);color:var(--co-ic)}
+.mes.on{color:var(--tx)}
+.hero{background:var(--co-plein);border:0;box-shadow:var(--co-ombre)}
+.hero-art{background:radial-gradient(62% 74% at 50% 56%,color-mix(in srgb,var(--d1) 46%,transparent),transparent 82%),linear-gradient(170deg,color-mix(in srgb,var(--dbg1) 40%,#262a68),color-mix(in srgb,var(--dbg1) 40%,#1c2c56))}
+.hero-art *{animation:none!important}
+.hobj{display:block;max-width:51%;max-height:78%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(6,10,30,.38))}
+.hero-chip{padding:6px 12px;background:rgba(20,17,58,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero.bil .hero-art{background:radial-gradient(60% 72% at 50% 52%,rgba(255,206,112,.42),transparent 82%),linear-gradient(170deg,#2f2873,#221c56)}
+.hero-m{flex-wrap:nowrap;justify-content:space-between;gap:6px}
+.hero-m span{padding:0;border-radius:0;background:none;color:var(--mut);font-size:clamp(11px,3.2vw,13px)}
+.dot i{border:0}
+.dot.now i{box-shadow:0 0 0 2px var(--co-accent)}
+.stcn{background:var(--co-choisi);color:var(--co-ic)}
+.stcr.ok .stcc{background:var(--bar1)}
+.stch2{color:var(--pri);font-weight:600}
+html body .bar i{background:var(--bar1)}
+@media (max-width:359px){.hero-m{flex-wrap:wrap;justify-content:flex-start;gap:6px 14px}.merow{gap:12px}}

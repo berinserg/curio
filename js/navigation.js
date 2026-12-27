@@ -3,7 +3,7 @@ let tab="today",dir=0,rg=null;
 const TABS=[["today","Aujourd'hui","home"],["path","Parcours","route"],["progress","Mon savoir","book"],["settings","Réglages","sliders"]];
 function shell(){
  applyTheme();
- if(!S.onboarded&&!BAD){obStart(false);return}
+ document.body.classList.remove("pg");if(!S.onboarded&&!BAD){obStart(false);return}
  document.body.classList.remove("obm");
  root.innerHTML='<div class="veil" aria-hidden="true"></div><header class="brand"><div class="bl" aria-hidden="true">'+BMONO+'</div><div><div class="bn">Curio</div></div><button class="bl bell" id="me" aria-label="Notifications"></button></header><nav class="tabs" id="tb"><i class="tpill" aria-hidden="true"></i>'+TABS.map((t,j)=>'<button data-tab="'+t[0]+'" aria-label="'+t[1]+'">'+ic(t[2],22)+'<span class="tl">'+t[1]+'</span></button>').join("")+'</nav><div id="app"></div>';
  root.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>go(b.dataset.tab));
@@ -15,7 +15,7 @@ function go(t){const a=TABS.findIndex(x=>x[0]===tab),b=TABS.findIndex(x=>x[0]===
 function goHome(){rg=null;if(tab==="today")window.scrollTo({top:0,behavior:"smooth"});else go("today")}
 function render(anim){
  if((!S.onboarded&&!BAD)||!$("#app")){shell();return}
- applyTheme();checkStreak();
+ applyTheme();checkStreak();document.body.classList.toggle("pg",tab==="settings"&&!!rg);
  root.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
  $("#tb").style.setProperty("--ti",TABS.findIndex(x=>x[0]===tab));
  bellUpd();

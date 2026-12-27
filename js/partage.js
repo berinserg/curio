@@ -46,9 +46,9 @@ function drawProfileCard(){return new Promise(res=>{
  /* Défi */
  rr(M,1184,W-2*M,96,32);c.fillStyle=T.box;c.fill();if(!D){c.strokeStyle="#e3e0d9";c.lineWidth=2;c.stroke()}
  txt("Et toi, tu en es où ?",M+36,1244,F(800,36),T.tx,"left",-.5);txt("Curio sur @berinserg",W-M-36,1242,F(500,24),T.mu,"right");
- /* Avatar (dessin vectoriel de l'app) */
- let sv=avatarSVG(myAv(),260,1);if(!/xmlns=/.test(sv))sv=sv.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
- const im=new Image();im.onload=()=>{c.drawImage(im,ax-130,ay-130,260,260);res(cv)};im.onerror=()=>res(cv);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sv)})}
+ /* Compagnon dans son anneau */
+ c.beginPath();c.arc(ax,ay,121,0,Math.PI*2);c.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue("--bar1").trim()||T.dir[0];c.lineWidth=12;c.stroke();
+ const im=new Image();im.onload=()=>{c.drawImage(im,ax-105,ay-97,210,193);res(cv)};im.onerror=()=>res(cv);im.src=avSrc(myAv(),"salut")})}
 /* Fenêtre de partage commune (profil et cartes) : aperçu, puis partage ou enregistrement */
 function shareImage(title,file,draw){const m=document.createElement("div");m.className="sheet lvl prf shr";m.innerHTML='<div class="card" style="text-align:left"><div class="lvh"><b>'+esc(title)+'</b><button data-r="0" aria-label="Fermer">'+ic("x",16)+'</button></div><div class="prfw"><div class="prfl">Création de l\'image…</div></div></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m);

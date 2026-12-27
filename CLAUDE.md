@@ -6,15 +6,26 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 
 - `index.html` : structure de la page (écran d'ouverture, racine de l'app) et ordre de chargement.
 - `style.css` : le style propre à l'app.
-- `commun.css` : ce que toutes les apps Berinserg partagent (surfaces, ombres, barre d'onglets, grands boutons, cloche, Nouveautés). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
+- `commun.css` : les bases communes à toutes les apps Berinserg (refonte 2027) : couleurs jour et nuit, fond, voile du haut, barre d'onglets, 3 niveaux de cartes et de boutons, champs, cloche, Nouveautés, Réglages, compte. L'app fournit `--fond` (style.css). Exactement le même fichier dans Curio et MonBudget : le recopier dans l'autre dépôt à chaque changement et publier les deux ensemble.
 - `assets/apple-touch-icon.png` : icône de l'app (identique au logo dans l'app) ; `assets/icon-192.png`, `assets/icon-512.png` + `manifest.webmanifest` : installation sur l'écran d'accueil.
 - `assets/partage.jpg` : image affichée quand on partage le lien (balises `og:` d'index.html).
 - `assets/lancement/` : écrans de lancement iPhone, unis #141233 (nuit) ou #f6f4fd (`jour-*`) (évitent l'écran blanc avant l'ouverture).
 - `assets/b-nacre.webp` : B en relief de l'ouverture, 36 vues superposées (`js/ouverture.js`, style dans `commun.css`). De jour : `assets/b-indigo.webp`, même image teintée. Le jour ou la nuit est décidé avant l'affichage par le petit script d'index.html (classe `sp-jour`), couleurs en variables sur `#splash` (style.css).
+- `assets/fond-jour.webp`, `fond-nuit.webp` (et `-mac` dès 900 px) : fond de l'app et de l'ouverture, la même image au même endroit. Le haut est uni, de la couleur de la zone de l'heure (`--co-haut`, `--m` dans `#splash`) : si l'une change, changer l'autre.
+- `assets/compagnons/<prénom>-<pose>.webp` : 10 compagnons, 5 poses (profil, salut, lit, bravo, dodo), toutes en 480 × 442 avec le même cadrage. Ne jamais recadrer un compagnon seul. Les `-profil` sont gardés hors ligne dès l'installation, les autres à leur premier affichage.
+- `assets/objets/<id de la leçon>.webp` : objet 3D de la leçon (720 × 540 max, marges coupées). Nouvel objet : ajouter le fichier et l'id à `OBJ3D` (`aujourdhui.js`) ; sans objet, l'illustration de la carte s'affiche.
 - `sw.js` : hors ligne (réseau d'abord, copie locale si pas de réseau).
 - `contenu/glossaire.js` : mots expliqués des leçons du socle (`GLOSS`), chargé après `lots.js`.
 - `contenu/` : les leçons (`socle.js`, `lots.js`, `lot-AAAA-MM.js`) — voir `contenu/LISEZ-MOI.md`.
 - `outils/verifier.js` : vérificateur du contenu (`node outils/verifier.js`, 0 erreur avant de publier).
+
+## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
+
+- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
+- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Aujourd'hui, compagnons 3D partout (`avatarSVG(i, taille, anneau, pose)`), page Mon profil, carte de profil partagée. Styles propres à Curio à la fin de `style.css`.
+- « Ma couleur » ne teinte plus que les barres et l'anneau : le fond est toujours celui de l'ouverture.
+- Reste : Parcours et Mon savoir ; leçon, exercices, fin de séance, cartes et bilan ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
+- À la sortie : objets 3D de toutes les leçons, numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)
 
@@ -62,7 +73,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |
 | bilan.js | Jour 7 : grand test et bilan |
-| avatars.js | Avatars (petites arches) et pastille de profil |
+| avatars.js | Compagnons 3D (`avatarSVG`, `avSrc`), anneau du niveau, pose de l'accueil (`avPose`) |
 | nouveautes.js | Numéro de version (CURIO_V) et notes de mise à jour (NEWS) |
 | cloche.js | Cloche : centre de notifications, rappel de sauvegarde, nouveautés |
 | partage.js | Carte de profil partageable (1080 × 1920) et fenêtre de partage commune (`shareImage`) |
