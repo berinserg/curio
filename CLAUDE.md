@@ -24,7 +24,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
 - Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Aujourd'hui, compagnons 3D partout (`avatarSVG(i, taille, anneau, pose)`), page Mon profil, carte de profil partagée. Styles propres à Curio à la fin de `style.css`.
 - « Ma couleur » ne teinte plus que les barres et l'anneau : le fond est toujours celui de l'ouverture.
-- Reste : Parcours et Mon savoir ; leçon, exercices, fin de séance, cartes et bilan ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
+- Séance 2 faite (27 déc. 2026) : Parcours et Mon savoir (dernière partie de `style.css`). Listes de leçons : `.card.lst`. La couleur d'une direction ne sert qu'à son icône, sa pastille et sa barre.
+- Reste : leçon, exercices, fin de séance, cartes et bilan ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
 - À la sortie : objets 3D de toutes les leçons, numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)
