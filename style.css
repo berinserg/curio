@@ -1335,3 +1335,12 @@ html body .bar i{background:var(--bar1)}
 .cslot .hc.back .hc-in{background:none;color:var(--co-ic)}
 .hc{letter-spacing:0}
 .cv-info h2+.rstep{border-top:0}
+/* Notifications (1.11.0) : fenêtre et étapes, comme MonBudget */
+.ntw{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+.ntw h2{text-wrap:balance;font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 10px}
+.ntw .tp{text-wrap:pretty}.ntw .duo{margin-top:18px}.sheet>.card .duo>button{margin:0}.ntw .duo>button{white-space:nowrap;padding:0 8px}
+.remi{width:58px;height:58px;margin:4px auto 10px;border-radius:18px;background:var(--btn);color:var(--onpri);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px var(--glow)}
+.nte{list-style:none;counter-reset:e;margin:12px 0 18px;padding:0;text-align:left}
+.nte li{counter-increment:e;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4}
+.nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.ntf{font-size:13px;margin:12px 0 0}

@@ -46,7 +46,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | points.js | Points de savoir, rangs et niveaux par domaine |
 | celebrations.js | Sons courts, confettis, bulles, passage de rang |
 | question-du-jour.js | Question du jour |
-| telechargements.js | Téléchargements (rappel Calendrier .ics, fichiers) |
+| telechargements.js | Téléchargements de fichiers |
 | langue.js | Pilier langue : règles d'orthographe, vocabulaire, expressions, « Repère la faute » |
 | cartes.js | Cartes de savoir holographiques : rareté, collection, ouverture, inclinaison |
 | resume.js | « Raconte-le en 3 phrases » et « Explique-le avec tes mots » |
@@ -85,6 +85,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | cloud.js | Sauvegarde en ligne du compte Berinserg (Firebase) : envoi, réception, empreinte `cHash` |
 | compte.js | Compte Berinserg : invitation, création, connexion, choix entre deux versions, suppression, page des Réglages |
 | firebase.js | Module Firebase, copie exacte de celui de MonBudget (source dans monbudget/outils), chargé seulement si besoin, hors `FICHIERS` |
+| heures.js | Heures des notifications (`ntSuite`, `ntCren`), même fichier que dans MonBudget, partagé avec le script d’envoi |
+| rappel.js | Notifications même app fermée : inscription de l’appareil (`ntActive`), envoi des changements (`ntMaj`), fenêtre au premier lancement (`ntFen`), page Rappels (`ntPage`) |
 | demarrage.js | Démarrage de l'app |
 | socle.js | Socle Berinserg : fond figé sous les feuilles, rebond élastique dans les fenêtres, fenêtres et sections qui entrent et sortent en fondu (focus), glisser à gauche pour effacer une notif. Les fenêtres qui se ferment restent 0,25 s avec la classe `fx-out` : tester `.sheet:not(.fx-out)` pour savoir si une fenêtre est ouverte |
 
@@ -103,6 +105,15 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - `curio-cloud` (localStorage) relie ce téléphone au compte. Jamais de mot de passe enregistré par l'app.
 - Même parcours que MonBudget (`compte.js`, styles `.acf`) : tout changement se fait dans les deux apps. Le halo de Curio est propre à Curio.
 - Supprimer le compte efface les données en ligne de toutes les apps.
+
+## Notifications
+
+- Même service que MonBudget : script Google et règles dans le dépôt monbudget (`outils/rappels`, `outils/firestore.rules`), un seul déclencheur pour les deux apps.
+- En ligne : `rappels/{uid}_curio` = `dev` (adresses des appareils), `h`, `soir`, `sem` (jour de la nouvelle semaine), `deb`, `fait`, `tz`, `p` (prochain envoi, en ms). Jamais une leçon ni un score.
+- Une notification par jour au plus, à l’heure choisie. La nouvelle semaine (`semJour`, lendemain du grand test) remplace le rappel du jour. Rien si la séance ou le grand test est fait (`dayDone`).
+- Textes affichés : `NT` dans `sw.js`, 30 signes au plus par ligne. Le jour du grand test, `sw.js` change le texte (cache `notifs-curio`).
+- `heures.js` : tout changement se copie dans MonBudget et dans le script Google.
+- Curio a sa propre app Web dans Firebase (`appId` de `cloud.js`), sinon les deux apps s’échangent leur adresse.
 
 ## Règles
 

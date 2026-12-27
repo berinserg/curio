@@ -17,7 +17,7 @@ function accBack(){if(ACB||!ACH.length)return;var e=document.getElementById("ac-
 /* La fenêtre du compte est posée sur l'app ; pendant le questionnaire, il reste tel quel dessous */
 function accEl(){return document.querySelector(".sheet.acf:not(.fx-out),.sheet.acs:not(.fx-out)")}
 function accShow(){var o=accEl(),d=document.createElement("div");d.innerHTML=accH();var n=d.firstChild;if(o)o.remove();if(n)document.body.appendChild(n)}
-function accClose(){ACV=null;ACH=[];var o=accEl();if(o)o.remove();if(!ob)render()}
+function accClose(){ACV=null;ACH=[];var o=accEl();if(o)o.remove();if(!ob)render();if(NTP){NTP=0;if(ntCpt()&&!ob)ntFen()}}
 /* Balayage vers la droite : l'écran suit le doigt puis revient au précédent */
 (function(){var g=null;
 document.addEventListener("touchstart",function(e){var f=accFs();g=null;if(!f||!ACH.length||ACB||e.touches.length>1||!f.contains(e.target))return;var t=e.touches[0];g={x:t.clientX,y:t.clientY,t:Date.now(),d:0,l:0,n:f.querySelector(".acfi")}},{passive:true});
@@ -78,7 +78,7 @@ function accKeep(w){var f=ACF;if(!f||!CM)return;var o=w==="tel"?f.c:S;if(!cKeep(
  accClose();toast("C’est fait");cloudSync()}
 function bkOld(){try{var o=JSON.parse(localStorage.getItem(BKK)||"null");return o&&Array.isArray(o.path)?o:null}catch(e){return null}}
 function accSwap(){var o=bkOld();if(!o)return;if(!cKeep(S)){toast("Stockage plein, rien n’a changé");return}var r=CM?CM.rev:0;cAdopt(o,r);if(CM){CM.dirty=1;CM.h="";cmS();cloudSync()}toast("Versions échangées")}
-async function accOut(){if(ACB)return;ACB=true;toast("Déconnexion…");try{if(CM&&CM.dirty&&!ACF&&!CM.out)await cloudSync()}catch(e){}try{await fbReady();await BFB.logout()}catch(e){}ACB=false;CM=null;ACF=null;cmS();cst("local");try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}render();toast("Déconnecté")}
+async function accOut(){if(ACB)return;ACB=true;toast("Déconnexion…");await ntOff();try{if(CM&&CM.dirty&&!ACF&&!CM.out)await cloudSync()}catch(e){}try{await fbReady();await BFB.logout()}catch(e){}ACB=false;CM=null;ACF=null;cmS();cst("local");try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}render();toast("Déconnecté")}
 async function accVer(){try{await fbReady();var u=BFB.user();if(u){await BFB.reload();if(u.emailVerified){CM.ver=1;cmS();render();toast("E-mail confirmé");return}await accMail("verify");toast("E-mail envoyé")}else toast("Reconnecte-toi d’abord")}catch(e){toast(/too-many/.test(String(e&&e.code))?"Attends un peu avant de renvoyer":"Envoi impossible")}}
 /* Suppression : mot de passe, puis doigt maintenu 1,2 s ; relâcher annule */
 var HT=0;
@@ -87,10 +87,10 @@ function holdOff(b){clearTimeout(HT);b.classList.remove("hold")}
 async function accDel(){if(ACB)return;var p=(document.getElementById("ac-p")||{}).value||"",w=!!(document.getElementById("ac-w")||{}).checked;accMsg("");if(!p){accMsg("Entre ton mot de passe.");return}
  var a=atGet();if(a.u>Date.now()){accMsg("Trop d’essais. Réessaie dans "+Math.ceil((a.u-Date.now())/1000)+" secondes.");return}
  accBusy(true,"Suppression…");clearTimeout(pend);
- try{if(SYN)await SYN;await fbReady();if(!BFB.user()){accBusy(false);accMsg("Reconnecte-toi d’abord, puis recommence.");return}await BFB.erase(p);atOk();}
+ try{if(SYN)await SYN;await fbReady();if(!BFB.user()){accBusy(false);accMsg("Reconnecte-toi d’abord, puis recommence.");return}await BFB.erase(p);atOk();if(NT.on){NT.on=0;NT.s="";ntS();BFB.noToken().catch(()=>{})}}
  catch(e){accBusy(false);if(/invalid-credential|wrong-password/.test(String(e&&e.code)))atFail();accMsg(accErr(e));return}
  ACB=false;CM=null;ACF=null;cmS();cst("local");
- if(w){try{Object.keys(localStorage).forEach(function(k){if(/^curio-(v1|cloud|compte)/.test(k))localStorage.removeItem(k)})}catch(e){}LASTH=null;location.reload();return}
+ if(w){try{Object.keys(localStorage).forEach(function(k){if(/^curio-(v1|cloud|compte|notifs)/.test(k))localStorage.removeItem(k)})}catch(e){}LASTH=null;location.reload();return}
  try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}accClose();toast("Compte supprimé")}
 /* Fenêtres */
 function acMail(){return '<label for="ac-m">E-mail</label><input id="ac-m" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="'+esc(ACM)+'">'}
