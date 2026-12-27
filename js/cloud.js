@@ -1,6 +1,6 @@
 /* Curio · Cloud : sauvegarde en ligne de la progression (compte Berinserg, Firebase). Même fonctionnement que MonBudget. */
 /* Configuration publique du projet Firebase (pas un secret : les règles de monbudget/outils/firestore.rules protègent les données) */
-const FBC={apiKey:"AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",authDomain:"berinserg.firebaseapp.com",projectId:"berinserg",messagingSenderId:"897793678944",appId:"1:897793678944:web:b6b5d9a8a3d74d0761ed05"};
+const FBC={apiKey:"AIzaSyBW2LYDOegnoJIB4UXPGN45P0_keVZg1rk",authDomain:"berinserg.firebaseapp.com",projectId:"berinserg",messagingSenderId:"897793678944",appId:"1:897793678944:web:b35d91d9d4ac94b461ed05"};
 /* CM : lien entre ce téléphone et le compte. uid, mail, rev (version en ligne connue), h (empreinte du dernier état envoyé), dirty (changements à envoyer), at (dernière synchro), ver (e-mail confirmé), out (à reconnecter) */
 const CMK="curio-cloud",BKK="curio-v1-avant-cloud";
 let CM=null,CS="local",pend=0,FBP=null,SYN=null,ACF=null,LASTH=null;
