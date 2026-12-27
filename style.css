@@ -1320,8 +1320,9 @@ html body .tabs .tpill{background:var(--co-choix);box-shadow:none}
 .mes.on{color:var(--tx)}
 .hero{background:var(--co-plein);border:0;box-shadow:var(--co-ombre)}
 .hero-art{background:radial-gradient(62% 74% at 50% 56%,color-mix(in srgb,var(--d1) 46%,transparent),transparent 82%),linear-gradient(170deg,color-mix(in srgb,var(--dbg1) 40%,#262a68),color-mix(in srgb,var(--dbg1) 40%,#1c2c56))}
+.hero-art{overflow:hidden}
 .hero-art *{animation:none!important}
-.hobj{display:block;max-width:51%;max-height:78%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(6,10,30,.38))}
+.hobj{display:block;max-width:47%;max-height:74%;margin-bottom:10px;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 14px 16px rgba(6,10,30,.38))}
 .hero-chip{padding:6px 12px;background:rgba(20,17,58,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
 .hero.bil .hero-art{background:radial-gradient(60% 72% at 50% 52%,rgba(255,206,112,.42),transparent 82%),linear-gradient(170deg,#2f2873,#221c56)}
 .hero-m{flex-wrap:nowrap;justify-content:space-between;gap:6px}
