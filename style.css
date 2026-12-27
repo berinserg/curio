@@ -142,7 +142,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .lsn{position:fixed;inset:0;z-index:40;overflow-y:auto;background:var(--bg);isolation:isolate;animation:rise .3s var(--ios);-webkit-overflow-scrolling:touch}
 .lsn::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 30% at 0% 0%,var(--g1),transparent 70%),radial-gradient(60% 38% at 100% 22%,var(--g2),transparent 72%),radial-gradient(72% 45% at 0% 66%,var(--g3),transparent 72%),radial-gradient(55% 34% at 100% 100%,var(--g4),transparent 70%)}
 .lw{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top,0px)) 18px calc(40px + env(safe-area-inset-bottom,0px))}
-.lh{display:flex;align-items:center;gap:12px;margin:0 -18px 16px;position:sticky;top:calc(-10px - env(safe-area-inset-top,0px));z-index:3;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 12px;background:linear-gradient(var(--bg) 75%,transparent)}
+.lh{display:flex;align-items:center;gap:12px;margin:0 -18px 16px;position:sticky;top:0;z-index:3;padding:calc(10px + env(safe-area-inset-top,0px)) 18px 12px;background:linear-gradient(var(--bg) 75%,transparent)}
 .lw>.lh:first-child{margin-top:calc(-10px - env(safe-area-inset-top,0px))}
 .lh .x{flex:none;width:38px;padding:0}
 .stepper{flex:1;display:flex;gap:5px}.stepper i{flex:1;height:5px;border-radius:99px;background:var(--bar)}.stepper i.on{background:linear-gradient(90deg,var(--bar1),var(--bar2))}
@@ -1344,3 +1344,49 @@ html body .bar i{background:var(--bar1)}
 .nte li{counter-increment:e;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4}
 .nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .ntf{font-size:13px;margin:12px 0 0}
+
+/* Leçon et exercices : le fond de l'ouverture, plus calme (assombri la nuit, éclairci le jour). --lsv : ce voile ; --ls-haut : sa couleur tout en haut (zone de l'heure) ; .lh reprend le même fond, calé sur l'écran */
+:root{--lsv:rgba(250,249,255,.62),rgba(250,249,255,.76);--ls-haut:#eae7fe;--ls-rep:rgba(255,255,255,.62)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lsv:rgba(18,15,50,.5),rgba(18,15,50,.72);--ls-haut:#2c256d;--ls-rep:rgba(22,18,62,.55)}}
+:root[data-theme="dark"]{--lsv:rgba(18,15,50,.5),rgba(18,15,50,.72);--ls-haut:#2c256d;--ls-rep:rgba(22,18,62,.55)}
+.lsn{--card:var(--co-carte);background:var(--ls-haut)}
+.lsn::before{inset:0 0 auto;height:100vh;height:100lvh;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(var(--lsv)),var(--fond) 0 0/100% 100% no-repeat!important}
+.lh{background:none}
+.lh::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(var(--lsv)) 0 0/100vw 100lvh no-repeat,var(--fond) 0 0/100vw 100lvh no-repeat;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.lh .x{color:var(--tx)}
+.stepper i.on,.dcol .stepper i.on,.dcol .bar i{background:var(--bar1)}
+html body .lsn .eyb,html:root body .lsn.dcol .eyb{color:var(--co-ic);font-size:13px}
+.lsn .ltitle{margin-bottom:10px}
+/* Vidéo : carte sombre de jour comme de nuit, lueur de la direction, objet 3D sur la couverture et la première scène */
+.lsn .story{background:radial-gradient(72% 44% at 50% 32%,color-mix(in srgb,var(--d1) 46%,transparent),transparent 82%),linear-gradient(170deg,color-mix(in srgb,var(--dbg1) 40%,#262a68),color-mix(in srgb,var(--dbg1) 40%,#1c2c56));box-shadow:none}
+.story .go{background:none;gap:10px}
+.story .go i{flex:none;margin-top:4px;background:#ebe6fb;border:0;color:#1c1845}
+.story .go small{margin-top:-2px}
+.story .hobj{flex:none;align-self:center;max-width:62%;max-height:36%;margin:0 auto 12px;filter:drop-shadow(0 16px 18px rgba(6,10,30,.38))}
+.story .ctl button,.story .asko,.story .cmp div{border-color:transparent}
+.story .asko.okk{border-color:#6fe3ae}.story .asko.ko{border-color:#ffa097}
+@media (max-height:700px),(max-width:360px){.story .hobj{max-height:28%;margin-bottom:6px}.story .go{gap:8px}.story .go i{width:60px;height:60px;margin-top:0}.story .go span{margin-bottom:6px}}
+/* Lecture et À retenir */
+.dcol .read h3::before{width:8px;height:8px;background:var(--bar1)}
+.dcol .box{background:var(--co-carte)}
+.dcol .memo b{color:color-mix(in srgb,var(--dtx) 86%,var(--tx))}
+.memo>div+.mk{border-top:0}
+.dcol .memo>.mx{background:color-mix(in srgb,var(--d1) 16%,transparent)}
+/* Mot du jour : carte pleine, le mot en clair */
+.lsn .fc{--solid:var(--co-plein)}
+.fcf{border-color:transparent;background:var(--co-plein);box-shadow:var(--co-ombre)}
+.dcol .ww{background:none;color:var(--tx)}
+.fcs .tag{padding:6px 12px;border-radius:99px;background:var(--co-choisi);color:var(--tx)}
+/* Exercices : réponses mates, seule la correction prend une couleur */
+.lsn :is(.opt,.pt){background:var(--ls-rep);border:1.5px solid transparent;box-shadow:none;font-weight:500}
+.lsn .opt{padding:15px 16px;border-radius:16px}
+.lsn .opt.sel,.lsn .pt.sel{background:var(--co-choisi);border-color:var(--co-accent)}
+.lsn .opt.okk{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--ls-rep))}
+.lsn :is(.opt.ko,.pt.bad){border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--ls-rep))}
+.lsn .pt.m{border-color:transparent;background:color-mix(in srgb,var(--ok) 16%,var(--ls-rep))}
+.lsn .pd{border-color:transparent;background:color-mix(in srgb,var(--ok) 13%,var(--ls-rep))}
+.lsn .opt:has(.num){display:flex;align-items:center}.lsn .opt .num{flex:none;margin:-2px 10px -2px 0}
+.lsn p.mut{text-wrap:balance}
+.story:has(.pl.in .hobj) .vguide{visibility:hidden}
+.lsn .fb{margin-top:14px}.lsn .rule{background:var(--co-carte)}
+.glk{color:var(--co-ic)}.glx{background:var(--co-voile)}

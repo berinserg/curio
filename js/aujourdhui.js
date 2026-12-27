@@ -14,7 +14,7 @@ function meRow(){const d=days(),rk=rankOf(S.xp||0),h=new Date().getHours(),nm=S.
  return '<button class="merow" data-act="levelinfo">'+avatarSVG(myAv(),64,rk.next?rk.prog:1,avPose())+'<span class="mer"><b>'+(h>=18||h<4?"Bonsoir":"Bonjour")+(nm?", "+esc(nm):"")+'</b><span class="mel"><span class="lvl">'+esc(rk.name)+'</span>'+(rk.next?(S.xp||0)+' / '+rk.next+' pts':(S.xp||0)+' pts')+'</span><span class="mes'+(d.length?" on":"")+'">'+ic("cal",14)+(d.length?d.length+" jour"+(d.length>1?"s":"")+" d'affilée":"Ta série commence aujourd'hui")+'</span></span>'+ic("right",16)+'</button>'}
 /* Objet 3D de la leçon (assets/objets/<id>.webp) ; sans objet, l'illustration de la carte */
 const OBJ3D=new Set(["inflation","mythologie","socrate","impressionnisme","union-europeenne","desinformation","fusion","mars","victor-hugo","mur-berlin","biodiversite","justice"]);
-const heroArt=l=>OBJ3D.has(l.id)?'<img class="hobj" src="assets/objets/'+l.id+'.webp" alt="" decoding="async" draggable="false">':cardArt(l);
+const objImg=l=>'<img class="hobj" src="assets/objets/'+l.id+'.webp" alt="" decoding="async" draggable="false">',heroArt=l=>OBJ3D.has(l.id)?objImg(l):cardArt(l);
 function vToday(){
  const d=days();let h=meRow();const st=startC();
  if(S.notice==="joker")h+='<div class="card note"><h2>Ton joker a protégé ta série</h2><p class="mut" style="font-size:15px;margin-top:6px">Tu as manqué hier, mais ta semaine continue. Un joker par semaine : le prochain revient avec ta nouvelle semaine.</p><button class="fromb" data-act="dismiss">Merci !</button></div>';

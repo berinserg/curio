@@ -26,7 +26,9 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - « Ma couleur » ne teinte plus que les barres et l'anneau : le fond est toujours celui de l'ouverture.
 - Séance 2 faite (27 déc. 2026) : Parcours et Mon savoir (dernière partie de `style.css`). Listes de leçons : `.card.lst`. La couleur d'une direction ne sert qu'à son icône, sa pastille et sa barre.
 - Cartes refaites (27 déc. 2026) : un seul bloc `.hc` en fin de `style.css`, mesures en cqw, même gabarit pour les leçons et « Le mot juste ». Objet 3D via `cardObj` (sinon l'illustration). Tout changement se reporte dans `drawHolo` (`partage-carte.js`).
-- Reste : leçon, exercices, fin de séance et bilan ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
+- Séance 3, première moitié faite (27 déc. 2026) : leçon (vidéo, lecture, à retenir, mot du jour), exercices et « Le mot juste » (fin de `style.css`). Fond de l'ouverture sous un voile (`--lsv`). Dans la vidéo, l'objet 3D (`objImg`) est sur la couverture et la première scène, sans le compagnon ; sans objet, le dessin de la scène reste.
+- Sans objet 3D dans le pack : grands-fonds, euro-numerique, vivre-150-ans.
+- Reste : fin de séance, bilan, défi expert, contrôle des vidéos de toutes les leçons, image de partage du profil ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
 - À la sortie : objets 3D de toutes les leçons, numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)

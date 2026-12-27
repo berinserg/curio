@@ -1,8 +1,8 @@
 /* Curio · Vidéo commentée de la leçon (motion design, musique, compagnon) */
 /* Vidéo : motion design + musique, textes animés */
-function planHTML(p){
+function planHTML(p,obj){
  const k='<div class="kk">'+esc(p.k||"")+'</div>';
- if(p.y==="scene")return k+sceneSVG(p.sc,p.p)+'<div class="h2v"'+(p.count?' data-count="'+p.count+'" data-suf="'+esc(p.suf||'')+'" data-pre="'+esc(p.pre||'')+'"':'')+'>'+esc(p.big)+'</div>'+subHTML(p.v);
+ if(p.y==="scene")return k+(obj||sceneSVG(p.sc,p.p))+'<div class="h2v"'+(p.count?' data-count="'+p.count+'" data-suf="'+esc(p.suf||'')+'" data-pre="'+esc(p.pre||'')+'"':'')+'>'+esc(p.big)+'</div>'+subHTML(p.v);
  if(p.y==="compare")return k+'<div class="cmp"><div class="ap"><span>'+esc(p.a[0])+'</span><b>'+esc(p.a[1])+'</b></div><div class="ap" style="animation-delay:.35s"><span>'+esc(p.b[0])+'</span><b>'+esc(p.b[1])+'</b></div></div>';
  if(p.y==="list")return k+p.items.map((it,i)=>'<div class="li ap" style="animation-delay:'+(i*.45)+'s"><i>'+(i+1)+'</i><span>'+esc(it)+'</span></div>').join("");
  if(p.y==="timeline")return k+'<div class="tl">'+p.items.map((it,i)=>'<div class="te2 ap" style="animation-delay:'+(i*.5)+'s"><b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span></div>').join("")+'</div>';
@@ -20,7 +20,7 @@ function video(el,l,vid){
  let ticker=0,run=null,held=false;const st=el.querySelector(".story");vid.asked=vid.asked||{};
  const show=()=>{clearTimeout(vid.t);clearInterval(ticker);run=null;setScc(l.dir);const p=l.story[vid.i];vid.max=Math.max(vid.max||0,vid.i);if(vid.on)vid.end=false;
   pl.querySelectorAll(".pl").forEach(o=>{o.classList.remove("in");o.classList.toggle("bk",!!vid.bk);o.classList.add("out");setTimeout(()=>o.remove(),520)});
-  const n=document.createElement("div"),q=vid.started&&p.ask&&!vid.asked[vid.i];n.className="pl in"+(vid.bk?" bk":"")+(q?" ask":p.y==="scene"?" scn":"");n.innerHTML=q?askHTML(p.ask):planHTML(p);pl.appendChild(n);vid.bk=false;
+  const n=document.createElement("div"),q=vid.started&&p.ask&&!vid.asked[vid.i];n.className="pl in"+(vid.bk?" bk":"")+(q?" ask":p.y==="scene"?" scn":"");n.innerHTML=q?askHTML(p.ask):planHTML(p,!vid.i&&OBJ3D.has(l.id)?objImg(l):"");pl.appendChild(n);vid.bk=false;
   bars.forEach((b,j)=>{b.style.transition="none";b.style.width=j<vid.i||vid.end&&j===vid.i?"100%":"0%"});st.classList.toggle("asking",!!q);
   if(q){n.querySelectorAll("[data-ask]").forEach(b=>b.onclick=()=>{if(vid.asked[vid.i])return;const ok=+b.dataset.ask===p.ask[2],i=vid.i;vid.asked[i]=true;
     n.querySelectorAll("[data-ask]").forEach((o,j)=>{o.disabled=true;if(j===p.ask[2])o.classList.add("okk",ok?"win":"see");else if(o===b)o.classList.add("ko")});
