@@ -2,7 +2,7 @@
 /* Vidéo : motion design + musique, textes animés */
 function planHTML(p,obj){
  const k='<div class="kk">'+esc(p.k||"")+'</div>';
- if(p.y==="scene")return k+(obj||sceneSVG(p.sc,p.p))+'<div class="h2v"'+(p.count?' data-count="'+p.count+'" data-suf="'+esc(p.suf||'')+'" data-pre="'+esc(p.pre||'')+'"':'')+'>'+esc(p.big)+'</div>'+subHTML(p.v);
+ if(p.y==="scene")return k+(obj||sceneSVG(p.sc,p.p))+'<div class="h2v'+(nbT(p.big).split(/[ \n-]/).some(w=>w.length>18)?" long":"")+'"'+(p.count?' data-count="'+p.count+'" data-suf="'+esc(p.suf||'')+'" data-pre="'+esc(p.pre||'')+'"':'')+'>'+esc(nbT(p.big))+'</div>'+subHTML(nbT(p.v||''));
  if(p.y==="compare")return k+'<div class="cmp"><div class="ap"><span>'+esc(p.a[0])+'</span><b>'+esc(p.a[1])+'</b></div><div class="ap" style="animation-delay:.35s"><span>'+esc(p.b[0])+'</span><b>'+esc(p.b[1])+'</b></div></div>';
  if(p.y==="list")return k+p.items.map((it,i)=>'<div class="li ap" style="animation-delay:'+(i*.45)+'s"><i>'+(i+1)+'</i><span>'+esc(it)+'</span></div>').join("");
  if(p.y==="timeline")return k+'<div class="tl">'+p.items.map((it,i)=>'<div class="te2 ap" style="animation-delay:'+(i*.5)+'s"><b>'+esc(it[0])+'</b><span>'+esc(it[1])+'</span></div>').join("")+'</div>';
@@ -13,7 +13,7 @@ const VHINT=["Touche à droite pour avancer, garde le doigt appuyé pour faire p
 /* Durée d'un plan, et de la vidéo entière (minutes) */
 const VTAIL=2100,planMs=p=>p.v?Math.max(5000,p.v.split(/\s+/).length*350+VTAIL):7800,vidMin=l=>Math.max(1,Math.round(l.story.reduce((a,p)=>a+planMs(p),0)/60000));
 /* « À ton avis ? » : ask:["Question",["A","B","C"],bonne] sur une scène ; la question passe avant, la scène donne la réponse. Sans points. */
-function askHTML(a){return '<div class="kk">À ton avis ?</div><div class="askq">'+esc(a[0])+'</div>'+a[1].map((o,i)=>'<button class="asko" data-ask="'+i+'">'+esc(o)+'</button>').join("")+'<div class="askr" aria-live="polite">Devine, la suite te répond.</div>'}
+function askHTML(a){return '<div class="kk">À ton avis ?</div><div class="askq">'+esc(nbT(a[0]))+'</div>'+a[1].map((o,i)=>'<button class="asko" data-ask="'+i+'">'+esc(nbT(o))+'</button>').join("")+'<div class="askr" aria-live="polite">Devine, la suite te répond.</div>'}
 function subHTML(t){let pos=0;return '<div class="sub">'+String(t||"").split(/(\s+)/).map(w=>{const st=pos;pos+=w.length;return /\S/.test(w)?'<span data-c="'+st+'">'+esc(w)+'</span>':w}).join("")+'</div>'}
 function video(el,l,vid){
  const bars=[...el.querySelectorAll(".story .bars b")],pl=el.querySelector("#pl");

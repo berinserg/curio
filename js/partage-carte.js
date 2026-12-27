@@ -58,15 +58,18 @@ async function drawHolo(c,d,x,y,w){
  if(t>=2){const f=cvLin(c,x-w*.3,y-h*.3,w*1.6,h*1.6,115);(t===2?[["#ff9ed6",0,0],["#ff9ed6",.26,1],["#ffe3a3",.38,1],["#a6f5d8",.5,1],["#9fd0ff",.62,1],["#cbb0ff",.74,1],["#cbb0ff",1,0]]:[["#ffe9a8",.05,0],["#ffe9a8",.34,1],["#ffffff",.48,1],["#ffd36e",.62,1],["#ffd36e",.95,0]]).forEach(([k,p,a])=>f.addColorStop(p,cvA(k,a)));
   c.save();c.globalCompositeOperation="soft-light";c.globalAlpha=t===2?.55:.7;c.fillStyle=f;c.fillRect(x,y,w,h);c.restore()}
  c.restore()}
+/* Fond et en-tête communs aux images de partage (cartes et profil) */
+async function cvHead(c,W,H,M,D,ac,mu){
+ /* Fond : celui de l'app, jour ou nuit */
+ c.fillStyle=D?"#2a2468":"#e3dcfb";c.fillRect(0,0,W,H);const bg=await urlImg("assets/fond-"+(D?"nuit":"jour")+".webp");if(bg)c.drawImage(bg,0,0,W,H);
+ /* En-tête : logo Horizon + date */
+ c.save();c.translate(M-5,46);c.scale(.56,.56);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9c90dc"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#6553c8"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#3a2f9a"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
+ cvT(c,"Curio",M+64,98,cvF(700,36),ac,"left",-.8);
+ cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}),W-M,98,cvF(500,28),mu,"right");}
 async function drawCardShare(d){
  const W=1080,H=1350,M=84,cv=document.createElement("canvas");cv.width=W;cv.height=H;const c=cv.getContext("2d"),D=isDark();
  const tx=D?"#fff":"#1c1845",ac=D?"#d9d0ff":"#4a3cb0",mu=D?"rgba(255,255,255,.72)":"#5a5380";
- /* Fond : celui de l'app, jour ou nuit */
- c.fillStyle=D?"#2a2468":"#e3dcfb";c.fillRect(0,0,W,H);const bg=await urlImg("assets/fond-"+(D?"nuit":"jour")+".webp");if(bg)c.drawImage(bg,0,0,W,H);
- /* En-tête : logo Horizon + date, comme la carte de profil */
- c.save();c.translate(M-5,46);c.scale(.56,.56);[["M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z",D?"rgba(255,255,255,.6)":"#9c90dc"],["M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z",D?"rgba(255,255,255,.85)":"#6553c8"],["M42 80A8 8 0 0 1 58 80Z",D?"#fff":"#3a2f9a"]].forEach(([p,f])=>{c.fillStyle=f;c.fill(new Path2D(p))});c.restore();
- cvT(c,"Curio",M+64,98,cvF(700,36),ac,"left",-.8);
- cvT(c,new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"short",year:"numeric"}),W-M,98,cvF(500,28),mu,"right");
+ await cvHead(c,W,H,M,D,ac,mu);
  const r=d.res&&d.res.total?d.res:null,cw0=r?620:660;
  await drawHolo(c,d,(W-cw0)/2,r?160:170,cw0);
  const nm=(S.profile.name||"").trim(),y0=r?1128:1202;

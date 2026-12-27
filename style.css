@@ -1390,3 +1390,61 @@ html body .lsn .eyb,html:root body .lsn.dcol .eyb{color:var(--co-ic);font-size:1
 .story:has(.pl.in .hobj) .vguide{visibility:hidden}
 .lsn .fb{margin-top:14px}.lsn .rule{background:var(--co-carte)}
 .glk{color:var(--co-ic)}.glx{background:var(--co-voile)}
+
+/* Fin de séance, grand test, défi expert : la carte du résultat est la seule pleine, avec le compagnon ; le reste est mat, un seul bouton plein par écran */
+.lsn .resc{margin-top:calc(8px + env(safe-area-inset-top,0px));padding:26px 22px 24px;border-radius:28px;text-align:center;background:var(--co-plein);box-shadow:var(--co-ombre)}
+.resc .avt{margin:0 auto 14px}
+.resl{font-size:13px;font-weight:600;color:var(--co-ic)}
+.resc .score{margin:6px 0 12px;color:var(--tx);font-variant-numeric:tabular-nums}
+.resc p{margin:0 auto;max-width:300px;font-size:15px;line-height:1.5;color:var(--mut);text-wrap:balance}
+.xpline{margin-top:16px;padding:8px 14px;background:var(--co-choisi);color:var(--tx)}
+.lsn .resc~.card{padding:20px 18px;border-radius:24px}
+.lsn .gainc{padding-top:18px}
+.gainc>.mut{font-size:15px}
+.gainn{font-size:17px;font-weight:600}
+.gainc .fromb{margin-top:14px}
+.dig .fromb{justify-content:flex-start;padding:10px 16px;text-align:left;line-height:1.3}.dig .fromb svg{flex:none;color:var(--co-ic)}
+.xpl-i{background:var(--co-choisi);color:var(--co-ic)}
+.xpl .mut{color:var(--mut)}
+.xpl-s div{background:var(--co-voile)}
+.xpl-s b{background:var(--co-choisi);color:var(--tx)}
+.tbtn,.xcard2 .pbtn{min-height:48px;margin-top:14px;border-radius:16px;font-size:15px;background:var(--co-voile);color:var(--tx);box-shadow:none}
+.xpert,.xpert::before{background:none}.xpert::before{display:none}
+.xpert{padding:0;font-size:13px;color:var(--co-ic)}
+.xcard,.xcard2{background:var(--co-carte)}
+.xcard2 .xpert+.xup{margin-top:14px}
+.xarrow{color:var(--co-ic);animation:none}
+.xmeta{gap:8px;margin-top:14px}.xmeta span{padding:7px 12px;font-weight:500;background:var(--co-choisi)}
+/* Dernier écran : une phrase à raconter */
+.dcol .tell::before{background:var(--bar1)}
+.tlx-1{line-height:1.28}
+/* Raconte-le en 3 phrases */
+.gprog i.on{background:var(--bar1)}
+.gs{padding:16px 16px 8px;border-color:transparent;border-radius:24px;background:var(--co-carte)}
+.gs.ok{border-color:var(--co-accent)}
+.gn{background:var(--co-choisi);color:var(--tx)}.gs.ok .gn{background:var(--btn);color:var(--onpri)}
+.glink{min-height:44px;color:var(--pri)}
+.ghint{margin-bottom:8px;background:var(--co-voile)}
+html:root .gs textarea{border-color:transparent;background:var(--co-voile)}
+.lsn .lw>.enter>.xpert{margin-bottom:14px;padding:6px 12px;border-radius:99px;background:var(--co-choisi);color:var(--tx)}
+/* Grand test et bilan : une barre par leçon, à la couleur de sa direction */
+.bseg i{height:6px;opacity:1}.bseg b{background:var(--d1,var(--bar1))}
+.bseg i.cur{box-shadow:0 0 0 2px var(--ls-haut),0 0 0 3.5px var(--co-accent)}
+.bll .row{font-size:15px}.bll .row b{font-weight:600}.bll .row b:not(.ok,.bad){color:var(--mut)}
+.bll .row:last-child{padding-bottom:0}
+.skl b{font-weight:600}
+.rtl button{background:var(--co-voile)}
+/* Nouvelle carte : fond indigo de l'app */
+.reveal{background:rgba(20,17,58,.93)}
+.reveal #rvok{background:#ebe6fb;color:#1c1845}
+.rv-k{font-size:15px;font-weight:500}
+.shpill{box-shadow:none}
+.story .te2::before{background:var(--d2)}
+.lsn .card>p:last-child{margin-bottom:0}
+.bseg{gap:8px}.skl .bar i{min-width:6px}
+/* Vidéo : le dessin se resserre avant que le texte n'atteigne les boutons du bas */
+.story .pl.scn>*{flex:none}
+.story .pl.scn>:is(.sc,.hobj){flex:0 1 auto;min-height:0;object-fit:contain}
+@media (max-height:700px),(max-width:360px){.story .pl.scn{padding:32px 18px 58px}.story .pl.scn .h2v{font-size:24px;margin-bottom:8px}.story .pl.scn .sub{font-size:15px;line-height:1.4}.story .pl.scn .kk{margin-bottom:6px}.story .pl.scn .hobj{max-height:36%}.story .pl.scn .sc{margin:4px 0 8px}}
+.story .pl.scn .h2v.long{font-size:24px}
+@media (max-height:700px),(max-width:360px){.story .pl.scn .h2v.long{font-size:20px}}
