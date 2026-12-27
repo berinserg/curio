@@ -37,7 +37,7 @@ async function ntActive(){if(window.claude){toast("Possible dans la vraie app");
  const p=await Notification.requestPermission();if(p!=="granted"){ntFen("non");return}
  ntB(true);
  try{await fbReady();const k=await BFB.token(await navigator.serviceWorker.ready);if(!NT.id)NT.id="a"+Date.now().toString(36)+Math.random().toString(36).slice(2,10);await ntPousse(ntDev(k));NT.on=1;NT.at=Date.now();ntVu();ntNote();
-  if(S.settings.remindSet&&!NT.cal)ntFen("cal");else ntFerme();render();toast("Notifications activées")}
+  if(S.settings.remindSet&&ntAncien())ntFen("cal");else ntFerme();render();toast("Notifications activées")}
  catch(e){ntB(false);const f=$(".ntf");if(f)f.textContent="Code : "+String(e&&(e.code||e.name)||"inconnu");toast("Activation impossible, réessaie")}}
 function ntB(b){const e=$("#nt-b");if(e){e.disabled=b;e.textContent=b?"Activation…":"Activer"}}
 async function ntOff(){if(!NT.on)return;NT.on=0;NT.s="";ntS();try{await ntPousse(ntDev(""))}catch(e){}try{await BFB.noToken()}catch(e){}}
@@ -52,7 +52,7 @@ const BELLG='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke=
 const ntEl=()=>$(".sheet.nts:not(.fx-out)");
 function ntFerme(){const e=ntEl();if(e)e.remove()}
 function ntPlus(){ntVu();ntFerme()}
-function ntCalFin(){NT.cal=1;ntS();ntFerme()}
+function ntCalFin(){NT.cal=1;ntS();ntFerme();if(tab==="settings")render()}
 const ntL=l=>'<ol class="nte">'+l.map(x=>'<li>'+x+'</li>').join("")+'</ol>',ntOk=(t,a)=>'<button class="pbtn" onclick="'+a+'">'+t+'</button>',ntIc='<div class="remi">'+BELLG+'</div>';
 function ntH(v){
  if(v==="cal")return ntIc+'<h2>Supprime l’ancien rappel</h2><p class="tp">Si tu avais ajouté Curio à Calendrier, <span class="nw">enlève-le</span> pour ne pas être prévenu deux fois.</p>'+ntL(["Dans <b>Calendrier</b>, touche « Curio : ta séance du jour », à la date d’aujourd’hui.","Touche <b>Supprimer l’événement</b>.","Choisis <b>Supprimer tous les événements futurs</b>."])+ntOk("C’est fait","ntCalFin()");
@@ -63,4 +63,6 @@ function ntFen(v){ntFerme();const m=document.createElement("div");m.className="s
 /* Réglages, Rappels (même page que MonBudget) */
 function ntPage(){const nt=ntOn(),j=nfJour(),s=nfSem();return sgrp("Notifications",stog(nt,"ntb","Sur "+ntCet(),"Même app fermée")+(nt?sact("Envoyer un essai","nte"):""),nt||ntCpt()?"":"Il faut un compte Berinserg, gratuit.")+
  sgrp("Ce qu’on te rappelle",stog(j,"nfon","Ma séance du jour","Seulement si elle n’est pas faite")+stog(s,"nfsem","Ma nouvelle semaine","Le lendemain du grand test")+(j||s?'<label class="srow"><span class="sn">Heure</span><input type="time" id="rmd" value="'+esc(ntHeure())+'"></label>':''),"Dans la cloche, et en notification si tu les actives.")+
- sgrp("Ancien rappel",sact("L’enlever de Calendrier","ntcal"))}
+ (ntAncien()?sgrp("Ancien rappel",sact("L’enlever de Calendrier","ntcal")):"")}
+/* L'ajout à Calendrier n'existe plus depuis la 1.11.0 : l'aide pour l'enlever s'efface après « C'est fait » et n'apparaît pas aux nouveaux */
+function ntAncien(){return !NT.cal&&!!S.since&&S.since<="2026-12-28"}
