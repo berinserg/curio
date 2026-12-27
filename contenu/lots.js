@@ -6,5 +6,5 @@
    Ne jamais retirer un mois déjà publié : la progression en dépend.
    ===================================================================== */
 const LOTS=["2026-12"];
-const LOTS_V="2";
+const LOTS_V="3";
 LOTS.forEach(n=>document.write('<script src="contenu/lot-'+n+'.js?v='+LOTS_V+'"><\/script>'));

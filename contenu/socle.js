@@ -336,6 +336,7 @@ FULL_LESSONS.push(
   {t:"qcm",k:"mecanismes",q:"Avec la même méthode, à combien de stades correspondrait un écart d'angle de 36° ?",o:["50 000 stades","180 000 stades","25 000 stades"],a:2,e:"36° = 5 × 7,2°, donc 5 × 5 000 = 25 000 stades."}
  ]},
 
+/* Scènes inédites (27 déc. 2026) : smithsonianmag.com (tube de Rand, 1841) ; harvardmagazine.com (M. Livingstone, luminance du soleil) */
 {id:"impressionnisme",dir:"passe",tags:["arts"],epochs:["xix"],full:true,
  title:"L'impressionnisme",hook:"Un nom né d'une moquerie, devenu un mouvement majeur.",
  read:[
@@ -355,13 +356,14 @@ FULL_LESSONS.push(
  check:[["Peindre la lumière, en plein air",["lumière","lumiere","plein air","dehors","touche","instant"]],["L'exposition de 1874",["1874","exposition","salon"]],["Le nom vient d'un tableau de Monet",["monet","impression","soleil levant","critique","moqu"]]],
  related:["gutenberg","revolution-francaise"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"palette","tags":["Paris","XIXe siècle"]},"k":"Paris, XIXe siècle","big":"L'impressionnisme","v":"Et si on peignait non pas les choses, mais la lumière qui les touche ? C'est le pari des impressionnistes."},
-  {"y":"scene","sc":"g_vs","p":{"a":["Art officiel","En atelier","book"],"b":["Impressionnistes","En plein air","sun"],"mid":"vs"},"k":"Deux visions","big":"Atelier ou plein air","v":"Le Salon officiel aime les grands sujets peints en atelier. Les impressionnistes, eux, sortent peindre dehors."},
-  {"y":"scene","sc":"g_steps","p":{"items":["Peindre dehors","Petites touches visibles","Couleurs claires","Saisir l'instant"]},"k":"Leur méthode","big":"Peindre la lumière","v":"Petites touches visibles, couleurs claires, peinture en plein air : il faut saisir l'instant avant que la lumière ne change."},
-  {"y":"scene","sc":"g_cycle","p":{"items":["Tubes de peinture","Train","Plein air"],"i":"palette"},"k":"Les nouveautés","big":"Ce qui les libère","v":"Les tubes de peinture et le train leur permettent de travailler au bord de la mer ou à la campagne."},
-  {"y":"scene","sc":"g_hero","p":{"i":"sun","tags":["Le Havre","1872"]},"k":"Claude Monet","big":"Impression, soleil levant","v":"Monet peint le port du Havre dans la brume, avec un soleil orange et presque aucun détail."},
-  {"y":"scene","sc":"g_hero","p":{"i":"mask","tags":["Louis Leroy","1874"]},"k":"Un critique","big":"« Impressionnistes ! »","v":"En 1874, un critique se moque de ce tableau et appelle le groupe « les impressionnistes ». Le nom reste.","ask":["Qui a lancé le mot « impressionniste » ?",["Monet lui-même","Un marchand d'art","Un critique moqueur"],2]},
-  {"y":"scene","sc":"g_orbit","p":{"c":"palette","s":"sun","t":"Van Gogh, Cézanne, l'art moderne"},"k":"À retenir","big":"Peindre l'instant","v":"À retenir : peindre la lumière d'un instant, en plein air. Une révolution qui a ouvert la voie à l'art moderne."}],
+  {y:"scene",sc:"g_hero",p:{i:"palette",tags:["Paris","XIXe siècle"]},k:"Paris, XIXe siècle",big:"L'impressionnisme",v:"Et si on peignait non pas les choses, mais la lumière qui les touche ? C'est le pari des impressionnistes."},
+  {y:"scene",sc:"g_cycle",p:{items:["Plein air","Couleurs claires","Petites touches"],i:"sun"},k:"Contre le Salon",big:"Atelier ou plein air",v:"Le Salon officiel aime les grands sujets d'atelier. Eux peignent dehors, en couleurs claires, par petites touches visibles."},
+  {y:"scene",sc:"g_time",p:{items:[["Avant","Vessie de porc"],["1841","Tube en étain"],["1874","Leur exposition"]],hl:1},k:"Ce qui les libère",big:"Le tube de peinture",v:"Avant, la peinture se gardait dans une vessie de porc, impossible à refermer. Le tube, lui, prend le train jusqu'à la mer."},
+  {y:"scene",sc:"g_hero",p:{i:"sun",tags:["Le Havre","1872"]},k:"Claude Monet",big:"Impression, soleil levant",v:"Monet peint le port du Havre dans la brume, avec un soleil orange et presque aucun détail."},
+  {y:"scene",sc:"g_vs",p:{a:["En couleur","Soleil éclatant","sun"],b:["Noir et blanc","Il s'efface","eye"],mid:"→"},k:"Fais le test",big:"Où est le soleil ?",v:"Passe-le en noir et blanc : le soleil s'efface presque. Aussi clair que le ciel, il ne vibre que par sa couleur."},
+  {y:"scene",sc:"g_hero",p:{i:"mask",tags:["Louis Leroy","1874"]},k:"Un critique",big:"« Impressionnistes ! »",v:"En 1874, un critique se moque de ce tableau et appelle le groupe « les impressionnistes ». Le nom reste.",ask:["Qui a lancé le mot « impressionniste » ?",["Monet lui-même","Un marchand d'art","Un critique moqueur"],2]},
+  {y:"scene",sc:"g_orbit",p:{c:"palette",s:"sun",t:"Van Gogh, Cézanne, l'art moderne"},k:"À retenir",big:"Peindre l'instant",v:"À retenir : peindre la lumière d'un instant, en plein air. Une révolution qui a ouvert la voie à l'art moderne."}
+ ],
  keys:[["1874","Le groupe expose chez Nadar, loin du Salon officiel."],["8 expositions","En douze ans, il impose son regard sans l'Académie."],["L'instant d'abord","Le vrai sujet du tableau, c'est la lumière du moment."],["À ne pas confondre","Monet peint les nymphéas. Manet, son aîné, a peint « Olympia » et « Le Déjeuner sur l'herbe »."]],
  ex:[
   {t:"qcm",k:"mecanismes",q:"D'où vient le nom « impressionnisme » ?",o:["D'un manifeste écrit par Renoir","D'une remarque de Nadar sur ses photos","D'un tableau de Monet, moqué par un critique"],a:2,e:"Louis Leroy s'inspire du titre « Impression, soleil levant » pour se moquer du groupe."},
@@ -422,6 +424,7 @@ FULL_LESSONS.push(
   {t:"vf",k:"dates",q:"L'Union soviétique a disparu avant la chute du mur de Berlin.",a:false,e:"Faux : le mur tombe en 1989, l'URSS disparaît fin 1991."}
  ]},
 
+/* Scènes inédites (27 déc. 2026) : europarl.europa.eu (chargeur unique) ; consilium.europa.eu (majorité qualifiée) */
 {id:"union-europeenne",dir:"present",tags:["politique","geo"],full:true,
  title:"Qui décide dans l'Union européenne ?",hook:"Commission, Parlement, Conseil : qui fait quoi.",
  read:[
@@ -441,13 +444,14 @@ FULL_LESSONS.push(
  check:[["27 pays qui décident ensemble",["27","pays","états","etats"]],["La Commission propose",["commission","propose"]],["Parlement et Conseil votent",["parlement","conseil","vote"]]],
  related:["mur-berlin","inflation"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"eu","tags":["27 pays","Bruxelles"]},"k":"Comprendre aujourd'hui","big":"Qui décide en Europe ?","v":"Beaucoup de règles de ta vie quotidienne sont décidées en Europe. Mais qui décide, exactement ?"},
-  {"y":"scene","sc":"g_time","p":{"items":[["1951","Charbon et acier"],["1957","Traité de Rome"],["1992","Maastricht"],["2020","Brexit"]],"hl":1},"k":"Une construction","big":"De 6 à 27 pays","v":"Tout commence en 1951 avec six pays. Le traité de Rome, en 1957, crée un marché commun. Aujourd'hui, ils sont vingt-sept."},
-  {"y":"scene","sc":"g_steps","p":{"items":["La Commission propose","Le Parlement vote","Le Conseil de l'UE vote","La loi s'applique"]},"k":"Une loi européenne","big":"Proposer, voter, appliquer","v":"La Commission propose, puis le Parlement et le Conseil de l'Union discutent et votent ensemble. La loi s'applique alors partout."},
-  {"y":"scene","sc":"g_count","p":{"pct":100,"i":"ballot","t":"députés européens élus pour 5 ans"},"k":"Le Parlement","big":"720 députés","v":"Le Parlement européen compte sept cent vingt députés, élus directement par les citoyens tous les cinq ans.","count":720},
-  {"y":"scene","sc":"g_vs","p":{"a":["Conseil de l'UE","Les ministres","people"],"b":["Conseil européen","Chefs d'État","crown"],"mid":"≠"},"k":"Attention aux noms","big":"Deux conseils","v":"Le Conseil de l'Union réunit les ministres et vote les lois. Le Conseil européen réunit les chefs d'État et fixe le cap."},
-  {"y":"scene","sc":"g_hero","p":{"i":"eu","tags":["12 étoiles","Unité"]},"k":"Le drapeau","big":"12 étoiles, pas 12 pays","v":"Les douze étoiles du drapeau symbolisent l'unité et l'harmonie, pas le nombre de pays.","ask":["Que représentent les 12 étoiles du drapeau européen ?",["Les pays fondateurs","L'unité","Les langues officielles"],1]},
-  {"y":"scene","sc":"g_cycle","p":{"items":["Commission","Parlement","Conseil de l'UE"],"i":"eu"},"k":"À retenir","big":"Un trio clé","v":"À retenir : la Commission propose, le Parlement et le Conseil de l'Union votent. Un trio au cœur des décisions européennes."}],
+  {y:"scene",sc:"g_hero",p:{i:"eu",tags:["27 pays","Bruxelles"]},k:"Comprendre aujourd'hui",big:"Qui décide en Europe ?",v:"Beaucoup de règles de ta vie quotidienne sont décidées en Europe. Mais qui décide, exactement ?"},
+  {y:"scene",sc:"g_time",p:{items:[["1951","Charbon et acier"],["1957","Traité de Rome"],["1992","Maastricht"],["2020","Brexit"]],hl:1},k:"Une construction",big:"De 6 à 27 pays",v:"Tout commence en 1951 avec six pays. Le traité de Rome, en 1957, crée un marché commun. Aujourd'hui, ils sont vingt-sept."},
+  {y:"scene",sc:"g_steps",p:{items:["La Commission propose","Le Parlement vote","Le Conseil de l'UE vote","La loi s'applique"]},k:"Une loi européenne",big:"Proposer, puis voter",v:"La Commission propose. Puis le Parlement, élu tous les cinq ans, et le Conseil de l'Union votent."},
+  {y:"scene",sc:"g_time",p:{items:[["2021","Commission"],["2022","Votes"],["2024","Obligatoire"]],hl:2},k:"Dans ta poche",big:"Le chargeur unique",v:"Exemple, le chargeur unique : proposé en 2021, voté en 2022, il devient obligatoire fin 2024 pour les téléphones vendus dans l'Union."},
+  {y:"scene",sc:"g_dots",p:{k:15,total:27,t:"pays, et 65 % des habitants"},k:"Au Conseil de l'UE",big:"La double majorité",v:"Pour la plupart des lois, il faut quinze pays sur vingt-sept, réunissant soixante-cinq pour cent des habitants.",ask:["Que faut-il au Conseil pour adopter la plupart des lois ?",["L'accord des 27 pays","15 pays, 65 % des habitants","14 pays, sans autre règle"],1]},
+  {y:"scene",sc:"g_vs",p:{a:["Conseil de l'UE","Les ministres","people"],b:["Conseil européen","Chefs d'État","crown"],mid:"≠"},k:"Attention aux noms",big:"Deux conseils",v:"Ne confonds pas : le Conseil de l'Union réunit les ministres, le Conseil européen réunit les chefs d'État et fixe le cap."},
+  {y:"scene",sc:"g_cycle",p:{items:["Commission","Parlement","Conseil de l'UE"],i:"eu"},k:"À retenir",big:"Un trio clé",v:"À retenir : la Commission propose, le Parlement et le Conseil de l'Union votent. Un trio au cœur des décisions européennes."}
+ ],
  keys:[["1957","Le traité de Rome lance le marché commun, ancêtre de l'Union."],["27 États","Dont 21 partagent l'euro depuis janvier 2026."],["Proposer, puis voter","La Commission écrit le texte, députés et ministres tranchent."],["À ne pas confondre","Cour de justice de l'UE : à Luxembourg. Cour des droits de l'homme : à Strasbourg, hors UE."]],
  ex:[
   {t:"qcm",k:"mecanismes",q:"Quelle institution propose les lois européennes ?",o:["Le Parlement européen","Le Conseil européen","La Commission européenne"],a:2,e:"La Commission a l'initiative des lois."},
@@ -643,6 +647,7 @@ FULL_LESSONS.push(
 
 /* Lot 3 : fusion, vieillissement, Révolution française, pyramides */
 FULL_LESSONS.push(
+/* Scènes inédites (27 déc. 2026) : itercadarache.cea.fr, Interfaces 12 (1 g = 8 t de pétrole) */
 {id:"fusion",dir:"futur",tags:["sciences","inventions"],full:true,
  title:"La fusion nucléaire",hook:"Reproduire sur Terre l'énergie des étoiles.",
  read:[
@@ -662,13 +667,14 @@ FULL_LESSONS.push(
  check:[["Assembler des noyaux légers, comme le Soleil",["assembl","noyau","soleil","hydrog","léger","leger"]],["Un plasma très chaud tenu par des aimants",["plasma","million","aimant","tokamak"]],["ITER doit prouver la faisabilité",["iter","provence","prouver","cadarache"]]],
  related:["voiture-electrique","artemis"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"sun","tags":["L'énergie des étoiles"]},"k":"Explorer demain","big":"La fusion nucléaire","v":"Et si on pouvait recréer sur Terre l'énergie qui fait briller le Soleil ? C'est le pari de la fusion."},
-  {"y":"scene","sc":"g_vs","p":{"a":["Fission","On casse l'uranium","atom"],"b":["Fusion","On assemble l'hydrogène","sun"],"mid":"≠"},"k":"Deux réactions","big":"Casser ou assembler","v":"Nos centrales cassent des noyaux lourds : c'est la fission. La fusion, elle, assemble des noyaux légers d'hydrogène."},
-  {"y":"scene","sc":"g_bars","p":{"items":[["Cœur du Soleil",15,"15 M °C"],["Plasma de fusion",150,"150 M °C"]],"hl":1},"k":"Le défi","big":"Plus chaud que le Soleil","v":"Il faut dépasser les cent millions de degrés. ITER vise même cent cinquante millions, dix fois plus que le cœur du Soleil."},
-  {"y":"scene","sc":"g_hero","p":{"i":"plasma","tags":["Tokamak","Aimants"]},"k":"La machine","big":"Le tokamak","v":"Aucune paroi ne résiste : le plasma flotte dans un anneau d'aimants géants, le tokamak.","ask":["Quelle paroi résiste à un plasma aussi chaud ?",["L'acier","La céramique","Aucune"],2]},
-  {"y":"scene","sc":"g_count","p":{"pct":100,"i":"bolt","t":"lasers concentrés sur une bille, NIF 2022"},"k":"Décembre 2022","big":"Un premier gain","v":"En 2022, aux États-Unis, cent quatre-vingt-douze lasers produisent pour la première fois plus d'énergie de fusion qu'ils n'en apportent.","count":192},
-  {"y":"scene","sc":"g_bars","p":{"items":[["Chauffage",50,"50 MW"],["Fusion visée",500,"500 MW"]],"hl":1},"k":"L'objectif d'ITER","big":"× 10","v":"En Provence, ITER doit produire dix fois plus d'énergie qu'il n'en reçoit, avec le vrai combustible visé vers 2039."},
-  {"y":"scene","sc":"g_hero","p":{"i":"bulb","tags":["Sans CO₂","Pas pour demain"]},"k":"À retenir","big":"Prometteur, mais lointain","v":"À retenir : une énergie immense et sans CO₂, mais l'électricité de fusion n'est pas pour demain."}],
+  {y:"scene",sc:"g_hero",p:{i:"sun",tags:["L'énergie des étoiles"]},k:"Explorer demain",big:"La fusion nucléaire",v:"Et si on pouvait recréer sur Terre l'énergie qui fait briller le Soleil ? C'est le pari de la fusion."},
+  {y:"scene",sc:"g_vs",p:{a:["Fission","On casse l'uranium","atom"],b:["Fusion","On assemble l'hydrogène","sun"],mid:"≠"},k:"Deux réactions",big:"Casser ou assembler",v:"Nos centrales cassent des noyaux lourds : c'est la fission. La fusion, elle, assemble des noyaux légers d'hydrogène."},
+  {y:"scene",sc:"g_count",p:{pct:100,i:"flask",t:"tonnes de pétrole dans 1 gramme"},k:"Un gramme",big:"1 g = 8 tonnes",v:"Un seul gramme de ce combustible peut libérer autant d'énergie que huit tonnes de pétrole.",count:8,pre:"1 g = ",suf:" tonnes"},
+  {y:"scene",sc:"g_bars",p:{items:[["Cœur du Soleil",15,"15 M °C"],["Plasma de fusion",150,"150 M °C"]],hl:1},k:"Le défi",big:"Plus chaud que le Soleil",v:"Mais il faut le chauffer à cent cinquante millions de degrés, dix fois le cœur du Soleil. Il devient un plasma, comme l'air dans un éclair."},
+  {y:"scene",sc:"g_hero",p:{i:"plasma",tags:["Tokamak","Aimants"]},k:"La machine",big:"Le tokamak",v:"Aucune paroi ne résiste : le plasma flotte dans un anneau d'aimants géants, le tokamak.",ask:["Quelle paroi résiste à un plasma aussi chaud ?",["L'acier","La céramique","Aucune"],2]},
+  {y:"scene",sc:"g_count",p:{pct:100,i:"bolt",t:"lasers concentrés sur une bille, NIF 2022"},k:"Décembre 2022",big:"Un premier gain",v:"En 2022, aux États-Unis, cent quatre-vingt-douze lasers produisent pour la première fois plus d'énergie de fusion qu'ils n'en apportent.",count:192},
+  {y:"scene",sc:"g_gauge",p:{v:0.3,l:"Expériences",r:"Électricité"},k:"À retenir",big:"Pas pour demain",v:"À retenir : une énergie immense et sans CO₂, qu'ITER, en Provence, doit démontrer. L'électricité de fusion, elle, attendra."}
+ ],
  keys:[["2022","Au NIF, la fusion rend plus d'énergie que les lasers n'en apportent."],["100 millions de °C","La chaleur à dépasser pour que les noyaux s'assemblent."],["L'aimant pour paroi","Trop brûlant pour être touché, le plasma flotte."],["À ne pas confondre","ITER : une expérience, sans courant pour le réseau. DEMO, prévu après lui, devra en fournir."]],
  ex:[
   {t:"qcm",k:"mecanismes",q:"Quelle réaction utilisent les centrales nucléaires actuelles ?",o:["La fusion","L'ionisation","La fission"],a:2,e:"La fission de noyaux lourds, comme l'uranium."},
@@ -904,6 +910,7 @@ FULL_LESSONS.push(
   {t:"qcm",k:"vocabulaire",q:"Que signifie l'objectif « 30x30 » ?",o:["Réduire de 30 % les pesticides d'ici 2030","Restaurer 30 % des forêts du monde en 30 ans","Protéger 30 % des terres et des mers d'ici 2030"],a:2,e:"30 % de zones protégées d'ici 2030."}
  ]},
 
+/* Scènes inédites (27 déc. 2026) : science.nasa.gov, PIA19400 (coucher de soleil bleu, 15 avril 2015) */
 {id:"mars",dir:"futur",tags:["espace","sciences"],full:true,
  title:"Objectif Mars",hook:"Pourquoi la planète rouge fascine autant.",
  read:[
@@ -923,13 +930,14 @@ FULL_LESSONS.push(
  check:[["Une planète froide et hostile",["froid","hostile","co2","co₂","atmosph","radiation"]],["De l'eau dans le passé",["eau","glace","rivière","riviere","vie"]],["Les rovers, avant les humains",["rover","robot","perseverance","curiosity","humain"]]],
  related:["artemis","eratosthene"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"mars","tags":["4e planète","Planète rouge"]},"k":"Explorer demain","big":"Objectif Mars","v":"Une planète rouge, glacée, à des millions de kilomètres. Et pourtant, on rêve d'y aller."},
-  {"y":"scene","sc":"g_vs","p":{"a":["Terre","Jour : 24 h","earth"],"b":["Mars","Sol : 24 h 37","mars"],"mid":"≈"},"k":"Presque comme chez nous","big":"Un jour de 24 h 37","v":"Une journée sur Mars dure presque comme chez nous : vingt-quatre heures et trente-sept minutes."},
-  {"y":"scene","sc":"g_bars","p":{"items":[["Gravité",38,"38 %"],["Air de CO₂",95,"95 %"]],"hl":0},"k":"Un monde hostile","big":"−60 °C","v":"Mais l'air y est presque tout en CO₂, il fait moins soixante degrés en moyenne, et la gravité n'est que de trente-huit pour cent."},
-  {"y":"scene","sc":"g_hero","p":{"i":"thermo","tags":["Rivières anciennes","Glace aux pôles"]},"k":"Le passé de Mars","big":"De l'eau autrefois","v":"Des rivières asséchées prouvent qu'il y a eu de l'eau liquide il y a plus de trois milliards d'années. La vie y est-elle apparue ?"},
-  {"y":"scene","sc":"g_count","p":{"pct":100,"i":"rocket","t":"vols d'Ingenuity au lieu de 5 prévus"},"k":"Avril 2021","big":"Voler sur Mars","v":"En 2021, l'hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète. Prévu pour cinq vols, il en fera soixante-douze.","count":72,"ask":["Prévu pour 5 vols, combien Ingenuity en a-t-il faits ?",["3","18","72"],2]},
-  {"y":"scene","sc":"g_orbit","p":{"c":"earth","s":"mars","t":"≈ 7 mois de voyage"},"k":"Le voyage","big":"7 mois aller","v":"Il faut environ sept mois pour rejoindre Mars, et les bonnes fenêtres de lancement ne reviennent que tous les vingt-six mois."},
-  {"y":"scene","sc":"g_steps","p":{"items":["Radiations","Vivres et oxygène","Revenir sur Terre"]},"k":"À retenir","big":"Un défi immense","v":"À retenir : radiations, vivres, retour… Envoyer des humains sur Mars reste un défi immense, pas avant les années 2030."}],
+  {y:"scene",sc:"g_hero",p:{i:"mars",tags:["4e planète","Planète rouge"]},k:"Explorer demain",big:"Objectif Mars",v:"Une planète rouge, glacée, à des millions de kilomètres. Et pourtant, on rêve d'y aller."},
+  {y:"scene",sc:"g_vs",p:{a:["Terre","Soir rouge","earth"],b:["Mars","Soir bleu","mars"],mid:"≠"},k:"Un soir sur Mars",big:"Un soleil couchant bleu",v:"Un jour y dure vingt-quatre heures trente-sept. Et le soir, la fine poussière teinte le ciel en bleu autour du soleil."},
+  {y:"scene",sc:"g_bars",p:{items:[["Sur Terre",10,"10 kg"],["Sur Mars",3.8,"3,8 kg"]],hl:1},k:"Ton sac à dos",big:"Bien plus léger",v:"Ton sac de dix kilos semblerait en peser quatre : la gravité y est de trente-huit pour cent."},
+  {y:"scene",sc:"g_hero",p:{i:"thermo",tags:["Rivières anciennes","Glace aux pôles"]},k:"Le passé de Mars",big:"De l'eau autrefois",v:"Des rivières asséchées prouvent qu'il y a eu de l'eau liquide il y a plus de trois milliards d'années. La vie y est-elle apparue ?"},
+  {y:"scene",sc:"g_count",p:{pct:100,i:"rocket",t:"vols d'Ingenuity au lieu de 5 prévus"},k:"Avril 2021",big:"Voler sur Mars",v:"En 2021, l'hélicoptère Ingenuity réalise le premier vol motorisé sur une autre planète. Prévu pour cinq vols, il en fera soixante-douze.",count:72,ask:["Prévu pour 5 vols, combien Ingenuity en a-t-il faits ?",["3","18","72"],2]},
+  {y:"scene",sc:"g_orbit",p:{c:"earth",s:"mars",t:"≈ 7 mois de voyage"},k:"Le voyage",big:"7 mois aller",v:"Il faut environ sept mois pour rejoindre Mars, et les bonnes fenêtres de lancement ne reviennent que tous les vingt-six mois."},
+  {y:"scene",sc:"g_steps",p:{items:["Radiations","Vivres et oxygène","Revenir sur Terre"]},k:"À retenir",big:"Un défi immense",v:"À retenir : radiations, vivres, retour… Envoyer des humains sur Mars reste un défi immense, pas avant les années 2030."}
+ ],
  keys:[["1976","Les sondes Viking travaillent durablement au sol."],["24 h 37","La durée d'un jour martien, tout proche du nôtre."],["Jadis humide","Ce désert glacé a eu des rivières : a-t-il connu la vie ?"],["À ne pas confondre","Rover : il roule au sol. Orbiteur : il tourne autour de la planète et l'observe d'en haut."]],
  ex:[
   {t:"qcm",k:"mecanismes",q:"D'où vient la couleur rouge de Mars ?",o:["De la lave de ses anciens volcans","Du dioxyde de carbone de son air","De l'oxyde de fer, une sorte de rouille"],a:2,e:"De l'oxyde de fer qui couvre son sol."},
@@ -1122,6 +1130,7 @@ FULL_LESSONS.push(
   {t:"vf",k:"dates",q:"La crise du jeu vidéo de 1983 a surtout frappé le marché nord-américain.",a:true,e:"Vrai : le marché américain s'est effondré, avant la relance par Nintendo."}
  ]},
 
+/* Scènes inédites (27 déc. 2026) : leclaireur.fnac.com (image du pape, 28 mars 2023) ; Hasher et al. 1977, Hassan et Barber 2021 (vérité illusoire) */
 {id:"desinformation",dir:"present",tags:["medias","societe"],full:true,
  title:"Repérer une fausse information",hook:"Les bons réflexes avant de croire, et de partager.",
  read:[
@@ -1141,13 +1150,14 @@ FULL_LESSONS.push(
  check:[["Ce qu'est une infox",["infox","fausse","fake","mensonge","désinform","desinform"]],["Pourquoi elle circule",["émotion","emotion","vite","surpren","partag"]],["Les réflexes de vérification",["source","date","vérif","verif","médias","medias","inversée","inversee"]]],
  related:["biais-cognitifs","ia-generative"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"news","tags":["Infox","Rumeurs"]},"k":"Comprendre aujourd'hui","big":"Repérer une infox","v":"Une information te met en colère et tu as envie de la partager tout de suite ? Attends une minute."},
-  {"y":"scene","sc":"g_vs","p":{"a":["Erreur","Involontaire","bulb"],"b":["Désinformation","Faite pour tromper","mask"],"mid":"≠"},"k":"Deux cas","big":"Erreur ou mensonge","v":"Une fausse information peut être une erreur. Quand elle est fabriquée pour tromper, c'est de la désinformation."},
-  {"y":"scene","sc":"g_bars","p":{"items":[["Vraie info",100,"1×"],["Infox",170,"+70 %"]],"hl":1},"k":"Étude Science, 2018","big":"Plus rapide que le vrai","v":"Selon une étude de 2018, les fausses nouvelles se diffusent plus vite et plus loin que les vraies. Et ce sont surtout des humains qui les partagent.","ask":["Qui partage le plus les fausses nouvelles ?",["Des humains","Des robots","Des journaux"],0]},
-  {"y":"scene","sc":"g_steps","p":{"items":["Titre choc, en MAJUSCULES","Émotion très forte","Ni source ni date","Image sans contexte"]},"k":"Signaux d'alerte","big":"Ça doit t'alerter","v":"Titre choc, émotion forte, ni source ni date, image sans contexte : autant de signaux d'alerte."},
-  {"y":"scene","sc":"g_cycle","p":{"items":["Qui parle ?","Quelle source ?","Quelle date ?","D'autres médias ?"],"i":"eye"},"k":"Les bons réflexes","big":"Quatre questions","v":"Quatre questions à se poser : qui parle, quelle source, quelle date, et d'autres médias en parlent-ils ?"},
-  {"y":"scene","sc":"g_hero","p":{"i":"network","tags":["Lecture latérale","Recherche inversée"]},"k":"Comme les pros","big":"Ouvrir d'autres onglets","v":"Comme les pros, ouvre d'autres onglets pour vérifier la source, et retrouve l'origine d'une image par une recherche inversée."},
-  {"y":"scene","sc":"g_orbit","p":{"c":"eye","s":"news","t":"Vérifier, puis partager"},"k":"À retenir","big":"Vérifier avant de partager","v":"À retenir : une minute de vérification avant de partager, c'est le meilleur réflexe contre la désinformation."}],
+  {y:"scene",sc:"g_hero",p:{i:"news",tags:["Infox","Rumeurs"]},k:"Comprendre aujourd'hui",big:"Repérer une infox",v:"Une information te met en colère et tu as envie de la partager tout de suite ? Attends une minute."},
+  {y:"scene",sc:"g_bars",p:{items:[["Vraie info",100,"1×"],["Infox",170,"+70 %"]],hl:1},k:"Étude Science, 2018",big:"Plus rapide que le vrai",v:"Selon une étude de 2018, les fausses nouvelles se diffusent plus vite et plus loin que les vraies. Et ce sont surtout des humains qui les partagent.",ask:["Qui partage le plus les fausses nouvelles ?",["Des humains","Des robots","Des journaux"],0]},
+  {y:"scene",sc:"g_ripple",p:{label:"26 millions de vues",seed:5},k:"Mars 2023",big:"Le pape en doudoune",v:"En 2023, une photo du pape en grande doudoune blanche fait le tour du monde. Elle est fausse : une intelligence artificielle l'a fabriquée."},
+  {y:"scene",sc:"g_steps",p:{items:["Lue une fois : on doute","Relue : ça sonne familier","Encore : ça semble vrai"]},k:"Un piège du cerveau",big:"Déjà lu, donc vrai ?",v:"Depuis 1977, des études le montrent : plus une phrase est répétée, plus elle semble vraie, même quand elle est fausse."},
+  {y:"scene",sc:"g_steps",p:{items:["Titre choc, en MAJUSCULES","Émotion très forte","Ni source ni date","Image sans contexte"]},k:"Signaux d'alerte",big:"Ça doit t'alerter",v:"Titre choc, émotion forte, ni source ni date, image sans contexte : autant de signaux d'alerte."},
+  {y:"scene",sc:"g_hero",p:{i:"network",tags:["Lecture latérale","Recherche inversée"]},k:"Comme les pros",big:"Ouvrir d'autres onglets",v:"Comme les pros, ouvre d'autres onglets pour vérifier la source, et retrouve l'origine d'une image par une recherche inversée."},
+  {y:"scene",sc:"g_orbit",p:{c:"eye",s:"news",t:"Vérifier, puis partager"},k:"À retenir",big:"Vérifier, puis partager",v:"À retenir : la source, la date, d'autres médias. Une minute suffit."}
+ ],
  keys:[["2018","« Infox » devient le mot français recommandé."],["+70 %","Les chances de partage d'une fausse nouvelle, face à une vraie."],["Le doute d'abord","Plus l'émotion monte, plus la vérification s'impose."],["À ne pas confondre","Mésinformation : une erreur partagée de bonne foi. Désinformation : une tromperie voulue."]],
  ex:[
   {t:"qcm",k:"vocabulaire",q:"Quel est le terme français recommandé pour « fake news » ?",o:["Intox","Bobard","Infox"],a:2,e:"« Infox », recommandé depuis 2018."},
@@ -1297,6 +1307,7 @@ FULL_LESSONS.push(
   {t:"qcm",k:"personnages",q:"Quel métier exerçait Georges Méliès avant le cinéma ?",o:["Photographe","Chimiste","Illusionniste"],a:2,e:"Il dirigeait le théâtre Robert-Houdin, consacré à la magie."}
  ]},
 
+/* Scènes inédites (27 déc. 2026) : Platon, Ménon 82b-85b ; Apologie 36a */
 {id:"socrate",dir:"passe",tags:["philo","histoire"],epochs:["antiquite"],full:true,
  title:"Socrate, l'art de questionner",hook:"Le philosophe qui n'a rien écrit, mais a tout changé.",
  read:[
@@ -1316,13 +1327,14 @@ FULL_LESSONS.push(
  check:[["Philosophe d'Athènes",["athènes","athenes","philosoph","grec"]],["Rien écrit, connu par Platon",["platon","écrit","ecrit"]],["Maïeutique ou condamnation",["maïeutique","maieutique","question","ciguë","cigue","condamn","399"]]],
  related:["mythologie","eratosthene"],
  story:[
-  {"y":"scene","sc":"g_hero","p":{"i":"column","tags":["Athènes","Ve s. av. J.-C."]},"k":"Remonter le temps","big":"Socrate","v":"Il n'a jamais rien écrit, et pourtant il a changé la façon de penser de tout un continent. Voici Socrate."},
-  {"y":"scene","sc":"g_vs","p":{"a":["Socrate","N'a rien écrit","column"],"b":["Platon","Son élève, écrit tout","book"],"mid":"→"},"k":"Ses traces","big":"Connu grâce à Platon","v":"Socrate n'a laissé aucun texte. On le connaît grâce à son élève Platon, qui le met en scène dans ses dialogues."},
-  {"y":"scene","sc":"g_steps","p":{"items":["Poser une question","Révéler une contradiction","Faire trouver la vérité"]},"k":"Sa méthode","big":"La maïeutique","v":"Sa méthode, la maïeutique : poser des questions jusqu'à ce que l'autre trouve lui-même la vérité."},
-  {"y":"scene","sc":"g_gauge","p":{"v":0.55,"l":"Acquitté","r":"Condamné"},"k":"399 av. J.-C.","big":"Le procès","v":"En 399 avant notre ère, il est accusé de corrompre la jeunesse. Un tribunal de citoyens le condamne à mort."},
-  {"y":"scene","sc":"g_hero","p":{"i":"scale","tags":["La ciguë","Respect des lois"]},"k":"Ses derniers instants","big":"Il refuse de fuir","v":"Il refuse de s'enfuir, par respect pour les lois d'Athènes, et boit la ciguë, un poison.","ask":["Condamné à mort, Socrate peut s'enfuir. Que fait-il ?",["Il refuse","Il part en exil","Il se cache chez Platon"],0]},
-  {"y":"scene","sc":"g_time","p":{"items":[["−470","Socrate"],["−387","Académie de Platon"],["−343","Aristote et Alexandre"]],"hl":0},"k":"Une chaîne de maîtres","big":"Trois générations","v":"Socrate forme Platon, qui fonde l'Académie. Platon forme Aristote, futur précepteur d'Alexandre le Grand."},
-  {"y":"scene","sc":"g_cycle","p":{"items":["Questionner","Douter","Penser par soi-même"],"i":"column"},"k":"À retenir","big":"L'art de questionner","v":"À retenir : questionner, douter, penser par soi-même. L'héritage de Socrate tient en ces trois gestes."}],
+  {y:"scene",sc:"g_hero",p:{i:"column",tags:["Athènes","Ve s. av. J.-C."]},k:"Remonter le temps",big:"Socrate",v:"Il n'a jamais rien écrit, et pourtant il a changé la façon de penser de tout un continent. Voici Socrate."},
+  {y:"scene",sc:"g_time",p:{items:[["−470","Socrate"],["−387","Platon, son élève"],["−343","Aristote"]],hl:0},k:"Ses traces",big:"Il n'a rien écrit",v:"Socrate n'a laissé aucun texte. C'est son élève Platon qui le raconte, avant de former à son tour Aristote."},
+  {y:"scene",sc:"g_steps",p:{items:["Poser une question","Révéler une contradiction","Faire trouver la vérité"]},k:"Sa méthode",big:"La maïeutique",v:"Sa méthode, la maïeutique : poser des questions jusqu'à ce que l'autre trouve lui-même la vérité."},
+  {y:"scene",sc:"g_vs",p:{a:["Côté doublé","Surface × 4","scale"],b:["Diagonale","Surface × 2","bulb"],mid:"→"},k:"L'expérience",big:"Doubler un carré",v:"Exemple : un jeune esclave doit doubler la surface d'un carré. Il double le côté : raté, elle est quatre fois plus grande. De question en question, il trouve la diagonale."},
+  {y:"scene",sc:"g_bars",p:{items:[["Pour l'acquitter",221,"≈ 220"],["Coupable",280,"≈ 280"]],hl:1},k:"399 av. J.-C.",big:"À 30 voix près",v:"Accusé de corrompre la jeunesse, il est jugé coupable. À trente voix près, d'après Platon."},
+  {y:"scene",sc:"g_hero",p:{i:"scale",tags:["La ciguë","Respect des lois"]},k:"Ses derniers instants",big:"Il refuse de fuir",v:"Il refuse de s'enfuir, par respect pour les lois d'Athènes, et boit la ciguë, un poison.",ask:["Condamné à mort, Socrate peut s'enfuir. Que fait-il ?",["Il refuse","Il part en exil","Il se cache chez Platon"],0]},
+  {y:"scene",sc:"g_cycle",p:{items:["Questionner","Douter","Penser par soi-même"],i:"column"},k:"À retenir",big:"L'art de questionner",v:"À retenir : questionner, douter, penser par soi-même. L'héritage de Socrate tient en ces trois gestes."}
+ ],
  keys:[["399 av. J.-C.","Athènes condamne Socrate, qui accepte la sentence."],["0 livre","Sans Platon, on ne saurait presque rien de lui."],["Questionner","Interroger l'autre jusqu'à ce qu'il pense par lui-même."],["À ne pas confondre","Dialectique : discuter pour chercher le vrai. Rhétorique : parler pour convaincre."]],
  ex:[
   {t:"qcm",k:"personnages",q:"Grâce à qui connaît-on surtout Socrate ?",o:["Platon","Aristote","Héraclite"],a:0,e:"Son élève Platon, qui le met en scène dans ses dialogues."},
