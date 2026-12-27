@@ -27,12 +27,14 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Séance 2 faite (27 déc. 2026) : Parcours et Mon savoir (dernière partie de `style.css`). Listes de leçons : `.card.lst`. La couleur d'une direction ne sert qu'à son icône, sa pastille et sa barre.
 - Cartes refaites (27 déc. 2026) : un seul bloc `.hc` en fin de `style.css`, mesures en cqw, même gabarit pour les leçons et « Le mot juste ». Objet 3D via `cardObj` (sinon l'illustration). Tout changement se reporte dans `drawHolo` (`partage-carte.js`).
 - Séance 3, première moitié faite (27 déc. 2026) : leçon (vidéo, lecture, à retenir, mot du jour), exercices et « Le mot juste » (fin de `style.css`). Fond de l'ouverture sous un voile (`--lsv`). Dans la vidéo, l'objet 3D (`objImg`) est sur la couverture et la première scène, sans le compagnon ; sans objet, le dessin de la scène reste.
-- Sans objet 3D dans le pack : grands-fonds, euro-numerique, vivre-150-ans.
 - Séance 3, seconde moitié faite (27 déc. 2026) : fin de séance, grand test et bilan, défi expert, « Raconte-le en 3 phrases », nouvelle carte, image de partage du profil. `resCard` (seance.js) : la carte de résultat commune (compagnon « bravo » si c'est réussi, « lit » sinon). `cvHead` (partage-carte.js) : fond et en-tête communs aux images de partage.
 - Vidéos des 48 leçons contrôlées (336 scènes, 3 tailles d'écran) : le dessin rétrécit avant que le texte ne touche les boutons (`.pl.scn`), titre très long en plus petit (`.h2v.long`), espaces insécables (`nbT`).
 - Cartes et célébration refaites (27 déc. 2026, demande de Loris) : fond à arches `cardBg(couleurs, rareté)` (cartes.js), un seul dessin pour l'écran (classe `cb-…` créée par `cbg`) et pour les images partagées (`drawHolo`). Célébration : `revealAny`, styles `.reveal` en fin de `style.css`.
-- Objets 3D du pack intégrés : 45 leçons sur 48. Compagnons : bras de même longueur pour tous, livre ouvert dans la pose « lit ».
-- Reste : objets 3D de grands-fonds, euro-numerique et vivre-150-ans ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
+- Objets 3D intégrés : les 48 leçons. Compagnons : bras de même longueur pour tous, livre ouvert dans la pose « lit ».
+- Séance 4 faite (28 déc. 2026) : présentation (4 écrans, `accueil.js`, même mise en page que la visite de MonBudget), questionnaire de départ, fenêtres (`.nfh` titre et croix, `.duo` principal en haut et l'autre choix en texte, `.mfen` compagnon et bonne nouvelle, `.pbtn.dgr` effacement), compte (`appTile`, `.b3d`). Styles en fin de `style.css`.
+- Le joker utilisé s'annonce dans une fenêtre (`jokFen`, aujourdhui.js), plus dans une carte de l'accueil.
+- `assets/planete.webp` : troisième écran de la présentation.
+- Reste : relecture sur iPhone, compte obligatoire du 19 janvier.
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)
@@ -63,7 +65,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | icones.js | Icônes de l'interface et logo Curio « Horizon » |
 | interface.js | Petits utilitaires communs : $, toast, échappement, feuilles |
 | questionnaire.js | Questionnaire de départ en 7 étapes (profil) |
-| accueil.js | Écrans d'accueil (présentation en 3 écrans) |
+| accueil.js | Écrans d'accueil (présentation en 4 écrans), bouton discret du bas (`introTer`), icône Partager (`SHI`) |
 | clavier.js | Clavier iPhone : le champ reste visible, « Entrée » valide |
 | navigation.js | Coquille de l'app : en-tête, onglets, rendu (render), balayage entre onglets |
 | aujourdhui.js | Onglet Aujourd'hui |

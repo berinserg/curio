@@ -42,7 +42,7 @@ async function drawProfileCard(){
  cvT(c,"Et toi, tu en es où ?",M+IN,1225,cvF(700,36),D?"#1c1845":"#fff","left",-.8);cvT(c,"Curio sur @berinserg",W-M-IN,1223,cvF(500,27),D?"#4a3cb0":"rgba(255,255,255,.86)","right");
  return cv}
 /* Fenêtre de partage commune (profil et cartes) : aperçu, puis partage ou enregistrement */
-function shareImage(title,file,draw){const m=document.createElement("div");m.className="sheet lvl prf shr";m.innerHTML='<div class="card" style="text-align:left"><div class="lvh"><b>'+esc(title)+'</b><button data-r="0" aria-label="Fermer">'+ic("x",16)+'</button></div><div class="prfw"><div class="prfl">Création de l\'image…</div></div></div>';
+function shareImage(title,file,draw){const m=document.createElement("div");m.className="sheet lvl prf shr";m.innerHTML='<div class="card" style="text-align:left"><div class="nfh"><h2>'+esc(title)+'</h2><button class="nfx" data-r="0" aria-label="Fermer">'+ic("x",18)+'</button></div><div class="prfw"><div class="prfl">Création de l\'image…</div></div></div>';
  m.onclick=e=>{if(e.target===m||e.target.closest("[data-r]"))m.remove()};document.body.appendChild(m);
  const ko=()=>{const p=m.querySelector(".prfl");if(p)p.textContent="L'image n'a pas pu être créée. Réessaie dans un instant."};
  draw().then(cv=>cv.toBlob(b=>{if(!b)return ko();const u=URL.createObjectURL(b),f=new File([b],file,{type:"image/png"}),can=navigator.canShare&&navigator.canShare({files:[f]});

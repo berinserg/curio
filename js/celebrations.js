@@ -10,7 +10,6 @@ function confetti(){if(window.matchMedia&&matchMedia("(prefers-reduced-motion: r
  c.innerHTML=h;document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
 function bubble(t){const b=document.createElement("div");b.className="bubble";b.textContent=t;document.body.appendChild(b);setTimeout(()=>b.remove(),1700)}
 function showRankUp(r){const m=document.createElement("div");m.className="sheet";
- const arcs=['<path d="M14 80A36 36 0 0 1 86 80H78A28 28 0 0 0 22 80Z"/>','<path d="M28 80A22 22 0 0 1 72 80H64A14 14 0 0 0 36 80Z"/>','<path d="M42 80A8 8 0 0 1 58 80Z"/>'];
- m.innerHTML='<div class="card rk"><div class="rkart"><svg viewBox="0 0 100 70" width="150"><g transform="translate(0 -14)">'+arcs.map((a,i)=>'<g class="rkp" style="animation-delay:'+(.15+i*.2)+'s;fill:'+(i<=Math.min(2,r.i-1)?"var(--acc)":"var(--bar)")+'">'+a+'</g>').join("")+'</g></svg></div><div class="mut">Nouveau niveau</div><div class="ww" style="margin:4px 0 8px">'+esc(r.name)+'</div><p class="tp">'+esc(r.txt)+'</p><button class="pbtn" data-r="1">Continuer</button></div>';
+ m.innerHTML='<div class="card mfen" role="dialog" aria-modal="true">'+avatarSVG(myAv(),156,null,"bravo")+'<div class="mut">Nouveau niveau</div><h2>'+esc(r.name)+'</h2><p class="tp">'+esc(r.txt)+'</p><button class="pbtn" data-r="1">Continuer</button></div>';
  m.onclick=e=>{if(e.target.closest("[data-r]")||e.target===m)m.remove()};document.body.appendChild(m);snd("level");confetti()}
 function flushRank(){if(pendingRank){const r=pendingRank;pendingRank=null;setTimeout(()=>showRankUp(r),350)}}

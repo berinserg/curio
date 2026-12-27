@@ -10,7 +10,7 @@ const meta=l=>DIRS[l.dir].t+" · "+l.tags.slice(0,2).map(t=>DOMAINS[t]).join(", 
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 /* danger : bouton rouge ; danger="hold" : il faut garder le doigt appuyé 1,2 s (effacement définitif) */
 function ask(title,text,ok,danger){return new Promise(res=>{const m=document.createElement("div");m.className="sheet";
- m.innerHTML='<div class="card"><h2>'+esc(title)+'</h2><p class="tp">'+esc(text)+'</p><div class="duo"><button class="fromb" data-r="0">Annuler</button><button class="pbtn" data-r="1"'+(danger?' style="background:var(--bad);color:#fff"':'')+'><span>'+esc(ok)+'</span></button></div>'+(danger==="hold"?'<p class="hdh">Garde le doigt appuyé pour confirmer.</p>':'')+'</div>';
+ m.innerHTML='<div class="card"><h2>'+esc(title)+'</h2><p class="tp">'+esc(text)+'</p><div class="duo"><button class="fromb" data-r="0">Annuler</button><button class="pbtn'+(danger?" dgr":"")+'" data-r="1"><span>'+esc(ok)+'</span></button></div>'+(danger==="hold"?'<p class="hdh">Garde le doigt appuyé pour confirmer.</p>':'')+'</div>';
  if(danger==="hold"){const b=m.querySelector('[data-r="1"]');let t=0;b.classList.add("hdb");const stop=()=>{clearTimeout(t);b.classList.remove("go")};
   b.addEventListener("pointerdown",()=>{stop();b.classList.add("go");t=setTimeout(()=>{m.remove();res(true)},1200)});["pointerup","pointerleave","pointercancel"].forEach(n=>b.addEventListener(n,stop));b.addEventListener("contextmenu",e=>e.preventDefault());
   /* Clavier : Entrée suffit ; un simple appui du doigt ne fait rien */
