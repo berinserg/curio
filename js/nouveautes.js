@@ -1,7 +1,7 @@
 /* Curio · Numéro de version (CURIO_V) et notes de mise à jour (NEWS) */
 /* Seules les mises à jour importantes vont dans NEWS (et donc dans la cloche) ; les petites changent juste CURIO_V. */
 function vlt(a,b){var x=String(a||"0").split("."),y=String(b).split(".");for(var i=0;i<3;i++){var p=+x[i]||0,q=+y[i]||0;if(p!==q)return p<q}return false}
-const CURIO_V="1.11.0";
+const CURIO_V="1.11.1";
 const NEWS=[
   {v:"1.11.0",d:"2026-12-27",t:"De vraies notifications",s:"Curio te prévient, même fermé.",items:["Ta séance du jour, à l’heure que tu choisis, seulement si elle n’est pas faite.","Ta nouvelle semaine de leçons, le lendemain du grand test.","À activer dans Réglages, Rappels. Pense à enlever l’ancien rappel de Calendrier."]},
   {v:"1.10.0",d:"2026-12-26",t:"Ta progression te suit",s:"Un compte Berinserg, et tu la retrouves si tu changes de téléphone.",items:["Tes leçons, tes points, tes cartes et ta série sont copiés en ligne et se mettent à jour tout seuls.","C'est le même compte que dans MonBudget. Il est gratuit et facultatif.","Pour le créer : la carte en haut des Réglages. Tu peux le supprimer quand tu veux."]},

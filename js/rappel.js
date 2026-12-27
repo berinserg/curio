@@ -42,7 +42,6 @@ async function ntActive(){if(window.claude){toast("Possible dans la vraie app");
 function ntB(b){const e=$("#nt-b");if(e){e.disabled=b;e.textContent=b?"Activation…":"Activer"}}
 async function ntOff(){if(!NT.on)return;NT.on=0;NT.s="";ntS();try{await ntPousse(ntDev(""))}catch(e){}try{await BFB.noToken()}catch(e){}}
 function ntBasc(){if(ntOn()){ntOff();render();toast("Notifications coupées")}else ntActive()}
-async function ntEssai(){try{await ntPousse({p:Date.now(),essai:Date.now()});toast("Arrive d’ici 5 minutes")}catch(e){toast("Essai impossible, réessaie")}}
 /* L'adresse d'un appareil peut changer : renouvelée une fois par semaine */
 async function ntVeille(){if(!ntOn())return;try{if(Date.now()-(NT.at||0)>7*864e5){await fbReady();const k=await BFB.token(await navigator.serviceWorker.ready);await ntPousse(ntDev(k));NT.at=Date.now();ntS()}else ntMaj()}catch(e){}}
 try{navigator.serviceWorker.addEventListener("message",e=>{if(e.data&&e.data.g&&S.onboarded&&!uiBusy()&&!ACV)goHome()})}catch(e){}
@@ -62,7 +61,7 @@ function ntH(v){
  return ntApercu()+'<h2>Curio te prévient, même fermé</h2><p class="tp">À l’heure que tu choisis, si ta séance n’est pas faite. Et quand une nouvelle semaine t’attend.</p>'+(ntCpt()?'':'<p class="tp">Il te faut un compte Berinserg, gratuit.</p>')+'<div class="duo"><button class="fromb" onclick="ntPlus()">Pas maintenant</button><button class="pbtn" id="nt-b" onclick="ntActive()">'+(ntCpt()?"Activer":CM?"Me connecter":"Créer mon compte")+'</button></div><p class="mut ntf">À retrouver dans Réglages, Rappels.</p>'}
 function ntFen(v){ntFerme();const m=document.createElement("div");m.className="sheet nts";m.innerHTML='<div class="card ntw" role="dialog" aria-modal="true">'+ntH(v)+'</div>';document.body.appendChild(m)}
 /* Réglages, Rappels (même page que MonBudget) */
-function ntPage(){const nt=ntOn(),j=nfJour(),s=nfSem();return sgrp("Notifications",stog(nt,"ntb","Sur "+ntCet(),"Même app fermée")+(nt?sact("Envoyer un essai","nte"):""),nt||ntCpt()?"":"Il faut un compte Berinserg, gratuit.")+
+function ntPage(){const nt=ntOn(),j=nfJour(),s=nfSem();return sgrp("Notifications",stog(nt,"ntb","Sur "+ntCet(),"Même app fermée"),nt||ntCpt()?"":"Il faut un compte Berinserg, gratuit.")+
  sgrp("Ce qu’on te rappelle",stog(j,"nfon","Ma séance du jour","Seulement si elle n’est pas faite")+stog(s,"nfsem","Ma nouvelle semaine","Le lendemain du grand test")+(j||s?'<label class="srow"><span class="sn">Heure</span><input type="time" id="rmd" value="'+esc(ntHeure())+'"></label>':''),"Dans la cloche, et en notification si tu les actives.")+
  (ntAncien()?sgrp("Ancien rappel",sact("L’enlever de Calendrier","ntcal")):"")}
 /* L'ajout à Calendrier n'existe plus depuis la 1.11.0 : l'aide pour l'enlever s'efface après « C'est fait » et n'apparaît pas aux nouveaux */

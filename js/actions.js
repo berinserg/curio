@@ -33,7 +33,6 @@ function bind(){
   if(a==="news")newsSheet();
   if(a==="nfsem"){S.settings.nfSem=!nfSem();save();render();bellUpd(true)}
   if(a==="ntb")ntBasc();
-  if(a==="nte")ntEssai();
   if(a==="ntcal")ntFen("cal");
   if(a==="music"){S.settings.music=!S.settings.music;save();render()}
   if(a==="voice"){S.settings.voice=!S.settings.voice;save();render()}
