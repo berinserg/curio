@@ -1,6 +1,6 @@
 /* Curio · Cartes de langue (une par règle maîtrisée) */
 /* ---------- v0.9 : cartes de langue (une par règle maîtrisée) ---------- */
-const LCC={ortho:{d1:"#e2559a",d2:"#ffb3d4",d3:"#ffd36e",b1:"#5a1440",b2:"#b02a6d"},vocab:{d1:"#e8a317",d2:"#ffe08a",d3:"#ff9ec4",b1:"#5a3a00",b2:"#b77708"},expr:{d1:"#8a63ff",d2:"#d2c2ff",d3:"#7cf5c8",b1:"#2a1a66",b2:"#5b3fd0"}};
+const LCC={ortho:{d1:"#e2559a",d2:"#ffb3d4",d3:"#ffd36e",b1:"#5a1440",b2:"#b02a6d"},vocab:{d1:"#e8a317",d2:"#ffe08a",d3:"#ff9ec4",b1:"#5a2238",b2:"#c4702e"},expr:{d1:"#8a63ff",d2:"#d2c2ff",d3:"#7cf5c8",b1:"#2a1a66",b2:"#5b3fd0"}};
 const lcStyle=c=>{const x=LCC[c]||LCC.expr;return "--d1:"+x.d1+";--d2:"+x.d2+";--d3:"+x.d3+";--dbg1:"+x.b1+";--dbg2:"+x.b2};
 function lRar(id){const c=(S.lcards||{})[id]||0;return c>=5?3:c>=3?2:c>=2?1:c>=1?0:-1}
 const LCT={v7:"Polémique ou prolixe ?",v8:"Allocution ou allocation ?",par1:"Éruption ou irruption ?",par2:"Conjoncture ou conjecture ?",reg1:"Commencer → entamer",reg2:"Demander → solliciter",f7:"Se rappeler quelque chose",f4:"Bien que, pas « malgré que »",f6:"Si j'avais su"};
@@ -20,4 +20,4 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 const LCP={ortho:"Ortho",vocab:"Vocab",expr:"Expr."};
 const LCG={ortho:"Aa",vocab:"Mot",expr:"« »"};
 function langCard(it,t,cls){const n=LANG.indexOf(it)+1,LI={ortho:"abc",vocab:"book",expr:"quote"};
- return '<div class="hc lc st t'+t+' '+(cls||"")+'" style="'+lcStyle(it.cat)+'"><div class="hc-in"><span class="lc-g">'+LCG[it.cat]+'</span><div class="hc-top"><span class="hc-dir">'+ic(LI[it.cat],11)+(cls==="big"?LANGCAT[it.cat][0]:LCP[it.cat])+'</span><span class="hc-gem">'+gem(t)+'</span></div><div class="lc-mid"><div class="lc-t">'+esc(lcTitle(it))+'</div><div class="lc-s">'+esc(nbT(it.tip||it.rule||""))+'</div></div><div class="hc-foot"><span>'+RAR[t].n+'</span><span>N° '+String(n).padStart(2,"0")+'</span></div></div><i class="hc-foil"></i><i class="hc-glare"></i></div>'}
+ return '<div class="hc t'+t+' '+(cls||"")+'" style="'+lcStyle(it.cat)+'"><div class="hc-in"><div class="hc-top"><span class="hc-dir">'+ic(LI[it.cat],11)+(cls==="big"?LANGCAT[it.cat][0]:LCP[it.cat])+'</span><span class="hc-gem">'+gem(t)+'</span></div><div class="hc-art"><span class="hc-g">'+LCG[it.cat]+'</span></div><div class="hc-name'+nameCls(lcTitle(it))+'">'+esc(lcTitle(it))+'</div><div class="hc-sub">'+esc(nbT(it.tip||it.rule||""))+'</div><div class="hc-foot"><span>'+RAR[t].n+'</span><span>N° '+String(n).padStart(2,"0")+'</span></div></div><i class="hc-foil"></i><i class="hc-glare"></i></div>'}
