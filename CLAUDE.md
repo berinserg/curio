@@ -30,8 +30,10 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Sans objet 3D dans le pack : grands-fonds, euro-numerique, vivre-150-ans.
 - Séance 3, seconde moitié faite (27 déc. 2026) : fin de séance, grand test et bilan, défi expert, « Raconte-le en 3 phrases », nouvelle carte, image de partage du profil. `resCard` (seance.js) : la carte de résultat commune (compagnon « bravo » si c'est réussi, « lit » sinon). `cvHead` (partage-carte.js) : fond et en-tête communs aux images de partage.
 - Vidéos des 48 leçons contrôlées (336 scènes, 3 tailles d'écran) : le dessin rétrécit avant que le texte ne touche les boutons (`.pl.scn`), titre très long en plus petit (`.h2v.long`), espaces insécables (`nbT`).
-- Reste : objets 3D de toutes les leçons (6 janv.) ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
-- À la sortie : objets 3D de toutes les leçons, numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
+- Cartes et célébration refaites (27 déc. 2026, demande de Loris) : fond à arches `cardBg(couleurs, rareté)` (cartes.js), un seul dessin pour l'écran (classe `cb-…` créée par `cbg`) et pour les images partagées (`drawHolo`). Célébration : `revealAny`, styles `.reveal` en fin de `style.css`.
+- Objets 3D du pack intégrés : 45 leçons sur 48. Compagnons : bras de même longueur pour tous, livre ouvert dans la pose « lit ».
+- Reste : objets 3D de grands-fonds, euro-numerique et vivre-150-ans ; présentation, fenêtres et compte (icônes en verre plat comme MonBudget, `appTile`), relecture sur iPhone.
+- À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)
 

@@ -25,15 +25,14 @@ const urlImg=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=
 function cvBal(c,t,max){const n=cvWrap(c,t,max,9).length;let lo=max*.3,hi=max;for(let i=0;i<9;i++){const m=(lo+hi)/2,T=cvWrap(c,t,m,9);if(T.length<=n&&T.every(q=>c.measureText(q).width<=m))hi=m;else lo=m}return cvWrap(c,t,hi,9)}
 async function drawHolo(c,d,x,y,w){
  const u=w/100,h=w*88/63,R=11*u,{d1,d2,b1,b2}=d.col,t=d.t,cx=x+w/2;
- const [obj,icon]=await Promise.all([d.obj?urlImg(d.obj):null,svgImg(ic(d.icon,24),192,192)]),art=!obj&&d.art?await svgImg(d.art,1280,960):null;
+ const [obj,icon,fond]=await Promise.all([d.obj?urlImg(d.obj):null,svgImg(ic(d.icon,24),192,192),svgImg(cardBg(d.col,t),956,1353)]),art=!obj&&d.art?await svgImg(d.art,1280,960):null;
  /* Ombre puis liseré */
  c.save();c.shadowColor="rgba(10,8,40,.42)";c.shadowBlur=14*u;c.shadowOffsetY=6*u;cvR(c,x,y,w,h,R);c.fillStyle="#b0a0ff";c.fill();c.restore();
  c.save();cvR(c,x,y,w,h,R);c.clip();
  const fr=cvLin(c,x,y,w,h,145);FRAMES[t].forEach(([k,p])=>fr.addColorStop(p,k));c.fillStyle=fr;c.fillRect(x,y,w,h);
- /* Fond : dégradé de la direction, halo clair au centre, halo pêche à droite */
+ /* Fond : le même dessin que les cartes de l'app (cardBg) */
  const ix=x+2.2*u,iy=y+2.2*u,iw=w-4.4*u,ih=h-4.4*u;c.save();cvR(c,ix,iy,iw,ih,8.8*u);c.clip();
- const g=c.createLinearGradient(0,iy,0,iy+ih);g.addColorStop(0,cvM(b2,"#4a3ab0",.88));g.addColorStop(1,cvM(b1,"#130e38",.62));c.fillStyle=g;c.fillRect(ix,iy,iw,ih);
- cvHalo(c,ix,iy,iw,ih,.82,.56,.46,.32,"#fdba9b",1,.3);cvHalo(c,ix,iy,iw,ih,.5,.4,.62,.44,d2,1,.5);
+ if(fond)c.drawImage(fond,ix,iy,iw,ih);
  const px=ix+6*u,pw=iw-12*u,py=iy+4.8*u,ph=9.6*u,pf=cvF(600,5.2*u);
  /* Pastille et losanges */
  c.font=pf;const tw=c.measureText(d.pill).width;cvR(c,px,py,tw+14.5*u,ph,ph/2);c.fillStyle="rgba(255,255,255,.15)";c.fill();
@@ -50,7 +49,7 @@ async function drawHolo(c,d,x,y,w){
  T.forEach((q,i)=>cvT(c,q,cx,ty+(bh-T.length*lh)/2+i*lh+z*.92,nf,"#fff","center",-.025*z));
  /* Objet 3D, illustration ou grand signe, au milieu de la place libre */
  const cy=(py+ph+ty)/2;c.save();
- if(obj){const k=Math.min(62*u/obj.width,50*u/obj.height),W=obj.width*k,H=obj.height*k;c.shadowColor="rgba(8,4,34,.42)";c.shadowBlur=6*u;c.shadowOffsetY=3*u;c.drawImage(obj,cx-W/2,cy-H/2,W,H)}
+ if(obj){const k=Math.min(72*u/obj.width,58*u/obj.height),W=obj.width*k,H=obj.height*k;c.shadowColor="rgba(8,4,34,.42)";c.shadowBlur=6*u;c.shadowOffsetY=3*u;c.drawImage(obj,cx-W/2,cy-H/2,W,H)}
  else if(art)c.drawImage(art,cx-39*u,cy-29.25*u,78*u,58.5*u);
  else if(d.g){const q=c.createLinearGradient(0,cy-17*u,0,cy+17*u);q.addColorStop(0,"#fff");q.addColorStop(1,cvM(d2,"#ffffff",.72));cvT(c,d.g,cx,cy+12*u,cvF(700,34*u),q,"center",-1.7*u)}
  c.restore();c.restore();

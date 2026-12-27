@@ -33,15 +33,39 @@ function cardArt(l){setScc(l.dir);const s0=l.story&&l.story[0],i=({gutenberg:"bo
 /* Objet 3D de la leçon ; sans objet, son illustration */
 const cardObj=l=>OBJ3D.has(l.id)?'<img src="assets/objets/'+l.id+'.webp" alt="" decoding="async" loading="lazy" draggable="false">':cardArt(l);
 const nameCls=t=>/\S{15}/.test(t)?" long":t.length>32?" tri":"";
+/* Fond des cartes : arches Curio éclairées derrière l'objet, plus riches à chaque rareté (étincelles, reflets irisés, or).
+   Un seul dessin, utilisé par les cartes à l'écran (cbg) et par les images partagées (drawHolo). c = {d1,d2,b1,b2} */
+const CBA=[["#ffffff","#c9bcff"],["#ffffff","#7db4ff"],["#ffd0ee","#a883ff"],["#fff3c4","#f2b53a"]];
+function cardBg(c,t){const [a1,a2]=CBA[t],R=[392,304,216],cy=562,by=880,
+  ar=r=>"M"+(478-r)+" "+by+"V"+cy+"A"+r+" "+r+" 0 0 1 "+(478+r)+" "+cy+"V"+by+"Z",st=r=>"M"+(478-r)+" "+by+"V"+cy+"A"+r+" "+r+" 0 0 1 "+(478+r)+" "+cy+"V"+by;
+ let h='<svg viewBox="0 0 956 1353" preserveAspectRatio="xMidYMid slice"><defs>'+
+  '<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+cvM(c.b2,"#4a3ab0",.86)+'"/><stop offset=".62" stop-color="'+cvM(c.b1,c.b2,.72)+'"/><stop offset="1" stop-color="'+cvM(c.b1,"#130e38",.58)+'"/></linearGradient>'+
+  '<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="'+by+'"><stop offset="0" stop-color="'+c.d2+'" stop-opacity=".34"/><stop offset=".55" stop-color="'+c.d2+'" stop-opacity=".12"/><stop offset="1" stop-color="'+c.d2+'" stop-opacity="0"/></linearGradient>'+
+  '<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="120" y1="170" x2="700" y2="'+by+'"><stop offset="0" stop-color="'+a1+'" stop-opacity=".95"/><stop offset=".45" stop-color="'+a2+'" stop-opacity=".6"/><stop offset="1" stop-color="'+a2+'" stop-opacity="0"/></linearGradient>'+
+  '<radialGradient id="g"><stop offset="0" stop-color="'+cvM(c.d2,"#ffffff",.6)+'" stop-opacity=".78"/><stop offset=".45" stop-color="'+c.d2+'" stop-opacity=".34"/><stop offset="1" stop-color="'+c.d2+'" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="p"><stop offset="0" stop-color="'+(t===3?"#ffcf6b":t===2?"#ff9fd8":"#fdba9b")+'" stop-opacity=".42"/><stop offset="1" stop-color="#fdba9b" stop-opacity="0"/></radialGradient>'+
+  '<radialGradient id="o"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+
+  '<rect width="956" height="1353" fill="url(#b)"/><ellipse cx="820" cy="800" rx="470" ry="440" fill="url(#p)"/>'+
+  R.map((r,i)=>'<path d="'+ar(r)+'" fill="url(#f)"/><path d="'+st(r)+'" fill="none" stroke="url(#s)" stroke-width="'+(t===3?7:5)+'"/>').join("")+
+  '<circle cx="478" cy="530" r="400" fill="url(#g)"/><ellipse cx="478" cy="842" rx="380" ry="70" fill="url(#o)"/>';
+ const n=[12,18,26,34][t];for(let i=0;i<n;i++){const x=70+rnd(i+3)*816,y=170+rnd(i+31)*640;if(Math.hypot(x-478,(y-530)*.95)<235)continue;h+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(2.5+rnd(i+57)*4).toFixed(1)+'" fill="'+(i%3?"#fff":a2)+'" opacity="'+(.35+rnd(i+71)*.5).toFixed(2)+'"/>'}
+ [[150,330,24],[806,300,30],[850,640,18],[108,640,20],[742,196,16],[220,205,17]].slice(0,[0,2,4,6][t]).forEach(([x,y,r])=>{h+='<path transform="translate('+x+' '+y+') scale('+r+')" d="M0-1Q.12-.12 1 0Q.12.12 0 1Q-.12.12-1 0Q-.12-.12 0-1Z" fill="'+a1+'"/>'});
+ return h+'<rect x="20" y="20" width="916" height="1313" rx="72" fill="none" stroke="'+a1+'" stroke-opacity="'+[.2,.3,.36,.6][t]+'" stroke-width="3"/></svg>'}
+/* Classe qui porte ce fond, créée à la première utilisation */
+const CBS={};
+function cbg(k,c,t){const n="cb-"+k+"-"+t;if(!CBS[n]){CBS[n]=1;const s=document.createElement("style");s.textContent=".hc."+n+' .hc-in{background:url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardBg(c,t).replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg" width="956" height="1353"'))+'") 50%/cover}';document.head.appendChild(s)}return n+" "}
+const dirCol=d=>{const c=DIRC[d]||DIRC.passe;return {d1:c.c1,d2:c.c2,b1:c.bg1,b2:c.bg2}};
 function holoCard(l,t,cls){const n=LESSONS.indexOf(l)+1;
- return '<div class="hc t'+t+' '+(cls||"")+'" style="'+dirStyle(l.dir)+'"><div class="hc-in"><div class="hc-top"><span class="hc-dir">'+ic(DIRI[l.dir],11)+DIRS[l.dir].t+'</span><span class="hc-gem">'+gem(t)+'</span></div><div class="hc-art">'+cardObj(l)+'</div><div class="hc-name'+nameCls(l.title)+'">'+esc(nbT(l.title))+'</div><div class="hc-foot"><span>'+RAR[t].n+'</span><span>N° '+String(n).padStart(2,"0")+'</span></div></div><i class="hc-foil"></i><i class="hc-glare"></i></div>'}
-function cardBack(cls){return '<div class="hc back '+(cls||"")+'"><div class="hc-in"><svg viewBox="0 0 100 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M12 64a38 38 0 0 1 76 0"/><path d="M28 64a22 22 0 0 1 44 0"/><path d="M44 64a6 6 0 0 1 12 0"/></g></svg></div></div>'}
-function revealAny(front,back,t,prev,title,after,sh){const m=document.createElement("div");m.className="reveal";
- m.innerHTML='<div class="rv-rays t'+t+'"></div><div class="rv-k">'+(prev<0?"Nouvelle carte":"Carte améliorée")+'</div><div class="rv-card"><div class="rvb">'+back+'</div><div class="rvf">'+front+'</div></div><div class="rv-t">'+esc(title)+'</div><div class="rv-s"><span class="rg t'+t+'">'+gem(t)+'</span>'+RAR[t].n+'</div><button class="pbtn" id="rvok">Ajouter à ma collection</button>'+(sh?shareBtn(sh,"shpill"):'');
+ return '<div class="hc t'+t+' '+cbg(l.dir,dirCol(l.dir),t)+(cls||"")+'" style="'+dirStyle(l.dir)+'"><div class="hc-in"><div class="hc-top"><span class="hc-dir">'+ic(DIRI[l.dir],11)+DIRS[l.dir].t+'</span><span class="hc-gem">'+gem(t)+'</span></div><div class="hc-art">'+cardObj(l)+'</div><div class="hc-name'+nameCls(l.title)+'">'+esc(nbT(l.title))+'</div><div class="hc-foot"><span>'+RAR[t].n+'</span><span>N° '+String(n).padStart(2,"0")+'</span></div></div><i class="hc-foil"></i><i class="hc-glare"></i></div>'}
+function cardBack(cls){return '<div class="hc back '+cbg("dos",dirCol("passe"),0)+(cls||"")+'"><div class="hc-in"><svg viewBox="0 0 100 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M12 64a38 38 0 0 1 76 0"/><path d="M28 64a22 22 0 0 1 44 0"/><path d="M44 64a6 6 0 0 1 12 0"/></g></svg></div></div>'}
+/* Célébration d'une carte : les arches s'allument une à une derrière elle, elle se retourne, un éclat la traverse ; l'échelle des raretés montre où elle en est */
+function revealAny(front,back,t,prev,title,after,sh,st){const m=document.createElement("div");m.className="reveal rt"+t;m.setAttribute("style",st||"");
+ const dust=Array.from({length:[14,20,28,36][t]},(_,i)=>'<i style="left:'+(4+rnd(i+5)*92).toFixed(0)+'%;top:'+(6+rnd(i+41)*66).toFixed(0)+'%;--z:'+(2+rnd(i+13)*4).toFixed(1)+'px;animation-delay:'+(rnd(i+23)*-6).toFixed(1)+'s"></i>').join("");
+ m.innerHTML='<div class="rv-bg"></div><div class="rv-dust" aria-hidden="true">'+dust+'</div><div class="rv-card"><div class="rv-ar" aria-hidden="true"><i></i><i></i><i></i></div><div class="rvb">'+back+'</div><div class="rvf">'+front+'<div class="rv-gl" aria-hidden="true"><i></i></div></div></div><div class="rv-t">'+esc(nbT(title))+'</div><ol class="rv-p">'+RAR.map((r,i)=>'<li class="'+(i<t?"on":i===t?"on now":"")+'"'+(i===t?' aria-current="step"':'')+'>'+r.n+'</li>').join("")+'</ol><button class="pbtn" id="rvok">Ajouter à ma collection</button>'+(sh?shareBtn(sh,"shpill"):'');
  document.body.appendChild(m);snd("tap");setTimeout(()=>{m.classList.add("flip");snd("level");if(t>=1)confetti()},650);
  const c=m.querySelector(".rvf .hc");if(c)tilt(c);
  m.querySelector("#rvok").onclick=()=>{m.classList.add("out");setTimeout(()=>{m.remove();after&&after()},260)}}
-function revealCard(l,t,prev,after){revealAny(holoCard(l,t,"big"),cardBack("big"),t,prev,prev<0?l.title:"Ta carte passe "+RAR[t].n+" !",after,'data-shcard="'+l.id+'"')}
+function revealCard(l,t,prev,after){revealAny(holoCard(l,t,"big"),cardBack("big"),t,prev,prev<0?"Nouvelle carte !":"Ta carte passe "+RAR[t].n+" !",after,'data-shcard="'+l.id+'"',dirStyle(l.dir))}
 /* Cartes : rien ne bouge tout seul quand on manipule la carte */
 const _tilt=tilt;
 tilt=function(card){_tilt(card);["touchstart","touchmove"].forEach(ev=>card.addEventListener(ev,e=>{e.preventDefault();const t=e.touches[0];if(t)card.dispatchEvent(new PointerEvent("pointermove",{clientX:t.clientX,clientY:t.clientY}))},{passive:false}));card.addEventListener("touchend",()=>card.classList.remove("live"))};
