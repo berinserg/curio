@@ -6,7 +6,7 @@ const lcStyle=c=>{const x=LCC[c]||LCC.expr;return "--d1:"+x.d1+";--d2:"+x.d2+";-
 function lRar(id){const c=(S.lcards||{})[id]||0;return c>=5?3:c>=3?2:c>=2?1:c>=1?0:-1}
 const LCT={v7:"Polémique ou prolixe ?",v8:"Allocution ou allocation ?",par1:"Éruption ou irruption ?",par2:"Conjoncture ou conjecture ?",reg1:"Commencer → entamer",reg2:"Demander → solliciter",f7:"Se rappeler quelque chose",f4:"Bien que, pas « malgré que »",f6:"Si j'avais su"};
 /* Espaces insécables : jamais de « ? », « : » ou guillemet seul en début ou fin de ligne */
-const nbT=s=>String(s).replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0");
+const nbT=s=>String(s).replace(/ ([?!:;»])/g,"\u00a0$1").replace(/« /g,"«\u00a0").replace(/(\d) (?=\d{3}(?!\d))/g,"$1\u00a0");
 function lcTitle(it){return nbT(lcTitle0(it))}
 function lcTitle0(it){if(LCT[it.id])return LCT[it.id];if(it.type==="faute")return it.bad+" → "+it.opts[it.a];if(/^(Une expression|Le mot juste|Ne pas confondre|Un mot)/.test(it.title)&&it.ex){const m=it.ex[0].q.match(/«\s*([^»]+?)\s*»/);if(m)return m[1]}return it.title}
 function revealLang(it,t,prev,after){revealAny(langCard(it,t,"big"),cardBack("big"),t,prev,prev<0?"Nouvelle carte !":"Ta carte passe "+RAR[t].n+" !",after,'data-shlang="'+it.id+'"',lcStyle(it.cat))}

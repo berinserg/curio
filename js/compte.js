@@ -42,9 +42,15 @@ function accErr(e){var c=String(e&&e.code||"");
  if(/network|unavailable|timeout/.test(c)||navigator.onLine===false)return "Pas de connexion. Réessaie quand tu as du réseau.";
  return "Ça n’a pas marché. Réessaie dans un instant."}
 function accMsg(t){var e=document.getElementById("ac-e");if(e){e.textContent=t||"";e.hidden=!t}}
+/* E-mail : vérifié dès qu'on quitte le champ. Le message part dès que l'adresse est bonne ; un champ vide ne dit rien */
+var MLR=/^[^\s@,;:<>()"]+@[^\s@.,;:<>()"]+(\.[^\s@.,;:<>()"]+)*\.[a-z]{2,}$/i;
+function mlOk(m){return MLR.test(m)&&!/\.\.|^\.|\.@/.test(m)}
+function mlErr(b){var e=document.getElementById("ac-me"),i=document.getElementById("ac-m");if(!e||!i)return;e.textContent=b?"Cette adresse semble mal écrite. Vérifie-la.":"";e.hidden=!b;if(b)i.setAttribute("aria-invalid","true");else i.removeAttribute("aria-invalid")}
+function mlOut(i){setTimeout(function(){if(!i.isConnected||document.activeElement===i)return;var m=i.value.trim();if(m!==i.value)i.value=m;mlErr(!!m&&!mlOk(m))},120)}
+function mlIn(i){if(i.getAttribute("aria-invalid")&&(!i.value.trim()||mlOk(i.value.trim())))mlErr(false)}
 function accBusy(b,t){ACB=b;var e=document.getElementById("ac-b");if(e){e.disabled=b;if(b){e.setAttribute("data-t",e.textContent);e.textContent=t}else if(e.getAttribute("data-t"))e.textContent=e.getAttribute("data-t")}}
 async function accSend(ev){ev.preventDefault();if(ACB)return false;var v=ACV,m=(document.getElementById("ac-m")||{}).value,p=(document.getElementById("ac-p")||{}).value||"";m=(m||"").trim();ACM=m;accMsg("");
- if(!/^\S+@\S+\.\S+$/.test(m)){accMsg("Vérifie ton adresse e-mail.");return false}
+ if(!mlOk(m)){if(m)mlErr(true);else accMsg("Entre ton adresse e-mail.");var i=document.getElementById("ac-m");if(i)i.focus();return false}
  if(v==="new"){accOpen("np");return false}
  if(v==="np"&&p.length<8){accMsg("Choisis un mot de passe d’au moins 8 caractères.");return false}
  if(v==="in"&&!p){accMsg("Entre ton mot de passe.");return false}
@@ -93,7 +99,7 @@ async function accDel(){if(ACB)return;var p=(document.getElementById("ac-p")||{}
  if(w){try{Object.keys(localStorage).forEach(function(k){if(/^curio-(v1|cloud|compte|notifs)/.test(k))localStorage.removeItem(k)})}catch(e){}LASTH=null;location.reload();return}
  try{localStorage.setItem(LATK,String(Date.now()))}catch(e){}accClose();toast("Compte supprimé")}
 /* Fenêtres */
-function acMail(){return '<label for="ac-m">E-mail</label><input id="ac-m" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" value="'+esc(ACM)+'">'}
+function acMail(){return '<label for="ac-m">E-mail</label><input id="ac-m" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" aria-describedby="ac-me" onblur="mlOut(this)" oninput="mlIn(this)" value="'+esc(ACM)+'"><p class="ace2" id="ac-me" role="alert" hidden></p>'}
 function acPass(l,ac){return '<label for="ac-p">'+l+'</label><div class="acp"><input id="ac-p" type="password" autocomplete="'+ac+'" autocapitalize="none" enterkeyhint="go"><button type="button" class="ace" onclick="accEye(this)">Voir</button></div>'}
 function acRows(s){return [["Leçons réussies",s.lec],["Points de savoir",s.pts],["Mots dans ton carnet",s.mots]].filter(function(x){return x[1]>0}).map(function(x){return '<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("")}
 function acVer(o,t,w){var s=cSum(o),l=[];if(s.lec)l.push(s.lec+" leçon"+(s.lec>1?"s":""));if(s.pts)l.push(s.pts+" point"+(s.pts>1?"s":""));if(s.mots)l.push(s.mots+" mot"+(s.mots>1?"s":""));

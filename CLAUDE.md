@@ -35,6 +35,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Le joker utilisé s'annonce dans une fenêtre (`jokFen`, aujourdhui.js), plus dans une carte de l'accueil.
 - `assets/planete.webp` : troisième écran de la présentation.
 - Reste : relecture sur iPhone, compte obligatoire du 19 janvier.
+- Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
+- E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
 
 ## Ordre de chargement (index.html)
@@ -143,4 +145,4 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Retour en arrière (`can`, `back`, `undo` dans `openLesson`) : réponses validées figées (`sts`, `LG.hist`/`LG.fwd`), jamais de retour après le résultat, ni dans le défi expert.
 - Grand test (`bilan.js`) : questions groupées par leçon, une barre par leçon, reprise via `curio-v1-bilan` (à part de `curio-v1`, effacé à la fin du bilan).
 - Petits gestes : `ask(…,"hold")` pour un effacement définitif (doigt appuyé 1,2 s), `swapIn(bouton,html)` pour une icône qui change, classe `win` pour la pulsation d'une bonne réponse. La pastille des onglets (`.tpill`) suit la largeur des boutons (4 parts égales) : changer les deux ensemble.
-- Tailles de texte : 11, 12, 13, 15, 17, 20, 24, 28, 36 et 52 px seulement (16 px pour les champs, sinon l'iPhone zoome ; 10 px pour les pastilles de nombre et les mini-cartes). Zones d'appui : 44 px minimum.
+- Tailles de texte : 13, 15, 17, 20 et 24 px, rien d'autre pour les textes. Exceptions : 36 et 52 px (grands chiffres, nom de l'app), 12 px (pastilles de nombre, onglets sous 350 px de large). Jamais moins de 12 px, sauf dans les petites illustrations (mini-cartes, démos). Champs : 17 px (sous 16, l'iPhone zoome). Zones d'appui : 44 px minimum.
