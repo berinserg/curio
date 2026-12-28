@@ -34,7 +34,8 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 - Séance 4 faite (28 déc. 2026) : présentation (4 écrans, `accueil.js`, même mise en page que la visite de MonBudget), questionnaire de départ, fenêtres (`.nfh` titre et croix, `.duo` principal en haut et l'autre choix en texte, `.mfen` compagnon et bonne nouvelle, `.pbtn.dgr` effacement), compte (`appTile`, `.b3d`). Styles en fin de `style.css`.
 - Le joker utilisé s'annonce dans une fenêtre (`jokFen`, aujourdhui.js), plus dans une carte de l'accueil.
 - `assets/planete.webp` : troisième écran de la présentation.
-- Reste : relecture sur iPhone, compte obligatoire du 19 janvier.
+- Vérifié par Loris sur iPhone le 28 déc. 2026 (compte, connexion et mot de passe oublié compris), sur https://essai.berinserg.fr/ : dépôt berinserg/essai, copie des deux branches `refonte`, données du téléphone séparées mais vrais comptes. À retirer après la sortie.
+- Reste : compte obligatoire du 19 janvier.
 - Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
 - E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
 - À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
