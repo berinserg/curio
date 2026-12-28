@@ -42,10 +42,9 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 
 ## Ordre de chargement (index.html)
 
-1. `js/lancement.js` : compte à rebours d'avant lancement (inactif depuis le 14/12/2026 à 7 h 30).
-2. `contenu/socle.js` puis `contenu/lots.js` (qui charge les lots du mois).
-3. `js/chargement.js` : vérifie que les leçons sont arrivées, puis charge les fichiers de code ci-dessous dans l'ordre de sa liste `FICHIERS`. Si les leçons manquent, il affiche le message d'erreur et ne charge rien (la progression n'est pas touchée).
-4. `js/ouverture.js` : animation d'ouverture (logo B qui rejoint l'en-tête).
+1. `contenu/socle.js` puis `contenu/lots.js` (qui charge les lots du mois).
+2. `js/chargement.js` : vérifie que les leçons sont arrivées, puis charge les fichiers de code ci-dessous dans l'ordre de sa liste `FICHIERS`. Si les leçons manquent, il affiche le message d'erreur et ne charge rien (la progression n'est pas touchée).
+3. `js/ouverture.js` : animation d'ouverture (logo B qui rejoint l'en-tête).
 
 ## Code (`js/`), un fichier par fonctionnalité, dans l'ordre de chargement
 

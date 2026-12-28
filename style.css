@@ -1163,7 +1163,8 @@ html body .tabs .tpill{background:var(--co-choix);box-shadow:none}
 .stcr.ok .stcc{background:var(--bar1)}
 .stch2{color:var(--pri);font-weight:600}
 html body .bar i{background:var(--bar1)}
-@media (max-width:359px){.hero-m{flex-wrap:wrap;justify-content:flex-start;gap:6px 14px}.merow{gap:12px}}
+@media (max-width:392px){.hero-m{flex-wrap:wrap;justify-content:flex-start;gap:6px 14px}}
+@media (max-width:359px){.merow{gap:12px}}
 
 /* Parcours et Mon savoir : cartes mates sans contour, la couleur d'une direction reste dans son icône, sa pastille et sa barre */
 .card.lst{padding:4px 18px}
