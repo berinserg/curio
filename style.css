@@ -530,7 +530,7 @@ h2{font-size:17px;font-weight:600;margin:0;letter-spacing:0}
 .dirc.on{border-color:var(--d1);background:color-mix(in srgb,var(--d1) 12%,var(--card))}
 .dirc.on .ti-k{background:var(--d1)}
 .qc2{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--cardb);border-radius:999px;padding:9px 14px;background:var(--card);color:var(--tx);font-size:15px;font-weight:500;min-height:42px;transition:transform .2s var(--ios),background .2s}
-.qc2.on{background:var(--bar1);border-color:var(--bar1);color:#fff;font-weight:600}
+.qc2.on{background:var(--bar1);border-color:var(--bar1);color:#fff}
 .qc2:active{transform:scale(.95)}
 .cnt{display:inline-block;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;background:var(--fill);color:var(--mut)}
 .cnt.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
@@ -577,7 +577,6 @@ body{touch-action:pan-y;position:relative}
 /* Questionnaire : bouton toujours visible en bas, coche des puces en CSS */
 .ob .foot{position:sticky;bottom:0;z-index:6;margin:auto -16px 0;padding:18px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 38%)}
 .ob{min-height:calc(100dvh - 24px)}
-.qc2.on::before{content:"";width:12px;height:7px;border:solid #fff;border-width:0 0 2.4px 2.4px;transform:translateY(-2px) rotate(-45deg);margin-right:2px}
 .tile,.dirc,.qc2,.avb{-webkit-tap-highlight-color:transparent}
 .tile.on .ti-k,.dirc.on .ti-k{animation:pop2 .28s var(--ios)}
 @keyframes pop2{from{transform:scale(.4)}}
@@ -1486,7 +1485,7 @@ html body .ob :is(.obin,textarea):focus{box-shadow:inset 0 0 0 1.5px var(--co-ac
 .tile.on{border-color:var(--co-accent)}
 .tile.on .ti-i,.tile.on .ti-k{background:var(--btn);color:var(--onpri)}
 .tiles:not(.one)>.tile:only-child{grid-column:1/-1}
-.qc2.on{background:var(--btn);border-color:transparent;color:var(--onpri)}.qc2.on::before{border-color:currentColor}
+.qc2.on{background:var(--btn);border-color:transparent;color:var(--onpri)}
 .rmc .qc2:not(.on){background:var(--co-voile)}
 .ob .card{background:var(--co-plein)}
 .cnt,.cnt.ok{width:max-content;padding:6px 12px;border-radius:99px;background:var(--co-choisi);color:var(--tx)}
