@@ -21,25 +21,17 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 
 ## Refonte 2027 (branche `refonte`, sortie le 12 janvier 2027)
 
-- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`.
-- Séance 1 faite (27 déc. 2026) : bases communes, ouverture, Aujourd'hui, compagnons 3D partout (`avatarSVG(i, taille, anneau, pose)`), page Mon profil, carte de profil partagée. Styles propres à Curio à la fin de `style.css`.
-- « Ma couleur » ne teinte plus que les barres et l'anneau : le fond est toujours celui de l'ouverture.
-- Séance 2 faite (27 déc. 2026) : Parcours et Mon savoir (dernière partie de `style.css`). Listes de leçons : `.card.lst`. La couleur d'une direction ne sert qu'à son icône, sa pastille et sa barre.
-- Cartes refaites (27 déc. 2026) : un seul bloc `.hc` en fin de `style.css`, mesures en cqw, même gabarit pour les leçons et « Le mot juste ». Objet 3D via `cardObj` (sinon l'illustration). Tout changement se reporte dans `drawHolo` (`partage-carte.js`).
-- Séance 3, première moitié faite (27 déc. 2026) : leçon (vidéo, lecture, à retenir, mot du jour), exercices et « Le mot juste » (fin de `style.css`). Fond de l'ouverture sous un voile (`--lsv`). Dans la vidéo, l'objet 3D (`objImg`) est sur la couverture et la première scène, sans le compagnon ; sans objet, le dessin de la scène reste.
-- Séance 3, seconde moitié faite (27 déc. 2026) : fin de séance, grand test et bilan, défi expert, « Raconte-le en 3 phrases », nouvelle carte, image de partage du profil. `resCard` (seance.js) : la carte de résultat commune (compagnon « bravo » si c'est réussi, « lit » sinon). `cvHead` (partage-carte.js) : fond et en-tête communs aux images de partage.
-- Vidéos des 48 leçons contrôlées (336 scènes, 3 tailles d'écran) : le dessin rétrécit avant que le texte ne touche les boutons (`.pl.scn`), titre très long en plus petit (`.h2v.long`), espaces insécables (`nbT`).
-- Cartes et célébration refaites (27 déc. 2026, demande de Loris) : fond à arches `cardBg(couleurs, rareté)` (cartes.js), un seul dessin pour l'écran (classe `cb-…` créée par `cbg`) et pour les images partagées (`drawHolo`). Célébration : `revealAny`, styles `.reveal` en fin de `style.css`.
-- Objets 3D intégrés : les 48 leçons. Compagnons : bras de même longueur pour tous, livre ouvert dans la pose « lit ».
-- Séance 4 faite (28 déc. 2026) : présentation (4 écrans, `accueil.js`, même mise en page que la visite de MonBudget), questionnaire de départ, fenêtres (`.nfh` titre et croix, `.duo` principal en haut et l'autre choix en texte, `.mfen` compagnon et bonne nouvelle, `.pbtn.dgr` effacement), compte (`appTile`, `.b3d`). Styles en fin de `style.css`.
-- Le joker utilisé s'annonce dans une fenêtre (`jokFen`, aujourdhui.js), plus dans une carte de l'accueil.
-- `assets/planete.webp` : troisième écran de la présentation.
-- Vérifié par Loris sur iPhone le 28 déc. 2026 (compte, connexion et mot de passe oublié compris), sur https://essai.berinserg.fr/ : dépôt berinserg/essai, copie des deux branches `refonte`, données du téléphone séparées mais vrais comptes. À retirer après la sortie.
-- Reste : compte obligatoire du 19 janvier.
-- Finitions faites (28 déc. 2026), communes aux deux apps (`commun.css`) : 5 tailles de texte ; texte posé sur le fond en `--co-sur` ; la nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs ; fenêtres aux mêmes marges, celles avec un champ en bas, les questions au milieu ; `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
-- Cartes en verre transparent (31 déc. 2026, choix de Loris) : toutes les cartes laissent voir le fond, bord en `--ve-bord` (ombre intérieure, sans `backdrop-filter`, pour rester fluide). Carte principale (`.hero`) : objet 3D entier, avec la même image floutée derrière le texte (`.hglow`). Restent pleins : boutons, champs, fenêtres. Textes à lire (leçons, exercices) : `--co-lire`, plus voilé.
+- Visuelle : ni le fonctionnement ni les données ne changent. Modèles : artefact « Modèles 3D Berinserg », dossier `refonte/`. Design terminé et vérifié par Loris sur iPhone (https://essai.berinserg.fr/, dépôt berinserg/essai : copie des branches `refonte`, données du téléphone séparées mais vrais comptes ; à retirer après la sortie).
+- Reste avant la sortie : préavis et compte obligatoire du 19 janvier, contact@berinserg.fr à la place de berinserg.app@gmail.com (`cloche.js`, `compte.js`), adresse berinserg.fr/curio (`canonical`, partage, adresse en tête de ce fichier), numéro dans `nouveautes.js` et `CV` de `sw.js`.
+- Fond : les halos de l'ouverture, immobiles. Cartes en verre transparent partout, bord en `--ve-bord` (ombre intérieure, sans `backdrop-filter`, pour rester fluide). Carte principale (`.hero`) : objet 3D entier, avec la même image floutée derrière le texte (`.hglow`). Restent pleins : boutons, champs, fenêtres. Textes à lire : `--co-lire`, plus voilé.
+- Texte posé sur le fond en `--co-sur`. La nuit, halo calmé (`--co-calme`) dans les Réglages, le compte et la présentation, liseré `--co-lis` sur les cartes et les champs. `hautC` (index.html) donne à la zone de l'heure la couleur du thème choisi dans l'app.
+- Fenêtres : `.nfh` (titre et croix), mêmes marges partout ; celles avec un champ en bas, les questions au milieu.
 - E-mail du compte : vérifié en quittant le champ (`mlOk`, `mlErr`, `mlOut`, `mlIn` dans `compte.js`, identiques dans les deux apps).
-- À la sortie : numéro dans `nouveautes.js` et `CV` de `sw.js`, contact@berinserg.fr.
+- « Ma couleur » ne teinte que les barres et l'anneau. La couleur d'une direction ne sert qu'à son icône, sa pastille et sa barre.
+- Listes de leçons : `.card.lst`. Cartes à collectionner : un seul bloc `.hc` en fin de `style.css`, mesures en cqw, fond à arches `cardBg(couleurs, rareté)` (cartes.js), objet 3D via `cardObj`. Tout changement se reporte dans `drawHolo` (partage-carte.js). Célébration : `revealAny`, styles `.reveal`.
+- Leçon : fond sous un voile (`--lsv`). Dans la vidéo, l'objet 3D (`objImg`) est sur la couverture et la première scène, sans le compagnon. Le dessin rétrécit avant que le texte ne touche les boutons (`.pl.scn`), titre très long en plus petit (`.h2v.long`), espaces insécables (`nbT`).
+- Fin de séance : `resCard` (seance.js), un seul bouton plein, compagnon « bravo » si c'est réussi, « lit » sinon. `cvHead` (partage-carte.js) : fond et en-tête des images de partage.
+- Le joker utilisé s'annonce dans une fenêtre (`jokFen`, aujourdhui.js). `assets/planete.webp` : troisième écran de la présentation.
 
 ## Ordre de chargement (index.html)
 
@@ -78,12 +70,12 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | progres.js | Onglet Progrès / Mon savoir (tableau de bord) |
 | reglages.js | Onglet Réglages (même modèle que MonBudget : `srow` = ligne avec icône et valeur, `sgrp` = groupe, `stog` = interrupteur), une page par réglage (`rgo`), durée de séance |
 | actions.js | Actions des boutons (bind) |
-| voix.js | Voix de lecture (synthèse vocale) |
+| voix.js | Ancienne voix de lecture : les vidéos n'ont plus de voix, seulement du texte animé et la musique |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
 | retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) et passage à l'écran suivant (`pushNext`, courbe `IOSC`) |
 | zoom.js | Leçons et cartes qui s'agrandissent depuis leur place (`zoomIn`) et y retournent (`zoomOut`, `zoomGrab`/`zoomDrag`/`zoomBack` pour le doigt) ; l'écran derrière recule et se floute (`zmDepth`, `.zmv`). Fermer une leçon ou une `.cardview` : `zoomOut`, pas `el.remove()` |
 | seance.js | Séance : lecture, exercices, correction, mots, leçon |
-| video.js | Vidéo commentée de la leçon (motion design, musique, compagnon) |
+| video.js | Vidéo de la leçon (motion design, musique, compagnon) |
 | expert.js | Défi expert |
 | bilan.js | Jour 7 : grand test et bilan |
 | avatars.js | Compagnons 3D (`avatarSVG`, `avSrc`), anneau du niveau, pose de l'accueil (`avPose`) |

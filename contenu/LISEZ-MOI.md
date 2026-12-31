@@ -9,10 +9,10 @@
 ## La semaine type
 | Jour | Quoi |
 |---|---|
-| Mardi | Nouvelle conversation Claude, skill « curio-lecons » : leçons 1 et 2 |
-| Jeudi | Nouvelle conversation : leçons 3 et 4 |
-| Samedi | Nouvelle conversation : leçons 5 et 6, relecture, ligne `semaine(n,[…])` |
-| Dimanche | Publication : ajout au fichier du mois, vérificateur, mise en ligne |
+| Lundi | Skill « curio-lecons » : leçons 1 et 2 (dont le sujet poussé), puis 3 et 4 |
+| Mardi | Leçons 5 et 6, ligne `semaine(n,[…])`, puis publication (skill « curio-publication ») |
+
+Format complet d'une leçon : skill « curio-lecons ». Chaque leçon a aussi son objet 3D : `assets/objets/<id>.webp` et son id dans `OBJ3D` (`js/aujourdhui.js`).
 
 ## Format d'un lot
 ```js
@@ -22,12 +22,11 @@ FULL_LESSONS.push(
 {id:"bande-dessinee", dir:"passe", …},
 {id:"photographie", dir:"passe", …}
 );
-semaine(5,["bande-dessinee","photographie","series-tv"]); // complète la semaine 5
-semaine(6,["…","…","…","…","…","…"]);
+semaine(9,["…","…","…","…","…","…"]);
 ```
 
 ## Mots expliqués (champ `gloss`)
-Chaque leçon porte 2 à 5 mots importants ou un peu techniques, mis en gras dans la lecture (1re apparition) :
+Chaque leçon porte 3 à 5 mots importants ou un peu techniques, mis en gras dans la lecture (1re apparition) :
 ```js
 gloss:[["solstice d'été","Jour où le Soleil monte le plus haut dans le ciel, vers le 21 juin.","Ce jour-là, à Syène, le Soleil est pile au-dessus des têtes."]],
 ```
@@ -46,6 +45,6 @@ Le dossier apparaît dans Parcours avec sa couverture, et son badge se gagne en 
 ## Règles d'or
 1. Un id de leçon ou de dossier publié ne change jamais et n'est jamais réutilisé.
 2. On ajoute, on ne retire pas : ni leçon publiée, ni mois de `lots.js`.
-3. Une semaine = 6 leçons, avec du passé, du présent et du futur.
+3. Une semaine = 6 leçons, 2 du passé, 2 du présent, 2 du futur.
 4. Le vérificateur doit afficher « 0 erreur(s) » avant de publier.
 5. Une leçon peut être corrigée (faute, fait) en gardant son id : la progression est conservée.
