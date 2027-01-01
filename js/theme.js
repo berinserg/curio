@@ -5,4 +5,7 @@ const ACC={lavande:{n:"Lavande",c:"#7a68e8"},nuit:{n:"Bleu nuit",c:"#3f5fa8",l:"
 const isDark=()=>{const t=S.settings.theme;return t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)};
 function applyAccent(){const a=ACC[S.settings.accent]||ACC.lavande,v=isDark()?a.d:a.l,r=document.documentElement.style;["--bar1","--co-accent"].forEach(k=>v?r.setProperty(k,v):r.removeProperty(k));r.setProperty("--acc",a.c)}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyAccent())}catch(e){};
-function applyTheme(){const t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);if(window.hautC)hautC(t);applyAccent()}
+function applyTheme(){const t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);if(window.hautC)hautC(t);applyAccent();applyDys()}
+/* Mode dyslexie : police Lexend et textes plus espacés (classe « dys », styles en fin de style.css) */
+const DYS=()=>!!S.settings.dys;
+function applyDys(){document.documentElement.classList.toggle("dys",DYS())}

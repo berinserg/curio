@@ -9,8 +9,6 @@ function bind(){
  root.querySelectorAll("[data-card]").forEach(b=>b.onclick=()=>openCard(L[b.dataset.card]));
  const rmd=$("#rmd");if(rmd)rmd.onchange=()=>{if(/^\d\d:\d\d$/.test(rmd.value)){S.settings.remind=rmd.value;S.settings.remindSet=true;save();toast("Heure enregistrée")}};
  root.querySelectorAll("[data-avs]").forEach(b=>b.onclick=()=>{S.profile.avatar=+b.dataset.avs;save();snd("tap");render()});
- root.querySelectorAll("[data-vc]").forEach(b=>b.onclick=()=>{S.settings.voiceURI=b.dataset.vc;save();pickVoice();render();sayDemo()});
- root.querySelectorAll("[data-rate]").forEach(b=>b.onclick=()=>{S.settings.rate=+b.dataset.rate;save();render();sayDemo()});
  root.querySelectorAll("[data-theme]").forEach(b=>b.onclick=()=>{S.settings.theme=b.dataset.theme;save();render()});
  const nm=$("#nm");if(nm)nm.onchange=()=>{S.profile.name=nm.value.replace(/\s+/g," ").trim().slice(0,24);save();render();toast(S.profile.name?"Prénom enregistré":"Prénom retiré")};
  root.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{const a=b.dataset.act,id=b.dataset.id;
@@ -27,9 +25,9 @@ function bind(){
   if(a==="startnow"){S.start=today();save();render();toast("C'est parti !")}
   if(a==="redo")obStart(true);
   if(a==="demo"){S.settings.demo=!S.settings.demo;save();render()}
-  if(a==="saydemo")sayDemo();
   if(a==="sound"){S.settings.sound=!S.settings.sound;save();render();snd("ok")}
   if(a==="nfon"){S.settings.nfOn=S.settings.nfOn===false;save();render();bellUpd(true)}
+  if(a==="dys"){S.settings.dys=!DYS();save();render()}
   if(a==="news")newsSheet();
   if(a==="nfsem"){S.settings.nfSem=!nfSem();save();render();bellUpd(true)}
   if(a==="ntb")ntBasc();
