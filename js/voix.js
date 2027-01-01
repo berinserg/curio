@@ -17,7 +17,8 @@ function vxPhr(t){const o=[],re=/[.!?…]+(?:\s*»[.!?]?)?(?=\s|$)/g;let d=0,m;
 const LEC={on:false,pause:false,i:0,q:[],tk:0,el:null,u:null,doigt:0};
 const LECV=[.8,1,1.2],lecR=()=>LECV.includes(S.settings.rate)?S.settings.rate:1,lecRt=()=>String(lecR()).replace(".",",")+"×";
 const LECS=".ltitle,.read h3,.read p,.box h2,.box p,.memo>div,.keys li,#exb .q,#exb .opt,#exb .pt,#exb .pd,#exb .fb";
-const lecBtn=t=>voice.ok?'<button class="lcb" data-lec>'+ic("sound",18)+(t||"Écouter")+'</button>':"";
+/* Coupée par défaut : réglage « Lecture à voix haute » (S.settings.lect) */
+const lecBtn=t=>voice.ok&&S.settings.lect?'<button class="lcb" data-lec>'+ic("sound",18)+(t||"Écouter")+'</button>':"";
 /* Fin d'un titre ou d'une case : un point, pour que la voix marque une pause */
 function lecQ(el){const q=[];el.querySelectorAll(LECS).forEach(n=>{const t=n.textContent;
   if(n.matches(".memo>div")){q.push({n,d:0,f:t.length,t:vxNet([...n.children].map(x=>x.textContent).join(" : "))});return}
