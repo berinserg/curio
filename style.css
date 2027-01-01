@@ -1318,3 +1318,32 @@ small .csp{margin-top:2px}
 .nte li{counter-increment:e;position:relative;padding:8px 0 8px 40px;font-size:15px;line-height:1.4}
 .nte li:before{content:counter(e);position:absolute;left:0;top:6px;width:26px;height:26px;border-radius:50%;background:var(--soft);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 .ntf{font-size:13px;margin:12px 0 0}
+
+/* ---------- Écouter (voix.js) ---------- */
+.lcr{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--mut);font-size:15px}
+.lcr>.eyb{margin:0}
+.lcb{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border:0;border-radius:99px;background:var(--soft);color:var(--tx);font-size:15px;font-weight:600;transition:transform .25s var(--ios)}
+.lcb:active,.lcbar button:active{transform:scale(.97);transition-duration:.1s}
+.lec .lcb{visibility:hidden}
+.lcbar{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;display:flex;align-items:center;gap:4px;margin-top:16px;padding:8px;border-radius:99px;background:var(--lc-f);color:var(--lc-t);box-shadow:0 8px 24px rgba(10,8,40,.28);animation:fin .25s var(--ios)}
+:root{--lc-f:#1c1c22;--lc-t:#fff;--lc-d:#6b6b72;--lc-h:#111114}
+.lcbar span{flex:1;min-width:0;padding-left:8px;font-size:15px;font-weight:500}
+.lcbar button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit;transition:transform .25s var(--ios)}
+.lcbar .lcp{background:rgba(255,255,255,.16)}
+.lcbar .lcv{width:56px;border-radius:99px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lc-f:#3a3a44;--lc-d:#9a9aa1;--lc-h:#fff}}
+:root[data-theme="dark"]{--lc-f:#3a3a44;--lc-d:#9a9aa1;--lc-h:#fff}
+@supports selector(::highlight(a)){.read p.lcn,.box p.lcn{color:var(--lc-d)}}
+::highlight(lec){color:var(--lc-h)}
+/* ---------- Mode dyslexie (theme.js) : l'espacement compte autant que la police ---------- */
+@font-face{font-family:Lexend;src:url(assets/polices/lexend.woff2) format("woff2");font-weight:100 900;font-display:swap}
+.dys body{font-family:Lexend,-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.dys :is(.ltitle,.memo b,.q,h1,h2,h3){letter-spacing:0}
+.dys .ltitle{line-height:1.25}
+.dys :is(.read p,.box p){font-size:18px;line-height:1.85;letter-spacing:.02em;word-spacing:.12em;text-wrap:wrap;hyphens:none}
+.dys .read h3{margin-top:36px}
+.dys :is(.q,.opt,.pt,.pd,.memo span,.fb,.tell,.tlx-1,.gld,.glx p){line-height:1.6;letter-spacing:.01em;word-spacing:.08em}
+/* Cartes à collectionner et vidéos : textes mesurés au plus juste, ils gardent leur police */
+.dys :is(.hc,.story){font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+.dys .wx{font-style:normal}
+.lcr+.bar{margin-top:8px!important}

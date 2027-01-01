@@ -8,4 +8,7 @@ const ACC={
 const isDark=()=>{const t=S.settings.theme;return t==="dark"||(t==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)};
 function applyAccent(){const a=ACC[S.settings.accent]||ACC.lavande,v=isDark()?a.d:a.l,r=document.documentElement;Object.entries(v).forEach(([k,x])=>r.style.setProperty(k,x));r.style.setProperty("--acc",a.c)}
 try{matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>applyAccent())}catch(e){};
-function applyTheme(){const t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);applyAccent()}
+function applyTheme(){const t=S.settings.theme;if(t==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);applyAccent();applyDys()}
+/* Mode dyslexie : police Lexend et textes plus espacés (classe « dys », styles en fin de style.css) */
+const DYS=()=>!!S.settings.dys;
+function applyDys(){document.documentElement.classList.toggle("dys",DYS())}
