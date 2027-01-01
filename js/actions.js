@@ -27,6 +27,7 @@ function bind(){
   if(a==="demo"){S.settings.demo=!S.settings.demo;save();render()}
   if(a==="sound"){S.settings.sound=!S.settings.sound;save();render();snd("ok")}
   if(a==="nfon"){S.settings.nfOn=S.settings.nfOn===false;save();render();bellUpd(true)}
+  if(a==="lect"){S.settings.lect=!S.settings.lect;save();render()}
   if(a==="dys"){S.settings.dys=!DYS();save();render()}
   if(a==="news")newsSheet();
   if(a==="nfsem"){S.settings.nfSem=!nfSem();save();render();bellUpd(true)}

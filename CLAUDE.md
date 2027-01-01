@@ -54,7 +54,7 @@ App de culture générale Berinserg, publiée sur GitHub Pages : https://berinse
 | progres.js | Onglet Progrès / Mon savoir (tableau de bord) |
 | reglages.js | Onglet Réglages (même modèle que MonBudget : `srow` = ligne avec icône et valeur, `sgrp` = groupe, `stog` = interrupteur), une page par réglage (`rgo`), durée de séance |
 | actions.js | Actions des boutons (bind) |
-| voix.js | « Écouter » : lecture à voix haute par la voix du téléphone, phrase par phrase (`lecture`, `LEC`, `stopVoice`) ; dans la lecture pour tous, « À retenir » et exercices en mode dyslexie. Les vidéos n'ont pas de voix |
+| voix.js | « Écouter » : lecture à voix haute par la voix du téléphone, phrase par phrase (`lecture`, `LEC`, `stopVoice`) ; coupée par défaut, réglage `S.settings.lect` ; bouton dans la lecture, « À retenir » et les exercices. Les vidéos n'ont pas de voix |
 | mots.js | Mots expliqués : termes en gras dans la lecture, fiche du bas (définition + sens dans la leçon) |
 | retour.js | Balayer vers la droite pour revenir à l'écran précédent d'une leçon (geste iPhone, `swipeBack`) et passage à l'écran suivant (`pushNext`, courbe `IOSC`) |
 | zoom.js | Leçons et cartes qui s'agrandissent depuis leur place (`zoomIn`) et y retournent (`zoomOut`, `zoomGrab`/`zoomDrag`/`zoomBack` pour le doigt) ; l'écran derrière recule et se floute (`zmDepth`, `.zmv`). Fermer une leçon ou une `.cardview` : `zoomOut`, pas `el.remove()` |
